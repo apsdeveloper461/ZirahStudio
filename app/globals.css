@@ -16,6 +16,7 @@
   --fb-footer-dark: #2a2a2a;
   --background: var(--fb-white);
   --foreground: var(--fb-ink);
+  --font-display: "Cormorant Garamond", Georgia, serif;
 }
 
 @theme inline {
