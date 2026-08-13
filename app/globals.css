@@ -1,26 +1,110 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --fb-pink: #ea0066;
+  --fb-pink-deep: #c40055;
+  --fb-pink-soft: #ff4d8d;
+  --fb-pink-wash: #fff0f5;
+  --fb-pink-mist: #fdf2f5;
+  --fb-ink: #1a1a1a;
+  --fb-charcoal: #2f2f2f;
+  --fb-mute: #6f6f6f;
+  --fb-line: #eee4e8;
+  --fb-cream: #faf7f8;
+  --fb-white: #ffffff;
+  --fb-footer: #f5f5f5;
+  --fb-footer-dark: #2a2a2a;
+  --background: var(--fb-white);
+  --foreground: var(--fb-ink);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-fb-pink: var(--fb-pink);
+  --color-fb-pink-deep: var(--fb-pink-deep);
+  --color-fb-pink-soft: var(--fb-pink-soft);
+  --color-fb-pink-wash: var(--fb-pink-wash);
+  --color-fb-pink-mist: var(--fb-pink-mist);
+  --color-fb-ink: var(--fb-ink);
+  --color-fb-charcoal: var(--fb-charcoal);
+  --color-fb-mute: var(--fb-mute);
+  --color-fb-line: var(--fb-line);
+  --color-fb-cream: var(--fb-cream);
+  --color-fb-footer: var(--fb-footer);
+  --color-fb-footer-dark: var(--fb-footer-dark);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), sans-serif;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--fb-pink) 35%, transparent);
+  color: white;
+}
+
+@keyframes fb-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fb-fade-up {
+  animation: fb-fade-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.fb-fade-up-delay-1 {
+  animation-delay: 0.1s;
+}
+
+.fb-fade-up-delay-2 {
+  animation-delay: 0.2s;
+}
+
+@keyframes fb-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.fb-mega-panel {
+  animation: fb-menu-in 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fb-hero-wave {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 56px;
+  color: white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .fb-fade-up {
+    animation: none;
+  }
 }
