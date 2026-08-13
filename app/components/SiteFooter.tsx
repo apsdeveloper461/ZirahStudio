@@ -70,9 +70,9 @@ export default function SiteFooter() {
             <Image
               src="/female_bazaar_favicon.png"
               alt="FemaleBazaar"
-              width={36}
-              height={36}
-              className="h-8 w-8 rounded-full sm:h-9 sm:w-9"
+              width={52}
+              height={52}
+              className="h-12 w-12 rounded-full sm:h-14 sm:w-14"
             />
             <span className="font-[family-name:var(--font-display)] text-base font-semibold sm:text-lg">
               Female<span className="text-fb-pink">Bazaar</span>

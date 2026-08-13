@@ -20,8 +20,11 @@ export const metadata: Metadata = {
   description:
     "Discover bras, panties, and soft sets designed for comfort, fit, and confidence.",
   icons: {
-    icon: "/female_bazaar_favicon.png",
-    apple: "/female_bazaar_favicon.png",
+    icon: [
+      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/female_bazaar_favicon.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
 };
 
