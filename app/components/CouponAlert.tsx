@@ -60,9 +60,13 @@ export default function CouponAlert() {
 
   if (!open || !coupon) return null;
 
+  const code = coupon.code;
+  const eventName = coupon.eventName || "Deal unlocked";
+  const description = coupon.description;
+
   async function copyCode() {
     try {
-      await navigator.clipboard.writeText(coupon.code);
+      await navigator.clipboard.writeText(code);
       setCopied(true);
     } catch {
       setCopied(false);
@@ -105,13 +109,13 @@ export default function CouponAlert() {
           Special offer
         </p>
         <h2 className="relative mt-2 font-[family-name:var(--font-display)] text-4xl font-medium text-fb-ink">
-          {coupon.eventName || "Deal unlocked"}
+          {eventName}
         </h2>
         <p className="fb-coupon-pulse relative mt-2 text-xl font-bold text-fb-pink">
           {discountText(coupon)}
         </p>
-        {coupon.description ? (
-          <p className="relative mt-2 text-sm text-fb-mute">{coupon.description}</p>
+        {description ? (
+          <p className="relative mt-2 text-sm text-fb-mute">{description}</p>
         ) : null}
 
         <button
@@ -124,7 +128,7 @@ export default function CouponAlert() {
             Coupon code
           </span>
           <span className="relative mt-1 block text-2xl font-bold tracking-[0.14em] text-fb-pink">
-            {coupon.code}
+            {code}
           </span>
           <span className="relative mt-1 block text-xs font-semibold text-fb-ink">
             {copied ? "Copied 💕" : "Tap to copy"}
