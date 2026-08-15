@@ -1,0 +1,178 @@
+import type { Product } from '../data/products'
+
+const API_URL =
+  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, '') || 'http://localhost:4000'
+
+export type ApiProduct = {
+  id: string
+  name: string
+  slug: string
+  sku: string | null
+  description: string
+  short_description: string
+  category_id: string | null
+  category_name: string | null
+  category_slug: string | null
+  parent_category_name: string | null
+  parent_category_slug: string | null
+  image_url: string | null
+  images: string[]
+  price: number
+  sale_price: number | null
+  stock: number
+  stock_status: string
+  status: string
+  sizes: string[]
+  size_bands?: string[]
+  size_letters?: string[]
+  colors: { name: string; value: string }[]
+  features: string[]
+  highlights: string[]
+  details: string[]
+  fabric_care: string[]
+  brand: string
+  material: string
+  return_policy: string
+  is_new: boolean
+  is_best_seller: boolean
+  show_in_home: boolean
+  rating?: number
+  avg_rating?: number
+  review_count?: number
+  sold_count?: number
+  viewing_count?: number
+  viewing_now?: number
+  review_total?: number
+  fake_reviews?: { name: string; rating: number; comment: string; images?: string[]; created_at?: string }[]
+  reviews_list?: { name: string; rating: number; comment: string; images?: string[]; created_at?: string }[]
+}
+
+const FALLBACK_IMAGE = '/home/product-bra-1.png'
+
+export function toStoreProduct(item: ApiProduct): Product {
+  const gallery = (item.images?.length ? item.images : item.image_url ? [item.image_url] : [])
+    .filter(Boolean)
+  const image = gallery[0] || FALLBACK_IMAGE
+
+  return {
+    id: item.slug || item.id,
+    uuid: item.id,
+    name: item.name,
+    category: item.category_name || item.parent_category_name || 'Shop',
+    categorySlug: item.category_slug || undefined,
+    parentCategory: item.parent_category_name || undefined,
+    parentCategorySlug: item.parent_category_slug || undefined,
+    price: Number(item.price || 0),
+    rating: Number(item.avg_rating ?? item.rating ?? 0),
+    reviews: Number(item.review_total ?? item.review_count ?? 0),
+    sold: Number(item.sold_count || 0),
+    viewing: Number(item.viewing_now ?? item.viewing_count ?? 0),
+    reviewList: item.reviews_list || item.fake_reviews || [],
+    image,
+    gallery: gallery.length ? gallery : [FALLBACK_IMAGE],
+    colors: item.colors?.length ? item.colors : [],
+    sizes: item.sizes?.length ? item.sizes : [],
+    sizeBands: item.size_bands || [],
+    sizeLetters: item.size_letters || [],
+    features: item.features || [],
+    highlights: item.highlights?.length
+      ? item.highlights
+      : item.short_description
+        ? [item.short_description]
+        : [],
+    description: item.description || item.short_description || '',
+    details: item.details?.length
+      ? item.details
+      : item.description
+        ? item.description.split('\n').filter(Boolean)
+        : [],
+    fabricCare: item.fabric_care || [],
+    isNew: item.is_new,
+    isBestSeller: item.is_best_seller,
+    onSale: Boolean(item.sale_price),
+    salePrice: item.sale_price ? Number(item.sale_price) : undefined,
+  }
+}
+
+export async function fetchPublicProducts(query?: {
+  categorySlug?: string | null
+  subSlug?: string | null
+}): Promise<Product[]> {
+  const params = new URLSearchParams()
+  params.set('status', 'Active')
+  if (query?.categorySlug) params.set('category_slug', query.categorySlug)
+  if (query?.subSlug) params.set('sub_slug', query.subSlug)
+
+  const res = await fetch(`${API_URL}/api/products?${params.toString()}`, {
+    cache: 'no-store',
+  })
+  if (!res.ok) return []
+  const body = (await res.json()) as { items?: ApiProduct[] }
+  return (body.items ?? []).map(toStoreProduct)
+}
+
+export async function fetchPublicProduct(idOrSlug: string): Promise<Product | null> {
+  const res = await fetch(`${API_URL}/api/products/${idOrSlug}`, {
+    cache: 'no-store',
+  })
+  if (!res.ok) return null
+  const body = (await res.json()) as { item?: ApiProduct }
+  return body.item ? toStoreProduct(body.item) : null
+}
+
+export async function uploadPublicImage(file: File, folder = 'reviews') {
+  const data = await new Promise<string>((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => {
+      const result = String(reader.result || '')
+      resolve(result.includes(',') ? result.split(',')[1] : result)
+    }
+    reader.onerror = () => reject(new Error('Could not read image'))
+    reader.readAsDataURL(file)
+  })
+
+  const res = await fetch(`${API_URL}/api/uploads`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      fileName: file.name,
+      contentType: file.type,
+      data,
+      folder,
+    }),
+  })
+  const body = (await res.json().catch(() => ({}))) as { url?: string; error?: string }
+  if (!res.ok || !body.url) throw new Error(body.error || 'Could not upload image')
+  return body.url
+}
+
+export async function submitProductReview(
+  idOrSlug: string,
+  payload: { name: string; rating: number; comment: string; images?: string[] },
+) {
+  const token = typeof window === 'undefined' ? null : window.localStorage.getItem('fb-token')
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' }
+  if (token) headers['X-Customer-Token'] = token
+  const res = await fetch(`${API_URL}/api/products/${idOrSlug}/reviews`, {
+    method: 'POST',
+    headers,
+    body: JSON.stringify(payload),
+  })
+  const body = (await res.json().catch(() => ({}))) as {
+    item?: { name: string; rating: number; comment: string; images?: string[]; created_at?: string }
+    error?: string
+  }
+  if (!res.ok) throw new Error(body.error || 'Could not save review')
+  return body.item
+}
+
+export async function pingProductView(idOrSlug: string, viewerId: string) {
+  const res = await fetch(`${API_URL}/api/products/${idOrSlug}/view`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ viewer_id: viewerId }),
+  })
+  if (!res.ok) return null
+  const body = (await res.json()) as { viewing_now?: number }
+  return body.viewing_now ?? null
+}

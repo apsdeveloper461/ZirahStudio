@@ -91,6 +91,28 @@ body {
   animation: fb-menu-in 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+@keyframes fb-heart-pop {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.4);
+  }
+  55% {
+    transform: scale(0.88);
+  }
+  80% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.fb-heart-pop {
+  animation: fb-heart-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .fb-hero-wave {
   position: absolute;
   right: 0;
@@ -100,12 +122,137 @@ body {
   color: white;
 }
 
+@keyframes fb-coupon-backdrop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fb-coupon-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.82);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-8px) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fb-coupon-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(8deg);
+  }
+}
+
+@keyframes fb-coupon-spark {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes fb-coupon-shimmer {
+  0% {
+    background-position: -120% 0;
+  }
+  100% {
+    background-position: 220% 0;
+  }
+}
+
+@keyframes fb-coupon-glow {
+  0%,
+  100% {
+    box-shadow: 0 18px 50px rgba(234, 0, 102, 0.22);
+  }
+  50% {
+    box-shadow: 0 22px 64px rgba(234, 0, 102, 0.42);
+  }
+}
+
+@keyframes fb-coupon-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+.fb-coupon-backdrop {
+  animation: fb-coupon-backdrop 0.35s ease both;
+}
+
+.fb-coupon-card {
+  animation: fb-coupon-pop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both,
+    fb-coupon-glow 2.4s ease-in-out 0.7s infinite;
+}
+
+.fb-coupon-float {
+  animation: fb-coupon-float 2.8s ease-in-out infinite;
+}
+
+.fb-coupon-spark {
+  animation: fb-coupon-spark 1.6s ease-in-out infinite;
+}
+
+.fb-coupon-shimmer {
+  background-image: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.7) 45%,
+    transparent 70%
+  );
+  background-size: 200% 100%;
+  animation: fb-coupon-shimmer 2.2s linear infinite;
+}
+
+@keyframes fb-coupon-bar {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fb-coupon-bar {
+  animation: fb-coupon-bar 0.45s ease both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .fb-fade-up {
+  .fb-fade-up,
+  .fb-coupon-backdrop,
+  .fb-coupon-card,
+  .fb-coupon-float,
+  .fb-coupon-spark,
+  .fb-coupon-shimmer,
+  .fb-coupon-pulse,
+  .fb-coupon-bar {
     animation: none;
   }
 }

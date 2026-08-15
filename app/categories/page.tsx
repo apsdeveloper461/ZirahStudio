@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { categoryHref, categoryMenu } from "../data/categories";
+import { categoryHref, fetchPublicCategories, toMenuTree } from "../lib/categories";
 import { shopFilters } from "../data/shopFilters";
 
 export const metadata: Metadata = {
@@ -32,7 +32,8 @@ const collectionIcons: Record<string, string> = {
   all: "◎",
 };
 
-export default function CategoriesPage() {
+export default async function CategoriesPage() {
+  const categoryMenu = toMenuTree(await fetchPublicCategories());
   return (
     <main className="flex-1 bg-white">
       <section className="px-4 pt-5 sm:px-6 sm:pt-8 lg:px-8">
@@ -72,23 +73,34 @@ export default function CategoriesPage() {
 
       <section className="px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-4">
-          {categoryMenu.map((category) => (
+          {categoryMenu.length === 0 ? (
+            <p className="col-span-full text-center text-sm text-fb-mute">
+              No categories yet. They will appear here after admin adds them.
+            </p>
+          ) : (
+            categoryMenu.map((category) => (
             <article
               key={category.slug}
               className="flex flex-col rounded-2xl border border-fb-pink/15 bg-white p-3 text-center shadow-[0_10px_30px_rgba(234,0,102,0.06)] transition hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(234,0,102,0.12)] sm:rounded-3xl sm:p-5"
             >
               <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-full bg-fb-pink-wash text-base text-fb-pink sm:h-11 sm:w-11 sm:text-lg">
-                {categoryIcons[category.slug]}
+                {categoryIcons[category.slug] || "♡"}
               </div>
 
-              <div className="relative mx-auto mt-3 h-28 w-full max-w-[140px] sm:mt-4 sm:h-40 sm:max-w-[180px]">
-                <Image
-                  src={category.image}
-                  alt={category.name}
-                  fill
-                  className="object-contain"
-                  sizes="(max-width: 640px) 140px, 180px"
-                />
+              <div className="relative mx-auto mt-3 flex h-28 w-full max-w-[140px] items-center justify-center sm:mt-4 sm:h-40 sm:max-w-[180px]">
+                {category.image ? (
+                  <Image
+                    src={category.image}
+                    alt={category.name}
+                    fill
+                    className="object-contain"
+                    sizes="(max-width: 640px) 140px, 180px"
+                  />
+                ) : (
+                  <span className="flex h-24 w-24 items-center justify-center rounded-full bg-fb-pink-wash text-3xl font-bold text-fb-pink">
+                    {category.name.slice(0, 1)}
+                  </span>
+                )}
               </div>
 
               <h2 className="mt-3 font-[family-name:var(--font-display)] text-lg text-fb-ink sm:mt-5 sm:text-2xl">
@@ -105,7 +117,8 @@ export default function CategoriesPage() {
                 {category.cta} →
               </Link>
             </article>
-          ))}
+            ))
+          )}
         </div>
       </section>
 

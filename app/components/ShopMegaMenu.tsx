@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { shopFilters } from "../data/shopFilters";
 
@@ -16,6 +17,7 @@ const icons: Record<string, string> = {
 };
 
 export default function ShopMegaMenu({ active = false }: ShopMegaMenuProps) {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const closeTimer = useRef<number | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -36,6 +38,10 @@ export default function ShopMegaMenu({ active = false }: ShopMegaMenuProps) {
     clearCloseTimer();
     closeTimer.current = window.setTimeout(() => setOpen(false), 140);
   }
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {

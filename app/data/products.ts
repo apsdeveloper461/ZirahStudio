@@ -1,7 +1,11 @@
 export type Product = {
   id: string;
+  uuid?: string;
   name: string;
   category: string;
+  categorySlug?: string;
+  parentCategory?: string;
+  parentCategorySlug?: string;
   price: number;
   rating: number;
   reviews: number;
@@ -10,6 +14,8 @@ export type Product = {
   gallery: string[];
   colors: { name: string; value: string }[];
   sizes: string[];
+  sizeBands?: string[];
+  sizeLetters?: string[];
   features: string[];
   highlights: string[];
   description: string;
@@ -19,6 +25,8 @@ export type Product = {
   isBestSeller?: boolean;
   onSale?: boolean;
   salePrice?: number;
+  reviewList?: { name: string; rating: number; comment: string; images?: string[]; created_at?: string }[];
+  viewing?: number;
 };
 
 export const products: Product[] = [

@@ -2,8 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { categoryHref, categoryMenu } from "../data/categories";
+import { categoryHref } from "../lib/categories";
+import { useCategoryMenu } from "../lib/useCategoryMenu";
 
 type CategoriesMegaMenuProps = {
   active?: boolean;
@@ -12,10 +14,13 @@ type CategoriesMegaMenuProps = {
 export default function CategoriesMegaMenu({
   active = false,
 }: CategoriesMegaMenuProps) {
+  const { items: categoryMenu } = useCategoryMenu();
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [featured, setFeatured] = useState(categoryMenu[0]);
+  const [featuredSlug, setFeaturedSlug] = useState<string | null>(null);
   const closeTimer = useRef<number | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
+  const featured = categoryMenu.find((item) => item.slug === featuredSlug) || categoryMenu[0];
 
   function clearCloseTimer() {
     if (closeTimer.current) {
@@ -33,6 +38,10 @@ export default function CategoriesMegaMenu({
     clearCloseTimer();
     closeTimer.current = window.setTimeout(() => setOpen(false), 140);
   }
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
@@ -119,7 +128,7 @@ export default function CategoriesMegaMenu({
                   <div
                     key={category.slug}
                     className="rounded-2xl border border-white/80 bg-white/80 p-3.5 shadow-sm backdrop-blur transition hover:-translate-y-0.5 hover:border-fb-pink/30 hover:shadow-md"
-                    onMouseEnter={() => setFeatured(category)}
+                    onMouseEnter={() => setFeaturedSlug(category.slug)}
                   >
                     <Link
                       href={categoryHref(category.slug)}
@@ -161,13 +170,19 @@ export default function CategoriesMegaMenu({
             </div>
 
             <aside className="relative hidden min-h-[320px] overflow-hidden bg-fb-ink lg:block">
-              <Image
-                src={featured.image}
-                alt={featured.name}
-                fill
-                className="object-cover opacity-80 transition duration-500"
-                sizes="320px"
-              />
+              {featured?.image ? (
+                <Image
+                  src={featured.image}
+                  alt={featured.name}
+                  fill
+                  className="object-cover opacity-80 transition duration-500"
+                  sizes="320px"
+                />
+              ) : (
+                <div className="absolute inset-0 bg-fb-pink" />
+              )}
+              {featured ? (
+                <>
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-6 text-white">
                 <p className="text-[10px] font-bold tracking-[0.2em] text-fb-pink-soft uppercase">
@@ -185,6 +200,8 @@ export default function CategoriesMegaMenu({
                   Shop {featured.name}
                 </Link>
               </div>
+                </>
+              ) : null}
             </aside>
           </div>
         </div>

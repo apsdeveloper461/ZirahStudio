@@ -2,9 +2,11 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { categoryHref, categoryMenu } from "../data/categories";
+import { categoryHref } from "../lib/categories";
+import { useCategoryMenu } from "../lib/useCategoryMenu";
 
 export default function MobileCategoriesMenu() {
+  const { items: categoryMenu } = useCategoryMenu();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
 

@@ -3,6 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { phoneTelHref } from "../lib/shop";
+import { useShop } from "../lib/ShopProvider";
 
 const shop = [
   { href: "/collections", label: "All Products" },
@@ -14,13 +16,13 @@ const shop = [
 
 const care = [
   { href: "/contact", label: "Shipping Info" },
-  { href: "/our-story", label: "Returns" },
+  { href: "/contact", label: "Returns" },
   { href: "/contact", label: "Contact Us" },
 ];
 
 const company = [
-  { href: "/our-story", label: "About Us" },
-  { href: "/our-story", label: "Our Story" },
+  { href: "/about", label: "About Us" },
+  { href: "/about", label: "Our Story" },
   { href: "/collections?filter=new", label: "New Arrivals" },
 ];
 
@@ -53,6 +55,14 @@ function Chevron({ open }: { open: boolean }) {
 
 export default function SiteFooter() {
   const [openId, setOpenId] = useState<string | null>("shop");
+  const { settings } = useShop();
+  const phoneHref = phoneTelHref(settings.phone);
+  const mailHref = `mailto:${settings.email}`;
+  const socials = [
+    { href: settings.facebook, label: "Facebook" },
+    { href: settings.instagram, label: "Instagram" },
+    { href: settings.tiktok, label: "TikTok" },
+  ].filter((item) => item.href);
 
   function toggle(id: string) {
     setOpenId((current) => (current === id ? null : id));
@@ -79,21 +89,20 @@ export default function SiteFooter() {
             </span>
           </Link>
           <p className="mx-auto mt-2.5 max-w-xs text-xs leading-relaxed text-fb-mute sm:mt-3 sm:max-w-md sm:text-sm md:mx-0">
-            Premium innerwear designed for comfort, confidence, and everyday
-            ease.
+            {settings.tagline}
           </p>
         </div>
 
         {/* Mobile quick actions */}
         <div className="mt-5 grid grid-cols-2 gap-2 md:hidden">
           <a
-            href="tel:+923000000000"
+            href={phoneHref}
             className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-white text-xs font-semibold text-fb-ink shadow-sm ring-1 ring-fb-line"
           >
             <span aria-hidden>☎</span> Call
           </a>
           <a
-            href="mailto:support@femalebazaar.com"
+            href={mailHref}
             className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-white text-xs font-semibold text-fb-ink shadow-sm ring-1 ring-fb-line"
           >
             <span aria-hidden>✉</span> Email
@@ -155,20 +164,32 @@ export default function SiteFooter() {
               <ul className="space-y-1 px-4 pb-3.5 text-sm text-fb-mute">
                 <li>
                   <a
-                    href="mailto:support@femalebazaar.com"
+                    href={mailHref}
                     className="block break-all rounded-lg px-1 py-2 transition hover:bg-fb-pink-wash hover:text-fb-pink"
                   >
-                    support@femalebazaar.com
+                    {settings.email}
                   </a>
                 </li>
                 <li>
                   <a
-                    href="tel:+923000000000"
+                    href={phoneHref}
                     className="block rounded-lg px-1 py-2 transition hover:bg-fb-pink-wash hover:text-fb-pink"
                   >
-                    +92 300 0000000
+                    {settings.phone}
                   </a>
                 </li>
+                {socials.map((item) => (
+                  <li key={item.label}>
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="block rounded-lg px-1 py-2 transition hover:bg-fb-pink-wash hover:text-fb-pink"
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
                 <li className="px-1 py-2">Mon – Sat, 10am – 6pm</li>
               </ul>
             ) : null}
@@ -204,20 +225,32 @@ export default function SiteFooter() {
             <ul className="mt-3 space-y-2.5 text-sm text-fb-mute">
               <li>
                 <a
-                  href="mailto:support@femalebazaar.com"
+                  href={mailHref}
                   className="break-all transition hover:text-fb-pink"
                 >
-                  support@femalebazaar.com
+                  {settings.email}
                 </a>
               </li>
               <li>
                 <a
-                  href="tel:+923000000000"
+                  href={phoneHref}
                   className="transition hover:text-fb-pink"
                 >
-                  +92 300 0000000
+                  {settings.phone}
                 </a>
               </li>
+              {socials.map((item) => (
+                <li key={item.label}>
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="transition hover:text-fb-pink"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
               <li>Mon – Sat, 10am – 6pm</li>
             </ul>
           </div>
@@ -226,7 +259,7 @@ export default function SiteFooter() {
 
       <div className="border-t border-white/10 bg-fb-footer-dark px-4 py-3.5 text-center text-[10px] leading-relaxed text-white/70 sm:px-6 sm:py-4 sm:text-xs lg:px-8">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-1.5 sm:flex-row sm:gap-3">
-          <p>© {new Date().getFullYear()} FemaleBazaar. All rights reserved.</p>
+          <p>{settings.footer || `© ${new Date().getFullYear()} FemaleBazaar. All rights reserved.`}</p>
           <p className="tracking-wide">
             Visa · Mastercard · JazzCash · EasyPaisa
           </p>

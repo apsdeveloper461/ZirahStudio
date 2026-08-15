@@ -1,0 +1,430 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useMemo, useState } from "react";
+import { applyShopCoupon, shippingAmount, taxAmount, uploadShopImage } from "../lib/shop";
+import { useShop } from "../lib/ShopProvider";
+
+function formatPrice(price: number) {
+  return `PKR ${price.toLocaleString("en-PK")}`;
+}
+
+const inputClass =
+  "mt-1.5 h-11 w-full rounded-md border border-fb-line px-3 text-sm outline-none focus:border-fb-pink";
+
+export default function CheckoutPage() {
+  const router = useRouter();
+  const { cart, customer, placeOrder, ready, settings } = useShop();
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [address, setAddress] = useState("");
+  const [city, setCity] = useState("");
+  const [note, setNote] = useState("");
+  const [method, setMethod] = useState<"COD" | "Bank Transfer">("COD");
+  const [payerName, setPayerName] = useState("");
+  const [transactionId, setTransactionId] = useState("");
+  const [screenshot, setScreenshot] = useState<File | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+  const [couponInput, setCouponInput] = useState("");
+  const [couponError, setCouponError] = useState("");
+  const [couponSaving, setCouponSaving] = useState(false);
+  const [appliedCoupon, setAppliedCoupon] = useState<{
+    code: string
+    label: string
+    discount: number
+    freeShipping: boolean
+  } | null>(null);
+  const [transferAmount, setTransferAmount] = useState("");
+
+  useEffect(() => {
+    if (customer) {
+      setName((current) => current || customer.name);
+      setEmail((current) => current || customer.email);
+      setPhone((current) => current || customer.phone);
+    }
+  }, [customer]);
+
+  useEffect(() => {
+    if (!settings.codEnabled && settings.bankEnabled) setMethod("Bank Transfer");
+  }, [settings.codEnabled, settings.bankEnabled]);
+
+  const subtotal = useMemo(
+    () => cart.reduce((sum, item) => sum + item.price * item.qty, 0),
+    [cart],
+  );
+  const shipping =
+    shippingAmount(subtotal, settings, Boolean(appliedCoupon?.freeShipping));
+  const bankDiscount = method === "Bank Transfer" ? settings.bankDiscount || 0 : 0;
+  const couponDiscount = appliedCoupon?.discount || 0;
+  const discount = bankDiscount + couponDiscount;
+  const tax = taxAmount(subtotal, settings);
+  const total = Math.max(0, subtotal + shipping + tax - discount);
+
+  async function applyCoupon() {
+    setCouponError("");
+    const code = couponInput.trim();
+    if (!code) {
+      setCouponError("Enter a coupon code");
+      return;
+    }
+    setCouponSaving(true);
+    try {
+      const result = await applyShopCoupon({
+        code,
+        email,
+        customerId: customer?.id,
+        items: cart.map((item) => ({
+          productId: item.productId,
+          price: item.price,
+          qty: item.qty,
+        })),
+      });
+      setAppliedCoupon({
+        code: result.item.code,
+        label: result.item.label,
+        discount: result.item.discount,
+        freeShipping: result.item.freeShipping,
+      });
+      setCouponInput(result.item.code);
+    } catch (err) {
+      setAppliedCoupon(null);
+      setCouponError(err instanceof Error ? err.message : "Invalid coupon");
+    } finally {
+      setCouponSaving(false);
+    }
+  }
+
+  async function onSubmit(event: React.FormEvent) {
+    event.preventDefault();
+    setError("");
+    if (!cart.length) {
+      setError("Your cart is empty");
+      return;
+    }
+    setSaving(true);
+    try {
+      let screenshotUrl = "";
+      if (method === "Bank Transfer") {
+        if (!screenshot) throw new Error("Upload your payment screenshot");
+        const paid = Number(transferAmount);
+        if (!Number.isFinite(paid) || paid <= 0) {
+          throw new Error("Enter how much amount you transferred");
+        }
+        if (Math.round(paid) !== Math.round(total)) {
+          throw new Error(`Please transfer exactly ${formatPrice(total)}`);
+        }
+        const uploaded = await uploadShopImage(screenshot, "payments");
+        screenshotUrl = uploaded.url;
+      }
+      const result = await placeOrder({
+        name,
+        email,
+        phone,
+        address,
+        city,
+        note,
+        paymentMethod: method,
+        payerName,
+        transactionId,
+        screenshotUrl,
+        couponCode: appliedCoupon?.code,
+        transferredAmount: method === "Bank Transfer" ? Number(transferAmount) : undefined,
+      });
+      window.sessionStorage.setItem(
+        "fb-order-thanks",
+        JSON.stringify({
+          orderNumber: result.orderNumber,
+          accountCreated: result.accountCreated,
+          email: result.email,
+          passwordHint: result.passwordHint,
+          method,
+        }),
+      );
+      router.push("/checkout/thank-you");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not place order");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  if (!ready) {
+    return (
+      <main className="flex-1 bg-white px-4 py-16 text-center">
+        <p className="text-sm text-fb-mute">Loading checkout...</p>
+      </main>
+    );
+  }
+
+  if (!cart.length) {
+    return (
+      <main className="flex-1 bg-white px-4 py-16 text-center">
+        <p className="text-sm text-fb-mute">Your cart is empty.</p>
+        <Link href="/collections" className="mt-4 inline-block text-sm font-semibold text-fb-pink">
+          Go to shop
+        </Link>
+      </main>
+    );
+  }
+
+  if (!settings.guestCheckout && !customer) {
+    return (
+      <main className="flex-1 bg-white px-4 py-16 text-center">
+        <p className="text-sm text-fb-mute">Please login to checkout.</p>
+        <Link
+          href="/login?next=/checkout"
+          className="mt-4 inline-block text-sm font-semibold text-fb-pink"
+        >
+          Login
+        </Link>
+      </main>
+    );
+  }
+
+  return (
+    <main className="flex-1 bg-white px-4 py-8 sm:px-6 lg:px-8">
+      <form onSubmit={onSubmit} className="mx-auto grid max-w-5xl gap-8 lg:grid-cols-[1fr_320px]">
+        <div>
+          <p className="text-[11px] font-bold tracking-[0.2em] text-fb-pink uppercase">
+            Checkout
+          </p>
+          <h1 className="mt-2 font-[family-name:var(--font-display)] text-3xl font-medium text-fb-ink">
+            Delivery details
+          </h1>
+          <p className="mt-2 text-sm text-fb-mute">
+            {customer
+              ? "Confirm your delivery details and payment method."
+              : "You can order without login. We will create your account when you confirm."}
+          </p>
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            <label className="text-sm font-semibold text-fb-ink">
+              Full name
+              <input className={inputClass} value={name} onChange={(e) => setName(e.target.value)} required />
+            </label>
+            <label className="text-sm font-semibold text-fb-ink">
+              Email
+              <input
+                type="email"
+                className={inputClass}
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+              />
+            </label>
+            <label className="text-sm font-semibold text-fb-ink">
+              Mobile number
+              <input className={inputClass} value={phone} onChange={(e) => setPhone(e.target.value)} required />
+            </label>
+            <label className="text-sm font-semibold text-fb-ink">
+              City
+              <input className={inputClass} value={city} onChange={(e) => setCity(e.target.value)} required />
+            </label>
+            <label className="sm:col-span-2 text-sm font-semibold text-fb-ink">
+              Address
+              <input className={inputClass} value={address} onChange={(e) => setAddress(e.target.value)} required />
+            </label>
+            <label className="sm:col-span-2 text-sm font-semibold text-fb-ink">
+              Note (optional)
+              <input className={inputClass} value={note} onChange={(e) => setNote(e.target.value)} />
+            </label>
+          </div>
+
+          <h2 className="mt-8 text-lg font-semibold text-fb-ink">Payment method</h2>
+          <div className="mt-3 grid gap-3">
+            {settings.codEnabled ? (
+              <label className={`flex cursor-pointer items-start gap-3 rounded-2xl border p-4 ${method === "COD" ? "border-fb-pink bg-fb-pink-mist" : "border-fb-line"}`}>
+                <input
+                  type="radio"
+                  name="method"
+                  checked={method === "COD"}
+                  onChange={() => setMethod("COD")}
+                  className="mt-1"
+                />
+                <span>
+                  <span className="block text-sm font-semibold">Cash on Delivery</span>
+                  <span className="mt-1 block text-xs text-fb-mute">Pay when your order arrives.</span>
+                </span>
+              </label>
+            ) : null}
+
+            {settings.bankEnabled ? (
+              <label className={`flex cursor-pointer items-start gap-3 rounded-2xl border p-4 ${method === "Bank Transfer" ? "border-fb-pink bg-fb-pink-mist" : "border-fb-line"}`}>
+                <input
+                  type="radio"
+                  name="method"
+                  checked={method === "Bank Transfer"}
+                  onChange={() => setMethod("Bank Transfer")}
+                  className="mt-1"
+                />
+                <span>
+                  <span className="block text-sm font-semibold">
+                    Bank Transfer · {formatPrice(settings.bankDiscount || 0)} off
+                  </span>
+                  <span className="mt-1 block text-xs text-fb-mute">
+                    Transfer to our account, upload screenshot, and your order will be marked paid.
+                  </span>
+                </span>
+              </label>
+            ) : null}
+          </div>
+
+          {method === "Bank Transfer" ? (
+            <div className="mt-4 rounded-2xl border border-fb-line bg-fb-cream p-4">
+              <p className="text-sm font-semibold text-fb-ink">Send payment to</p>
+              <p className="mt-2 text-sm">Bank: {settings.bankName || "Will be shown after admin adds details"}</p>
+              <p className="text-sm">Account title: {settings.bankAccountHolder || "—"}</p>
+              <p className="text-sm">Account number: {settings.bankAccountNumber || "—"}</p>
+              <p className="mt-3 text-xs text-fb-mute">
+                Admin will verify your screenshot within 30 minutes.
+              </p>
+
+              <div className="mt-4 rounded-xl bg-white p-3">
+                <p className="text-xs font-semibold text-fb-mute">Aapko itni amount bhejni hai</p>
+                <p className="mt-1 text-xl font-bold text-fb-pink">{formatPrice(total)}</p>
+              </div>
+
+              <label className="mt-4 block text-sm font-semibold">
+                Aap kitni amount transfer kar rahe hain?
+                <input
+                  type="number"
+                  min={1}
+                  className={inputClass}
+                  value={transferAmount}
+                  onChange={(e) => setTransferAmount(e.target.value)}
+                  placeholder={String(total)}
+                  required={method === "Bank Transfer"}
+                />
+                <span className="mt-1 block text-xs font-medium text-fb-pink">
+                  Please send exactly {formatPrice(total)}
+                </span>
+              </label>
+              <label className="mt-3 block text-sm font-semibold">
+                Your account holder name
+                <input className={inputClass} value={payerName} onChange={(e) => setPayerName(e.target.value)} required={method === "Bank Transfer"} />
+              </label>
+              <label className="mt-3 block text-sm font-semibold">
+                Transaction ID
+                <input className={inputClass} value={transactionId} onChange={(e) => setTransactionId(e.target.value)} required={method === "Bank Transfer"} />
+              </label>
+              <label className="mt-3 block text-sm font-semibold">
+                Payment screenshot
+                <input
+                  type="file"
+                  accept="image/*"
+                  className="mt-1.5 w-full text-sm"
+                  onChange={(e) => setScreenshot(e.target.files?.[0] || null)}
+                  required={method === "Bank Transfer"}
+                />
+              </label>
+            </div>
+          ) : null}
+
+          {error ? <p className="mt-4 text-sm text-red-600">{error}</p> : null}
+
+          <button
+            type="submit"
+            disabled={saving}
+            className="mt-6 flex h-12 w-full items-center justify-center rounded-md bg-fb-pink text-xs font-bold tracking-[0.14em] text-white uppercase disabled:opacity-60 sm:w-auto sm:px-10"
+          >
+            {saving ? "Placing order..." : "Confirm order"}
+          </button>
+        </div>
+
+        <aside className="h-fit rounded-2xl border border-fb-line p-5">
+          <h2 className="text-sm font-bold text-fb-ink">Your items</h2>
+          <ul className="mt-4 space-y-3">
+            {cart.map((item) => (
+              <li key={`${item.productId}|${item.size}|${item.color}`} className="flex gap-3">
+                <div className="relative h-14 w-12 overflow-hidden rounded-lg bg-fb-cream">
+                  <Image src={item.image} alt="" fill className="object-cover" sizes="48px" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-semibold">{item.name}</p>
+                  <p className="text-xs text-fb-mute">
+                    {item.qty} × {formatPrice(item.price)}
+                    {item.size ? ` · ${item.size}` : ""}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-4 space-y-2 border-t border-fb-line pt-3">
+            <p className="text-sm font-semibold text-fb-ink">Coupon code</p>
+            <div className="flex gap-2">
+              <input
+                value={couponInput}
+                onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
+                placeholder="Enter code"
+                className="h-10 min-w-0 flex-1 rounded-md border border-fb-line px-3 text-sm outline-none focus:border-fb-pink"
+              />
+              <button
+                type="button"
+                onClick={applyCoupon}
+                disabled={couponSaving}
+                className="h-10 rounded-md bg-fb-pink px-3 text-[11px] font-bold tracking-wide text-white uppercase disabled:opacity-60"
+              >
+                {couponSaving ? "..." : appliedCoupon ? "Applied" : "Apply"}
+              </button>
+            </div>
+            {appliedCoupon ? (
+              <p className="text-xs font-semibold text-emerald-700">
+                {appliedCoupon.label} applied
+                {appliedCoupon.freeShipping ? " · Free shipping" : ""}
+                {appliedCoupon.discount ? ` · - ${formatPrice(appliedCoupon.discount)}` : ""}
+                {" "}
+                <button
+                  type="button"
+                  className="font-semibold text-fb-pink"
+                  onClick={() => {
+                    setAppliedCoupon(null);
+                    setCouponError("");
+                  }}
+                >
+                  Remove
+                </button>
+              </p>
+            ) : null}
+            {couponError ? <p className="text-xs text-red-600">{couponError}</p> : null}
+          </div>
+          <div className="mt-4 space-y-1.5 border-t border-fb-line pt-3 text-sm">
+            <div className="flex justify-between">
+              <span className="text-fb-mute">Subtotal</span>
+              <span>{formatPrice(subtotal)}</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-fb-mute">Shipping</span>
+              <span>{shipping ? formatPrice(shipping) : "Free"}</span>
+            </div>
+            {tax ? (
+              <div className="flex justify-between">
+                <span className="text-fb-mute">Tax</span>
+                <span>{formatPrice(tax)}</span>
+              </div>
+            ) : null}
+            {discount ? (
+              <div className="flex justify-between text-fb-pink">
+                <span>
+                  {bankDiscount && couponDiscount
+                    ? "Discounts"
+                    : couponDiscount
+                      ? `Coupon ${appliedCoupon?.code}`
+                      : "Bank transfer discount"}
+                </span>
+                <span>- {formatPrice(discount)}</span>
+              </div>
+            ) : null}
+            <div className="flex justify-between border-t border-fb-line pt-2 font-bold">
+              <span>Total</span>
+              <span>{formatPrice(total)}</span>
+            </div>
+          </div>
+        </aside>
+      </form>
+    </main>
+  );
+}

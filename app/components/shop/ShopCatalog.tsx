@@ -2,43 +2,21 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import {
-  allColors,
-  allFeatures,
-  allSizes,
-  categoryCounts,
-  products,
-  type Product,
-} from "../../data/products";
+import { useCategoryMenu } from "../../lib/useCategoryMenu";
+import { fetchPublicProducts } from "../../lib/products";
+import type { Product } from "../../data/products";
+import { useShop } from "../../lib/ShopProvider";
+import WishlistHeart from "./WishlistHeart";
 
 const PAGE_SIZE = 9;
 
-const slugToCategory: Record<string, string> = {
-  bras: "Bras",
-  panties: "Panties",
-  "lingerie-sets": "Lingerie Sets",
-  shapewear: "Shapewear",
-  "sports-bras": "Sports Bras",
-  sleepwear: "Sleepwear",
-};
-
-const subToFeature: Record<string, string> = {
-  "padded-bras": "Padded",
-  "lace-bras": "Lace",
-  "wireless-bras": "Wireless",
-  seamless: "Seamless",
-  "lace-panties": "Lace",
-  "lace-sets": "Lace",
-  "everyday-sets": "Padded",
-};
-
-function formatPrice(price: number) {
-  return `PKR ${price.toLocaleString("en-PK")}`;
-}
-
 type FilterPanelProps = {
+  categoryCounts: { name: string; count: number }[];
+  allSizes: string[];
+  allColors: { name: string; value: string }[];
+  allFeatures: string[];
   selectedCategories: string[];
   selectedSizes: string[];
   selectedColors: string[];
@@ -54,7 +32,29 @@ type FilterPanelProps = {
   onApply?: () => void;
 };
 
+function formatPrice(price: number) {
+  return `PKR ${price.toLocaleString("en-PK")}`;
+}
+
+function starCount(rating: number) {
+  return Math.max(0, Math.min(5, Math.round(rating || 0)));
+}
+
+function defaultBuyOptions(product: Product) {
+  const size =
+    [product.sizeBands?.[0] || "", product.sizeLetters?.[0] || ""]
+      .filter(Boolean)
+      .join("") ||
+    product.sizes[0] ||
+    "";
+  return { size, color: product.colors[0]?.name || "" };
+}
+
 function FilterPanel({
+  categoryCounts,
+  allSizes,
+  allColors,
+  allFeatures,
   selectedCategories,
   selectedSizes,
   selectedColors,
@@ -235,6 +235,10 @@ function FilterPanel({
 
 export default function ShopCatalog() {
   const searchParams = useSearchParams();
+  const { items: categoryMenu } = useCategoryMenu();
+  const router = useRouter();
+  const { toggleCart, buyNowItem, isInCart } = useShop();
+  const [products, setProducts] = useState<Product[]>([]);
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [selectedSizes, setSelectedSizes] = useState<string[]>([]);
   const [selectedColors, setSelectedColors] = useState<string[]>([]);
@@ -247,27 +251,28 @@ export default function ShopCatalog() {
   const [filtersOpen, setFiltersOpen] = useState(false);
 
   useEffect(() => {
+    fetchPublicProducts().then(setProducts);
+  }, []);
+
+  useEffect(() => {
     const categorySlug = searchParams.get("category");
     const subSlug = searchParams.get("sub");
     const filter = searchParams.get("filter");
-    const categoryName = categorySlug ? slugToCategory[categorySlug] : null;
+    const parent = categoryMenu.find((item) => item.slug === categorySlug);
+    const sub = parent?.subs.find((item) => item.slug === subSlug);
 
     setShopFilter(filter);
 
-    if (categoryName) {
-      setSelectedCategories([categoryName]);
+    if (sub) {
+      setSelectedCategories([sub.name]);
+    } else if (parent) {
+      setSelectedCategories([parent.name]);
     } else if (!categorySlug) {
       setSelectedCategories([]);
     }
 
-    if (subSlug && subToFeature[subSlug]) {
-      setSelectedFeatures([subToFeature[subSlug]]);
-    } else {
-      setSelectedFeatures([]);
-    }
-
     setPage(1);
-  }, [searchParams]);
+  }, [searchParams, categoryMenu]);
 
   useEffect(() => {
     if (!filtersOpen) return;
@@ -290,7 +295,11 @@ export default function ShopCatalog() {
     }
 
     if (selectedCategories.length) {
-      list = list.filter((p) => selectedCategories.includes(p.category));
+      list = list.filter(
+        (p) =>
+          selectedCategories.includes(p.category) ||
+          (p.parentCategory && selectedCategories.includes(p.parentCategory)),
+      );
     }
     if (selectedSizes.length) {
       list = list.filter((p) => p.sizes.some((s) => selectedSizes.includes(s)));
@@ -307,6 +316,16 @@ export default function ShopCatalog() {
     }
     list = list.filter((p) => p.price <= maxPrice);
 
+    const q = (searchParams.get("q") || "").trim().toLowerCase();
+    if (q) {
+      list = list.filter(
+        (p) =>
+          p.name.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          (p.parentCategory || "").toLowerCase().includes(q),
+      );
+    }
+
     if (sortBy === "price-low") list.sort((a, b) => a.price - b.price);
     if (sortBy === "price-high") list.sort((a, b) => b.price - a.price);
     if (sortBy === "newest")
@@ -321,7 +340,33 @@ export default function ShopCatalog() {
     selectedFeatures,
     maxPrice,
     sortBy,
+    products,
+    searchParams,
   ]);
+
+  const categoryCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const item of products) {
+      counts.set(item.category, (counts.get(item.category) || 0) + 1);
+    }
+    return [...counts.entries()].map(([name, count]) => ({ name, count }));
+  }, [products]);
+
+  const allSizes = useMemo(
+    () => [...new Set(products.flatMap((item) => item.sizes))],
+    [products],
+  );
+  const allColors = useMemo(() => {
+    const map = new Map<string, { name: string; value: string }>();
+    for (const product of products) {
+      for (const color of product.colors) map.set(color.value, color);
+    }
+    return [...map.values()];
+  }, [products]);
+  const allFeatures = useMemo(
+    () => [...new Set(products.flatMap((item) => item.features))],
+    [products],
+  );
 
   const activeFilterCount =
     selectedCategories.length +
@@ -347,6 +392,10 @@ export default function ShopCatalog() {
   }
 
   const filterProps: FilterPanelProps = {
+    categoryCounts,
+    allSizes,
+    allColors,
+    allFeatures,
     selectedCategories,
     selectedSizes,
     selectedColors,
@@ -498,71 +547,74 @@ export default function ShopCatalog() {
                         {product.onSale ? "Sale" : "New"}
                       </span>
                     )}
-                    <button
-                      type="button"
-                      aria-label="Wishlist"
-                      className="absolute top-2 right-2 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-white text-sm text-fb-pink shadow-sm sm:top-3 sm:right-3 sm:h-8 sm:w-8"
-                    >
-                      ♥
-                    </button>
-                    <button
-                      type="button"
-                      aria-label="Add to cart"
-                      className="absolute right-2 bottom-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-fb-pink text-white shadow-md transition hover:bg-fb-pink-deep sm:right-3 sm:bottom-3 sm:h-10 sm:w-10"
-                    >
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                        <path
-                          d="M6.5 8h11l-1 11h-9l-1-11z"
-                          stroke="currentColor"
-                          strokeWidth="1.7"
-                          strokeLinejoin="round"
-                        />
-                        <path
-                          d="M9 8V7a3 3 0 016 0v1"
-                          stroke="currentColor"
-                          strokeWidth="1.7"
-                          strokeLinecap="round"
-                        />
-                      </svg>
-                    </button>
+                    <WishlistHeart
+                      product={product}
+                      className="absolute top-2 right-2 z-10 h-11 w-11 sm:top-3 sm:right-3 sm:h-12 sm:w-12"
+                    />
                   </div>
 
-                  <Link
-                    href={`/products/${product.id}`}
-                    className="block p-2.5 sm:p-4"
-                  >
-                    <h3 className="line-clamp-2 text-xs font-semibold text-fb-ink sm:text-sm">
-                      {product.name}
-                    </h3>
-                    <p className="mt-1 text-[10px] text-fb-pink sm:text-xs">
-                      {"★".repeat(product.rating)}
-                      {"☆".repeat(5 - product.rating)}{" "}
-                      <span className="text-fb-mute">({product.reviews})</span>
-                    </p>
-                    <p className="mt-1.5 text-xs font-bold text-fb-ink sm:mt-2 sm:text-sm">
-                      {product.onSale && product.salePrice ? (
-                        <>
-                          <span className="text-fb-pink">
-                            {formatPrice(product.salePrice)}
-                          </span>{" "}
-                          <span className="text-[10px] font-medium text-fb-mute line-through sm:text-xs">
-                            {formatPrice(product.price)}
-                          </span>
-                        </>
-                      ) : (
-                        formatPrice(product.price)
-                      )}
-                    </p>
-                    <div className="mt-1.5 flex gap-1 sm:mt-2 sm:gap-1.5">
-                      {product.colors.map((color) => (
-                        <span
-                          key={`${product.id}-${color.value}`}
-                          className="h-3 w-3 rounded-full border border-fb-line sm:h-3.5 sm:w-3.5"
-                          style={{ backgroundColor: color.value }}
-                        />
-                      ))}
+                  <div className="p-2.5 sm:p-4">
+                    <Link href={`/products/${product.id}`} className="block">
+                      <h3 className="line-clamp-2 text-xs font-semibold text-fb-ink sm:text-sm">
+                        {product.name}
+                      </h3>
+                      <p className="mt-1 text-[10px] text-fb-pink sm:text-xs">
+                        {"★".repeat(starCount(product.rating))}
+                        {"☆".repeat(5 - starCount(product.rating))}{" "}
+                        <span className="text-fb-mute">({product.reviews})</span>
+                        <span className="text-fb-mute">
+                          {" "}
+                          · Sold {(product.sold || 0).toLocaleString("en-PK")}+
+                        </span>
+                      </p>
+                      <p className="mt-1.5 text-xs font-bold text-fb-ink sm:mt-2 sm:text-sm">
+                        {product.onSale && product.salePrice ? (
+                          <>
+                            <span className="text-fb-pink">
+                              {formatPrice(product.salePrice)}
+                            </span>{" "}
+                            <span className="text-[10px] font-medium text-fb-mute line-through sm:text-xs">
+                              {formatPrice(product.price)}
+                            </span>
+                          </>
+                        ) : (
+                          formatPrice(product.price)
+                        )}
+                      </p>
+                      <div className="mt-1.5 flex gap-1 sm:mt-2 sm:gap-1.5">
+                        {product.colors.map((color) => (
+                          <span
+                            key={`${product.id}-${color.value}`}
+                            className="h-3 w-3 rounded-full border border-fb-line sm:h-3.5 sm:w-3.5"
+                            style={{ backgroundColor: color.value }}
+                          />
+                        ))}
+                      </div>
+                    </Link>
+                    <div className="mt-2.5 grid grid-cols-2 gap-1.5 sm:mt-3 sm:gap-2">
+                      <button
+                        type="button"
+                        onClick={() => toggleCart(product, defaultBuyOptions(product))}
+                        className={
+                          isInCart(product.uuid || product.id)
+                            ? "inline-flex h-8 items-center justify-center rounded-md border border-fb-pink bg-fb-pink-mist px-1 text-[9px] font-bold tracking-wide text-fb-pink uppercase sm:h-9 sm:text-[10px]"
+                            : "inline-flex h-8 items-center justify-center rounded-md bg-fb-pink px-1 text-[9px] font-bold tracking-wide text-white uppercase transition hover:bg-fb-pink-deep sm:h-9 sm:text-[10px]"
+                        }
+                      >
+                        {isInCart(product.uuid || product.id) ? "Added ✓" : "Add to cart"}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          buyNowItem(product, defaultBuyOptions(product));
+                          router.push("/checkout");
+                        }}
+                        className="inline-flex h-8 items-center justify-center rounded-md border border-fb-pink px-1 text-[9px] font-bold tracking-wide text-fb-pink uppercase transition hover:bg-fb-pink hover:text-white sm:h-9 sm:text-[10px]"
+                      >
+                        Buy now
+                      </button>
                     </div>
-                  </Link>
+                  </div>
                 </article>
               ))}
             </div>

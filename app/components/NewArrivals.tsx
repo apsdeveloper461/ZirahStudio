@@ -1,14 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
-import { products } from "../data/products";
-
-const arrivals = products.slice(0, 5);
+import { fetchPublicProducts } from "../lib/products";
+import WishlistHeart from "./shop/WishlistHeart";
 
 function formatPrice(price: number) {
   return `PKR ${price.toLocaleString("en-PK")}`;
 }
 
-export default function NewArrivals() {
+export default async function NewArrivals() {
+  const products = await fetchPublicProducts();
+  const arrivals = products.filter((item) => item.isNew).slice(0, 5);
+  const list = arrivals.length ? arrivals : products.slice(0, 5);
+
+  if (!list.length) return null;
+
   return (
     <section className="bg-fb-pink-mist py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-0">
@@ -22,37 +27,35 @@ export default function NewArrivals() {
         </div>
 
         <div className="mt-8 flex gap-3 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] sm:mt-10 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:pb-0 lg:grid-cols-5 [&::-webkit-scrollbar]:hidden">
-          {arrivals.map((product) => (
-            <Link
+          {list.map((product) => (
+            <article
               key={product.id}
-              href={`/products/${product.id}`}
               className="group w-[68%] min-w-[220px] shrink-0 overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-md sm:w-auto sm:min-w-0 sm:shrink"
             >
               <div className="relative aspect-[4/5] bg-fb-cream">
-                <Image
-                  src={product.image}
-                  alt={product.name}
-                  fill
-                  className="object-cover transition duration-500 group-hover:scale-105"
-                  sizes="(max-width: 640px) 70vw, (max-width: 1024px) 50vw, 20vw"
+                <Link href={`/products/${product.id}`} className="absolute inset-0">
+                  <Image
+                    src={product.image}
+                    alt={product.name}
+                    fill
+                    className="object-cover transition duration-500 group-hover:scale-105"
+                    sizes="(max-width: 640px) 70vw, (max-width: 1024px) 50vw, 20vw"
+                  />
+                </Link>
+                <WishlistHeart
+                  product={product}
+                  className="absolute top-3 right-3 z-10 h-11 w-11"
                 />
-                <span className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-white text-fb-pink shadow-sm">
-                  ♥
-                </span>
               </div>
-              <div className="p-3.5">
+              <Link href={`/products/${product.id}`} className="block p-3.5">
                 <h3 className="text-sm font-semibold text-fb-ink">
                   {product.name}
                 </h3>
-                <p className="mt-1 text-xs text-fb-pink">
-                  ★★★★★{" "}
-                  <span className="text-fb-mute">({product.reviews})</span>
-                </p>
                 <p className="mt-2 text-sm font-bold text-fb-ink">
-                  {formatPrice(product.price)}
+                  {formatPrice(product.salePrice || product.price)}
                 </p>
-              </div>
-            </Link>
+              </Link>
+            </article>
           ))}
         </div>
 

@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import { Outfit } from "next/font/google";
 import AnnouncementBar from "./components/AnnouncementBar";
+import CouponAlert from "./components/CouponAlert";
+import CouponBanner from "./components/CouponBanner";
 import MobileBottomNav from "./components/MobileBottomNav";
 import SiteFooter from "./components/SiteFooter";
 import SiteHeader from "./components/SiteHeader";
+import { ShopProvider } from "./lib/ShopProvider";
+import VisitTracker from "./components/VisitTracker";
 import "./globals.css";
 
 const body = Outfit({
@@ -12,21 +16,47 @@ const body = Outfit({
   weight: ["300", "400", "500", "600", "700"],
 });
 
-export const metadata: Metadata = {
-  title: {
-    default: "FemaleBazaar | Intimate Wear for Everyday Confidence",
-    template: "%s | FemaleBazaar",
-  },
-  description:
-    "Discover bras, panties, and soft sets designed for comfort, fit, and confidence.",
-  icons: {
-    icon: [
-      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
-      { url: "/female_bazaar_favicon.png", sizes: "512x512", type: "image/png" },
-    ],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
-  },
+const API_URL =
+  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "http://localhost:4000";
+
+const icons: Metadata["icons"] = {
+  icon: [
+    { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+    { url: "/female_bazaar_favicon.png", sizes: "512x512", type: "image/png" },
+  ],
+  apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  try {
+    const res = await fetch(`${API_URL}/api/settings/public`, { cache: "no-store" });
+    if (!res.ok) throw new Error("Could not load settings");
+    const body = (await res.json()) as {
+      item?: { siteName?: string; metaTitle?: string; metaDesc?: string };
+    };
+    const item = body.item || {};
+    return {
+      title: {
+        default: item.metaTitle || "FemaleBazaar | Intimate Wear for Everyday Confidence",
+        template: `%s | ${item.siteName || "FemaleBazaar"}`,
+      },
+      description:
+        item.metaDesc ||
+        "Discover bras, panties, and soft sets designed for comfort, fit, and confidence.",
+      icons,
+    };
+  } catch {
+    return {
+      title: {
+        default: "FemaleBazaar | Intimate Wear for Everyday Confidence",
+        template: "%s | FemaleBazaar",
+      },
+      description:
+        "Discover bras, panties, and soft sets designed for comfort, fit, and confidence.",
+      icons,
+    };
+  }
+}
 
 export default function RootLayout({
   children,
@@ -48,13 +78,18 @@ export default function RootLayout({
         />
       </head>
       <body className="flex min-h-full flex-col bg-white text-fb-ink">
-        <AnnouncementBar />
-        <SiteHeader />
-        <div className="flex flex-1 flex-col pb-20 lg:pb-0">
-          {children}
-          <SiteFooter />
-        </div>
-        <MobileBottomNav />
+        <ShopProvider>
+          <VisitTracker />
+          <AnnouncementBar />
+          <CouponBanner />
+          <CouponAlert />
+          <SiteHeader />
+          <div className="flex flex-1 flex-col pb-20 lg:pb-0">
+            {children}
+            <SiteFooter />
+          </div>
+          <MobileBottomNav />
+        </ShopProvider>
       </body>
     </html>
   );
