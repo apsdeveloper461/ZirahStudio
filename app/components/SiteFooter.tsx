@@ -15,15 +15,15 @@ const shop = [
 ];
 
 const care = [
-  { href: "/contact", label: "Shipping Info" },
-  { href: "/contact", label: "Returns" },
+  { href: "/shipping", label: "Shipping Info" },
+  { href: "/returns", label: "Returns" },
   { href: "/contact", label: "Contact Us" },
 ];
 
 const company = [
   { href: "/about", label: "About Us" },
-  { href: "/about", label: "Our Story" },
-  { href: "/collections?filter=new", label: "New Arrivals" },
+  { href: "/privacy", label: "Privacy Policy" },
+  { href: "/terms", label: "Terms & Conditions" },
 ];
 
 const sections = [
@@ -260,9 +260,23 @@ export default function SiteFooter() {
       <div className="border-t border-white/10 bg-fb-footer-dark px-4 py-3.5 text-center text-[10px] leading-relaxed text-white/70 sm:px-6 sm:py-4 sm:text-xs lg:px-8">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-1.5 sm:flex-row sm:gap-3">
           <p>{settings.footer || `© ${new Date().getFullYear()} FemaleBazaar. All rights reserved.`}</p>
-          <p className="tracking-wide">
-            Visa · Mastercard · JazzCash · EasyPaisa
-          </p>
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 tracking-wide">
+            <Link href="/privacy" className="hover:text-white">
+              Privacy
+            </Link>
+            <span className="text-white/30">·</span>
+            <Link href="/returns" className="hover:text-white">
+              Returns
+            </Link>
+            <span className="text-white/30">·</span>
+            <Link href="/shipping" className="hover:text-white">
+              Shipping
+            </Link>
+            <span className="text-white/30">·</span>
+            <Link href="/terms" className="hover:text-white">
+              Terms
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

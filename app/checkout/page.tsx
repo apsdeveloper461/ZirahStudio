@@ -333,6 +333,21 @@ export default function CheckoutPage() {
           >
             {saving ? "Placing order..." : "Confirm order"}
           </button>
+          <p className="mt-3 text-xs text-fb-mute">
+            By confirming, you agree to our{" "}
+            <Link href="/terms" className="font-semibold text-fb-pink">
+              Terms
+            </Link>
+            ,{" "}
+            <Link href="/privacy" className="font-semibold text-fb-pink">
+              Privacy
+            </Link>
+            , and{" "}
+            <Link href="/returns" className="font-semibold text-fb-pink">
+              Returns
+            </Link>
+            .
+          </p>
         </div>
 
         <aside className="h-fit rounded-2xl border border-fb-line p-5">
