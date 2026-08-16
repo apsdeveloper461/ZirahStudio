@@ -2,9 +2,9 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
+import { getApiUrl } from "../lib/api-url";
 
-const API_URL =
-  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "http://localhost:4000";
+const API_URL = getApiUrl();
 const VIEWER_KEY = "fb-viewer-id";
 
 function viewerId() {

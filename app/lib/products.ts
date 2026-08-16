@@ -1,7 +1,5 @@
 import type { Product } from '../data/products'
-
-const API_URL =
-  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, '') || 'http://localhost:4000'
+import { getApiUrl } from './api-url'
 
 export type ApiProduct = {
   id: string
@@ -103,21 +101,29 @@ export async function fetchPublicProducts(query?: {
   if (query?.categorySlug) params.set('category_slug', query.categorySlug)
   if (query?.subSlug) params.set('sub_slug', query.subSlug)
 
-  const res = await fetch(`${API_URL}/api/products?${params.toString()}`, {
-    cache: 'no-store',
-  })
-  if (!res.ok) return []
-  const body = (await res.json()) as { items?: ApiProduct[] }
-  return (body.items ?? []).map(toStoreProduct)
+  try {
+    const res = await fetch(`${getApiUrl()}/api/products?${params.toString()}`, {
+      cache: 'no-store',
+    })
+    if (!res.ok) return []
+    const body = (await res.json()) as { items?: ApiProduct[] }
+    return (body.items ?? []).map(toStoreProduct)
+  } catch {
+    return []
+  }
 }
 
 export async function fetchPublicProduct(idOrSlug: string): Promise<Product | null> {
-  const res = await fetch(`${API_URL}/api/products/${idOrSlug}`, {
-    cache: 'no-store',
-  })
-  if (!res.ok) return null
-  const body = (await res.json()) as { item?: ApiProduct }
-  return body.item ? toStoreProduct(body.item) : null
+  try {
+    const res = await fetch(`${getApiUrl()}/api/products/${idOrSlug}`, {
+      cache: 'no-store',
+    })
+    if (!res.ok) return null
+    const body = (await res.json()) as { item?: ApiProduct }
+    return body.item ? toStoreProduct(body.item) : null
+  } catch {
+    return null
+  }
 }
 
 export async function uploadPublicImage(file: File, folder = 'reviews') {
@@ -131,7 +137,7 @@ export async function uploadPublicImage(file: File, folder = 'reviews') {
     reader.readAsDataURL(file)
   })
 
-  const res = await fetch(`${API_URL}/api/uploads`, {
+  const res = await fetch(`${getApiUrl()}/api/uploads`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -153,7 +159,7 @@ export async function submitProductReview(
   const token = typeof window === 'undefined' ? null : window.localStorage.getItem('fb-token')
   const headers: Record<string, string> = { 'Content-Type': 'application/json' }
   if (token) headers['X-Customer-Token'] = token
-  const res = await fetch(`${API_URL}/api/products/${idOrSlug}/reviews`, {
+  const res = await fetch(`${getApiUrl()}/api/products/${idOrSlug}/reviews`, {
     method: 'POST',
     headers,
     body: JSON.stringify(payload),
@@ -167,7 +173,7 @@ export async function submitProductReview(
 }
 
 export async function pingProductView(idOrSlug: string, viewerId: string) {
-  const res = await fetch(`${API_URL}/api/products/${idOrSlug}/view`, {
+  const res = await fetch(`${getApiUrl()}/api/products/${idOrSlug}/view`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ viewer_id: viewerId }),

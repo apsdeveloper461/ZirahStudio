@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { getApiUrl } from "../lib/api-url";
 
-const API_URL =
-  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "http://localhost:4000";
+const API_URL = getApiUrl();
 
 export default function Newsletter() {
   const [email, setEmail] = useState("");

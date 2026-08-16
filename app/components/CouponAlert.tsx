@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { getApiUrl } from "../lib/api-url";
 
 type PublicCoupon = {
   id: string
@@ -11,8 +12,7 @@ type PublicCoupon = {
   value: number
 }
 
-const API_URL =
-  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "http://localhost:4000";
+const API_URL = getApiUrl();
 const DISMISS_KEY = "fb-coupon-popup-closed";
 
 function discountText(coupon: PublicCoupon) {

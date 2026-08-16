@@ -2,9 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { toMenuTree, type ApiCategory, type CategoryMenuItem } from "./categories";
-
-const API_URL =
-  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "http://localhost:4000";
+import { getApiUrl } from "./api-url";
 
 export function useCategoryMenu() {
   const [items, setItems] = useState<CategoryMenuItem[]>([]);
@@ -15,7 +13,7 @@ export function useCategoryMenu() {
 
     async function load() {
       try {
-        const res = await fetch(`${API_URL}/api/categories?status=Active`);
+        const res = await fetch(`${getApiUrl()}/api/categories?status=Active`);
         const body = (await res.json()) as { items?: ApiCategory[] };
         if (alive) setItems(toMenuTree(body.items ?? []));
       } catch {

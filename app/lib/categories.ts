@@ -1,5 +1,4 @@
-const API_URL =
-  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, '') || 'http://localhost:4000'
+import { getApiUrl } from './api-url'
 
 export type ApiCategory = {
   id: string
@@ -37,12 +36,16 @@ export function categoryHref(categorySlug: string, subSlug?: string) {
 }
 
 export async function fetchPublicCategories(): Promise<ApiCategory[]> {
-  const res = await fetch(`${API_URL}/api/categories?status=Active`, {
-    cache: 'no-store',
-  })
-  if (!res.ok) return []
-  const body = (await res.json()) as { items?: ApiCategory[] }
-  return body.items ?? []
+  try {
+    const res = await fetch(`${getApiUrl()}/api/categories?status=Active`, {
+      cache: 'no-store',
+    })
+    if (!res.ok) return []
+    const body = (await res.json()) as { items?: ApiCategory[] }
+    return body.items ?? []
+  } catch {
+    return []
+  }
 }
 
 export function toMenuTree(items: ApiCategory[]): CategoryMenuItem[] {

@@ -1,5 +1,6 @@
-const API_URL =
-  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, '') || 'http://localhost:4000'
+import { getApiUrl } from './api-url'
+
+const API_URL = getApiUrl()
 
 const TOKEN_KEY = 'fb-token'
 const CART_KEY = 'fb-cart'
