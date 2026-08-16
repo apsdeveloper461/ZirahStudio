@@ -16,7 +16,7 @@ const contactItems = [
   },
   {
     title: "Email",
-    lines: ["support@femalebazaar.com", "We reply within 24 hours"],
+    lines: ["femalebazaar06@gmail.com", "We reply within 24 hours"],
   },
   {
     title: "Address",
@@ -145,7 +145,7 @@ export default function ContactPage() {
           <ContactFaq />
           <div className="mt-6 text-center">
             <a
-              href="mailto:support@femalebazaar.com"
+              href="mailto:femalebazaar06@gmail.com"
               className="text-sm font-semibold text-fb-pink hover:underline"
             >
               Need size help? Email us →

@@ -73,7 +73,7 @@ export type PublicStoreSettings = PaymentSettings & {
 export const defaultPublicSettings: PublicStoreSettings = {
   siteName: 'FemaleBazaar',
   tagline: 'Innerwear for every you',
-  email: 'support@femalebazaar.com',
+  email: 'femalebazaar06@gmail.com',
   phone: '0300-0000000',
   currency: 'PKR',
   live: true,

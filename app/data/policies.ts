@@ -95,7 +95,7 @@ export const policies: Record<(typeof policyLinks)[number]["id"], PolicyContent>
       {
         title: "Your choices",
         paragraphs: [
-          "Email support@femalebazaar.com if you want to see, correct, or delete your personal information, or if you want to stop marketing messages. We may still keep order records required for business and law.",
+          "Email femalebazaar06@gmail.com if you want to see, correct, or delete your personal information, or if you want to stop marketing messages. We may still keep order records required for business and law.",
         ],
       },
     ],
@@ -139,7 +139,7 @@ export const policies: Record<(typeof policyLinks)[number]["id"], PolicyContent>
       {
         title: "How to start a return",
         paragraphs: [
-          "Open your account dashboard or email support@femalebazaar.com within 7 days of delivery. Share your order number, product name, and a clear photo if the item is damaged.",
+          "Open your account dashboard or email femalebazaar06@gmail.com within 7 days of delivery. Share your order number, product name, and a clear photo if the item is damaged.",
           "Our team will confirm pickup or the return address. Please pack the item in discreet packaging, just as you received it.",
         ],
       },
@@ -213,7 +213,7 @@ export const policies: Record<(typeof policyLinks)[number]["id"], PolicyContent>
           "Our support team is here for size help, order changes, and delivery questions. We reply within 24 hours on working days. For a change of address, tell us before the order is packed.",
         ],
         bullets: [
-          "Email: support@femalebazaar.com",
+          "Email: femalebazaar06@gmail.com",
           "Hours: Monday to Saturday, 10am to 6pm",
           "We never share photos of your order contents on social media without permission",
         ],
@@ -290,7 +290,7 @@ export const policies: Record<(typeof policyLinks)[number]["id"], PolicyContent>
       {
         title: "Contact",
         paragraphs: [
-          "Questions about these terms can be sent to support@femalebazaar.com. We are based in Pakistan and these terms are governed by the laws of Pakistan.",
+          "Questions about these terms can be sent to femalebazaar06@gmail.com. We are based in Pakistan and these terms are governed by the laws of Pakistan.",
         ],
       },
     ],
