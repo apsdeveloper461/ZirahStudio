@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Outfit } from "next/font/google";
 import AnnouncementBar from "./components/AnnouncementBar";
 import CouponAlert from "./components/CouponAlert";
@@ -90,6 +91,7 @@ export default function RootLayout({
           </div>
           <MobileBottomNav />
         </ShopProvider>
+        <Analytics />
       </body>
     </html>
   );
