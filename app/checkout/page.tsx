@@ -284,12 +284,12 @@ export default function CheckoutPage() {
               </p>
 
               <div className="mt-4 rounded-xl bg-white p-3">
-                <p className="text-xs font-semibold text-fb-mute">Aapko itni amount bhejni hai</p>
+                <p className="text-xs font-semibold text-fb-mute">Amount to send</p>
                 <p className="mt-1 text-xl font-bold text-fb-pink">{formatPrice(total)}</p>
               </div>
 
               <label className="mt-4 block text-sm font-semibold">
-                Aap kitni amount transfer kar rahe hain?
+                How much did you transfer?
                 <input
                   type="number"
                   min={1}

@@ -193,9 +193,6 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
                 formatPrice(product.price)
               )}
             </p>
-            <p className="mt-3 text-sm leading-relaxed text-fb-mute">
-              {product.description}
-            </p>
 
             {product.colors.length ? (
             <div className="mt-6">
@@ -366,6 +363,10 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
                 this product now
               </span>
             </div>
+
+            <p className="mt-6 text-sm leading-relaxed text-fb-mute">
+              {product.description}
+            </p>
           </div>
         </div>
       </section>
