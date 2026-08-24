@@ -26,10 +26,25 @@ function formatPrice(price: number) {
   return `PKR ${price.toLocaleString("en-PK")}`;
 }
 
+function youtubeId(url: string) {
+  const match = url.match(
+    /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{6,})/,
+  );
+  return match?.[1] || "";
+}
+
+type MediaItem = { type: "image" | "video"; src: string };
+
 export default function ProductDetail({ product, related }: ProductDetailProps) {
   const router = useRouter();
   const { buyNowItem, toggleCart, toggleWish, isWished, isInCart, customer, settings } = useShop();
-  const [activeImage, setActiveImage] = useState(product.gallery[0]);
+  const media: MediaItem[] = [
+    ...product.gallery.map((src) => ({ type: "image" as const, src })),
+    ...(product.videos || []).map((src) => ({ type: "video" as const, src })),
+  ];
+  const [activeMedia, setActiveMedia] = useState<MediaItem>(
+    media[0] || { type: "image", src: product.gallery[0] },
+  );
   const [color, setColor] = useState(product.colors[0] ?? null);
   const sizeBands = product.sizeBands?.length
     ? product.sizeBands
@@ -55,6 +70,11 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
   const [hasReviewed, setHasReviewed] = useState(false);
   const [reviewGateReady, setReviewGateReady] = useState(false);
   const stars = Math.max(0, Math.min(5, Math.round(product.rating || 0)));
+  const ytActive = activeMedia.type === "video" ? youtubeId(activeMedia.src) : "";
+
+  useEffect(() => {
+    setActiveMedia(media[0] || { type: "image", src: product.gallery[0] });
+  }, [product.id]);
 
   useEffect(() => {
     setReviewList(product.reviewList || []);
@@ -126,34 +146,71 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
       <section className="bg-white px-4 py-8 sm:px-6 lg:px-8">
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[88px_1fr_1fr] lg:gap-6 xl:grid-cols-[96px_1.05fr_0.95fr]">
           <div className="order-2 flex gap-3 overflow-x-auto lg:order-1 lg:flex-col lg:overflow-visible">
-            {product.gallery.map((image) => (
+            {media.map((item) => (
               <button
-                key={image}
+                key={`${item.type}-${item.src}`}
                 type="button"
-                onClick={() => setActiveImage(image)}
+                onClick={() => setActiveMedia(item)}
                 className={`relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border-2 ${
-                  activeImage === image
+                  activeMedia.src === item.src && activeMedia.type === item.type
                     ? "border-fb-pink"
                     : "border-fb-line hover:border-fb-pink/50"
                 }`}
               >
-                <Image src={image} alt="" fill className="object-cover" sizes="80px" />
+                {item.type === "video" ? (
+                  youtubeId(item.src) ? (
+                    <span className="flex h-full w-full items-center justify-center bg-fb-pink-mist text-fb-pink">
+                      ▶
+                    </span>
+                  ) : (
+                    <video src={item.src} muted className="h-full w-full object-cover" />
+                  )
+                ) : (
+                  <Image src={item.src} alt="" fill className="object-cover" sizes="80px" />
+                )}
+                {item.type === "video" ? (
+                  <span className="absolute inset-0 flex items-center justify-center bg-black/25 text-xs text-white">
+                    ▶
+                  </span>
+                ) : null}
               </button>
             ))}
           </div>
 
           <div className="relative order-1 aspect-[4/5] overflow-hidden rounded-2xl bg-fb-pink-mist lg:order-2">
-            <Image
-              src={activeImage}
-              alt={product.name}
-              fill
-              priority
-              className="object-cover"
-              sizes="(max-width: 1024px) 100vw, 45vw"
-            />
-            <span className="absolute right-4 bottom-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-fb-ink shadow-sm">
-              ⌕
-            </span>
+            {activeMedia.type === "video" ? (
+              ytActive ? (
+                <iframe
+                  src={`https://www.youtube.com/embed/${ytActive}`}
+                  title={product.name}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  className="h-full w-full"
+                />
+              ) : (
+                <video
+                  key={activeMedia.src}
+                  src={activeMedia.src}
+                  controls
+                  playsInline
+                  className="h-full w-full object-cover"
+                />
+              )
+            ) : (
+              <Image
+                src={activeMedia.src}
+                alt={product.name}
+                fill
+                priority
+                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 45vw"
+              />
+            )}
+            {activeMedia.type === "image" ? (
+              <span className="absolute right-4 bottom-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-fb-ink shadow-sm">
+                ⌕
+              </span>
+            ) : null}
           </div>
 
           <div className="order-3">

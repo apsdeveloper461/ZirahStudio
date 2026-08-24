@@ -15,6 +15,8 @@ export type ApiProduct = {
   parent_category_slug: string | null
   image_url: string | null
   images: string[]
+  videos?: string[]
+  video_url?: string | null
   price: number
   sale_price: number | null
   stock: number
@@ -47,6 +49,21 @@ export type ApiProduct = {
 
 const FALLBACK_IMAGE = '/home/product-bra-1.png'
 
+function asVideos(item: ApiProduct) {
+  if (item.videos?.length) return item.videos.filter(Boolean)
+  const raw = String(item.video_url || '').trim()
+  if (!raw) return []
+  if (raw.startsWith('[')) {
+    try {
+      const parsed = JSON.parse(raw) as unknown
+      return Array.isArray(parsed) ? parsed.map(String).filter(Boolean) : [raw]
+    } catch {
+      return [raw]
+    }
+  }
+  return [raw]
+}
+
 export function toStoreProduct(item: ApiProduct): Product {
   const gallery = (item.images?.length ? item.images : item.image_url ? [item.image_url] : [])
     .filter(Boolean)
@@ -68,6 +85,7 @@ export function toStoreProduct(item: ApiProduct): Product {
     reviewList: item.reviews_list || item.fake_reviews || [],
     image,
     gallery: gallery.length ? gallery : [FALLBACK_IMAGE],
+    videos: asVideos(item),
     colors: item.colors?.length ? item.colors : [],
     sizes: item.sizes?.length ? item.sizes : [],
     sizeBands: item.size_bands || [],

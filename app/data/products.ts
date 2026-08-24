@@ -12,6 +12,7 @@ export type Product = {
   sold: number;
   image: string;
   gallery: string[];
+  videos?: string[];
   colors: { name: string; value: string }[];
   sizes: string[];
   sizeBands?: string[];
