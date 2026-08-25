@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import ProductPrice from "../components/product/ProductPrice";
 import { shippingAmount, taxAmount } from "../lib/shop";
 import { useShop } from "../lib/ShopProvider";
 
@@ -60,7 +61,17 @@ export default function CartPage() {
                       {item.size ? `Size ${item.size}` : "Size not selected"}
                       {item.color ? ` · ${item.color}` : ""}
                     </p>
-                    <p className="mt-2 text-sm font-bold text-fb-ink">{formatPrice(item.price)}</p>
+                    <div className="mt-2">
+                      <ProductPrice
+                        item={{
+                          price: item.price,
+                          packQty: item.packQty,
+                          packDisplay: item.packDisplay,
+                        }}
+                        size="sm"
+                        variant="cart"
+                      />
+                    </div>
                     <div className="mt-3 flex items-center justify-between">
                       <div className="inline-flex h-9 items-center rounded-md border border-fb-line">
                         <button

@@ -8,6 +8,7 @@ import CategoriesMegaMenu from "./CategoriesMegaMenu";
 import ShopMegaMenu from "./ShopMegaMenu";
 import { useShop } from "../lib/ShopProvider";
 import { fetchPublicProducts } from "../lib/products";
+import { formatPrice, shopShowPrice } from "../lib/pack-price";
 import type { Product } from "../data/products";
 
 function IconSearch() {
@@ -318,8 +319,7 @@ export default function SiteHeader() {
                               {item.name}
                             </span>
                             <span className="block text-xs text-fb-mute">
-                              {item.category} · PKR{" "}
-                              {(item.salePrice || item.price).toLocaleString("en-PK")}
+                              {item.category} · {formatPrice(shopShowPrice(item))}
                             </span>
                           </span>
                         </Link>

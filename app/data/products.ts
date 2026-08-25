@@ -27,6 +27,8 @@ export type Product = {
   isBestSeller?: boolean;
   onSale?: boolean;
   salePrice?: number;
+  packQty?: number;
+  packDisplay?: "unit" | "pack";
   reviewList?: { name: string; rating: number; comment: string; images?: string[]; created_at?: string }[];
   viewing?: number;
 };

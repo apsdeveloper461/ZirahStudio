@@ -97,6 +97,8 @@ function toCartItem(
     qty: Math.max(1, options?.qty || 1),
     size: options?.size || "",
     color: options?.color || "",
+    packQty: product.packQty,
+    packDisplay: product.packDisplay,
   };
 }
 

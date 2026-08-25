@@ -8,6 +8,7 @@ import { useCategoryMenu } from "../../lib/useCategoryMenu";
 import { fetchPublicProducts } from "../../lib/products";
 import type { Product } from "../../data/products";
 import { useShop } from "../../lib/ShopProvider";
+import ProductPrice from "../product/ProductPrice";
 import WishlistHeart from "./WishlistHeart";
 
 const PAGE_SIZE = 9;
@@ -126,55 +127,59 @@ function FilterPanel({
           </ul>
         </div>
 
-        <div>
-          <h3 className="mb-3 text-xs font-bold tracking-[0.12em] text-fb-ink uppercase">
-            Size
-          </h3>
-          <div className="flex flex-wrap gap-2">
-            {allSizes.map((size) => {
-              const active = selectedSizes.includes(size);
-              return (
-                <button
-                  key={size}
-                  type="button"
-                  onClick={() => toggle(selectedSizes, size, setSelectedSizes)}
-                  className={
-                    active
-                      ? "min-w-10 rounded-md bg-fb-pink px-2 py-1.5 text-xs font-semibold text-white"
-                      : "min-w-10 rounded-md border border-fb-line bg-white px-2 py-1.5 text-xs font-semibold text-fb-ink hover:border-fb-pink"
-                  }
-                >
-                  {size}
-                </button>
-              );
-            })}
+        {selectedCategories.length && allSizes.length ? (
+          <div>
+            <h3 className="mb-3 text-xs font-bold tracking-[0.12em] text-fb-ink uppercase">
+              Size
+            </h3>
+            <div className="flex flex-wrap gap-2">
+              {allSizes.map((size) => {
+                const active = selectedSizes.includes(size);
+                return (
+                  <button
+                    key={size}
+                    type="button"
+                    onClick={() => toggle(selectedSizes, size, setSelectedSizes)}
+                    className={
+                      active
+                        ? "min-w-10 rounded-md bg-fb-pink px-2 py-1.5 text-xs font-semibold text-white"
+                        : "min-w-10 rounded-md border border-fb-line bg-white px-2 py-1.5 text-xs font-semibold text-fb-ink hover:border-fb-pink"
+                    }
+                  >
+                    {size}
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </div>
+        ) : null}
 
-        <div>
-          <h3 className="mb-3 text-xs font-bold tracking-[0.12em] text-fb-ink uppercase">
-            Color
-          </h3>
-          <div className="flex flex-wrap gap-2">
-            {allColors.map((color) => {
-              const active = selectedColors.includes(color.value);
-              return (
-                <button
-                  key={color.name}
-                  type="button"
-                  aria-label={color.name}
-                  onClick={() =>
-                    toggle(selectedColors, color.value, setSelectedColors)
-                  }
-                  className={`h-7 w-7 rounded-full border ${
-                    active ? "border-fb-pink ring-2 ring-fb-pink/40" : "border-fb-line"
-                  }`}
-                  style={{ backgroundColor: color.value }}
-                />
-              );
-            })}
+        {selectedCategories.length && allColors.length ? (
+          <div>
+            <h3 className="mb-3 text-xs font-bold tracking-[0.12em] text-fb-ink uppercase">
+              Color
+            </h3>
+            <div className="flex flex-wrap gap-2">
+              {allColors.map((color) => {
+                const active = selectedColors.includes(color.value);
+                return (
+                  <button
+                    key={color.name}
+                    type="button"
+                    aria-label={color.name}
+                    onClick={() =>
+                      toggle(selectedColors, color.value, setSelectedColors)
+                    }
+                    className={`h-7 w-7 rounded-full border ${
+                      active ? "border-fb-pink ring-2 ring-fb-pink/40" : "border-fb-line"
+                    }`}
+                    style={{ backgroundColor: color.value }}
+                  />
+                );
+              })}
+            </div>
           </div>
-        </div>
+        ) : null}
 
         <div>
           <h3 className="mb-3 text-xs font-bold tracking-[0.12em] text-fb-ink uppercase">
@@ -352,21 +357,43 @@ export default function ShopCatalog() {
     return [...counts.entries()].map(([name, count]) => ({ name, count }));
   }, [products]);
 
+  const categoryProducts = useMemo(() => {
+    if (!selectedCategories.length) return [];
+    return products.filter(
+      (item) =>
+        selectedCategories.includes(item.category) ||
+        (item.parentCategory && selectedCategories.includes(item.parentCategory)),
+    );
+  }, [products, selectedCategories]);
+
   const allSizes = useMemo(
-    () => [...new Set(products.flatMap((item) => item.sizes))],
-    [products],
+    () => [...new Set(categoryProducts.flatMap((item) => item.sizes))],
+    [categoryProducts],
   );
   const allColors = useMemo(() => {
     const map = new Map<string, { name: string; value: string }>();
-    for (const product of products) {
+    for (const product of categoryProducts) {
       for (const color of product.colors) map.set(color.value, color);
     }
     return [...map.values()];
-  }, [products]);
+  }, [categoryProducts]);
   const allFeatures = useMemo(
     () => [...new Set(products.flatMap((item) => item.features))],
     [products],
   );
+
+  useEffect(() => {
+    setSelectedSizes((list) => {
+      const next = list.filter((size) => allSizes.includes(size));
+      return next.length === list.length ? list : next;
+    });
+    setSelectedColors((list) => {
+      const next = list.filter((color) =>
+        allColors.some((item) => item.value === color),
+      );
+      return next.length === list.length ? list : next;
+    });
+  }, [allSizes, allColors]);
 
   const activeFilterCount =
     selectedCategories.length +
@@ -567,20 +594,9 @@ export default function ShopCatalog() {
                           · Sold {(product.sold || 0).toLocaleString("en-PK")}+
                         </span>
                       </p>
-                      <p className="mt-1.5 text-xs font-bold text-fb-ink sm:mt-2 sm:text-sm">
-                        {product.onSale && product.salePrice ? (
-                          <>
-                            <span className="text-fb-pink">
-                              {formatPrice(product.salePrice)}
-                            </span>{" "}
-                            <span className="text-[10px] font-medium text-fb-mute line-through sm:text-xs">
-                              {formatPrice(product.price)}
-                            </span>
-                          </>
-                        ) : (
-                          formatPrice(product.price)
-                        )}
-                      </p>
+                      <div className="mt-1.5 sm:mt-2">
+                        <ProductPrice item={product} size="sm" />
+                      </div>
                       <div className="mt-1.5 flex gap-1 sm:mt-2 sm:gap-1.5">
                         {product.colors.map((color) => (
                           <span

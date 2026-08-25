@@ -15,6 +15,8 @@ export type ShopCartItem = {
   qty: number
   size: string
   color: string
+  packQty?: number
+  packDisplay?: 'unit' | 'pack'
 }
 
 export type ShopWishItem = {
@@ -213,7 +215,10 @@ export function mergeCart(
     } else {
       map.set(key, {
         ...current,
+        ...item,
         qty: mode === 'sum' ? current.qty + qty : Math.max(current.qty, qty),
+        packQty: item.packQty || current.packQty,
+        packDisplay: item.packDisplay || current.packDisplay,
       })
     }
   }
@@ -334,25 +339,21 @@ export function createShopOrder(
 }
 
 export async function uploadShopImage(file: File, folder = 'payments') {
-  const data = await new Promise<string>((resolve, reject) => {
-    const reader = new FileReader()
-    reader.onload = () => {
-      const result = String(reader.result || '')
-      resolve(result.includes(',') ? result.split(',')[1] : result)
-    }
-    reader.onerror = () => reject(new Error('Could not read image'))
-    reader.readAsDataURL(file)
-  })
-
-  return request<{ url: string }>('/api/uploads', {
+  const signed = await request<{ signedUrl: string; url: string }>('/api/uploads/sign', {
     method: 'POST',
     body: JSON.stringify({
       fileName: file.name,
-      contentType: file.type,
-      data,
+      contentType: file.type || 'image/jpeg',
       folder,
     }),
   })
+  const put = await fetch(signed.signedUrl, {
+    method: 'PUT',
+    headers: { 'Content-Type': file.type || 'image/jpeg' },
+    body: file,
+  })
+  if (!put.ok) throw new Error('Could not upload image')
+  return { url: signed.url }
 }
 
 export type AccountOrderItem = {

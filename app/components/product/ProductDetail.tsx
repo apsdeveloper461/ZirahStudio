@@ -6,8 +6,10 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { Product } from "../../data/products";
 import { pingProductView, submitProductReview, uploadPublicImage } from "../../lib/products";
+import { packPay } from "../../lib/pack-price";
 import { fetchReviewStatus, readToken } from "../../lib/shop";
 import { useShop } from "../../lib/ShopProvider";
+import ProductPrice from "./ProductPrice";
 
 type ProductDetailProps = {
   product: Product;
@@ -21,10 +23,6 @@ const tabs = [
   "Shipping & Returns",
   "Reviews",
 ] as const;
-
-function formatPrice(price: number) {
-  return `PKR ${price.toLocaleString("en-PK")}`;
-}
 
 function youtubeId(url: string) {
   const match = url.match(
@@ -69,8 +67,33 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
   const [canReview, setCanReview] = useState(false);
   const [hasReviewed, setHasReviewed] = useState(false);
   const [reviewGateReady, setReviewGateReady] = useState(false);
+  const [zoomOpen, setZoomOpen] = useState(false);
   const stars = Math.max(0, Math.min(5, Math.round(product.rating || 0)));
   const ytActive = activeMedia.type === "video" ? youtubeId(activeMedia.src) : "";
+  const pay = packPay(product);
+  const saveAmount =
+    product.onSale && product.salePrice && product.price > pay
+      ? product.price - pay
+      : 0;
+  const savePercent = saveAmount
+    ? Math.round((saveAmount / product.price) * 100)
+    : 0;
+  const bullets = (product.highlights.length
+    ? product.highlights
+    : product.details
+  ).slice(0, 4);
+  const mediaIndex = Math.max(
+    0,
+    media.findIndex(
+      (item) => item.src === activeMedia.src && item.type === activeMedia.type,
+    ),
+  );
+
+  function showMedia(nextIndex: number) {
+    if (!media.length) return;
+    const next = media[(nextIndex + media.length) % media.length];
+    if (next) setActiveMedia(next);
+  }
 
   useEffect(() => {
     setActiveMedia(media[0] || { type: "image", src: product.gallery[0] });
@@ -103,6 +126,22 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
   }, [product.id, customer?.id]);
 
   useEffect(() => {
+    if (!zoomOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setZoomOpen(false);
+      if (event.key === "ArrowRight") showMedia(mediaIndex + 1);
+      if (event.key === "ArrowLeft") showMedia(mediaIndex - 1);
+    };
+    window.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [zoomOpen, mediaIndex]);
+
+  useEffect(() => {
     const key = "fb-viewer-id";
     let viewerId = window.sessionStorage.getItem(key);
     if (!viewerId) {
@@ -126,7 +165,7 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
   return (
     <>
       <div className="border-b border-fb-line bg-white px-4 py-3 sm:px-6 lg:px-8">
-        <nav className="mx-auto max-w-7xl text-xs text-fb-mute">
+        <nav className="mx-auto max-w-7xl truncate text-xs text-fb-mute">
           <Link href="/" className="hover:text-fb-pink">
             Home
           </Link>
@@ -136,122 +175,205 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
           </Link>
           <span className="mx-2">›</span>
           <Link href="/collections" className="hover:text-fb-pink">
-            {(product.categories?.length
-              ? product.categories.join(" · ")
-              : product.category) || "Shop"}
+            {product.parentCategory || product.category || "Shop"}
           </Link>
           <span className="mx-2">›</span>
           <span className="text-fb-ink">{product.name}</span>
         </nav>
       </div>
 
-      <section className="bg-white px-4 py-8 sm:px-6 lg:px-8">
-        <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[88px_1fr_1fr] lg:gap-6 xl:grid-cols-[96px_1.05fr_0.95fr]">
-          <div className="order-2 flex gap-3 overflow-x-auto lg:order-1 lg:flex-col lg:overflow-visible">
-            {media.map((item) => (
-              <button
-                key={`${item.type}-${item.src}`}
-                type="button"
-                onClick={() => setActiveMedia(item)}
-                className={`relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border-2 ${
-                  activeMedia.src === item.src && activeMedia.type === item.type
-                    ? "border-fb-pink"
-                    : "border-fb-line hover:border-fb-pink/50"
-                }`}
-              >
-                {item.type === "video" ? (
-                  youtubeId(item.src) ? (
-                    <span className="flex h-full w-full items-center justify-center bg-fb-pink-mist text-fb-pink">
-                      ▶
-                    </span>
+      <section className="bg-white px-4 pt-5 pb-28 sm:px-6 sm:pt-8 lg:px-8 lg:pb-12">
+        <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(320px,0.92fr)] lg:items-start lg:gap-10">
+          <div className="min-w-0">
+            <div className="relative overflow-hidden rounded-3xl border border-fb-line bg-[#fbf6f8] shadow-sm">
+              <div className="relative flex min-h-[340px] items-center justify-center sm:min-h-[460px] lg:min-h-[560px]">
+                {activeMedia.type === "video" ? (
+                  ytActive ? (
+                    <iframe
+                      src={`https://www.youtube.com/embed/${ytActive}`}
+                      title={product.name}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      className="h-full min-h-[340px] w-full sm:min-h-[460px] lg:min-h-[560px]"
+                    />
                   ) : (
-                    <video src={item.src} muted className="h-full w-full object-cover" />
+                    <video
+                      key={activeMedia.src}
+                      src={activeMedia.src}
+                      controls
+                      playsInline
+                      className="max-h-[560px] w-full object-contain"
+                    />
                   )
                 ) : (
-                  <Image src={item.src} alt="" fill className="object-cover" sizes="80px" />
+                  <button
+                    type="button"
+                    onClick={() => setZoomOpen(true)}
+                    className="absolute inset-0 cursor-zoom-in"
+                    aria-label="View full image"
+                  >
+                    <Image
+                      src={activeMedia.src}
+                      alt={product.name}
+                      fill
+                      priority
+                      className="object-contain p-3 sm:p-6"
+                      sizes="(max-width: 1024px) 100vw, 52vw"
+                    />
+                  </button>
                 )}
-                {item.type === "video" ? (
-                  <span className="absolute inset-0 flex items-center justify-center bg-black/25 text-xs text-white">
-                    ▶
-                  </span>
-                ) : null}
-              </button>
-            ))}
-          </div>
+              </div>
+              {media.length > 1 ? (
+                <>
+                  <button
+                    type="button"
+                    aria-label="Previous image"
+                    onClick={() => showMedia(mediaIndex - 1)}
+                    className="absolute top-1/2 left-3 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-lg text-fb-ink shadow-md hover:text-fb-pink"
+                  >
+                    ‹
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Next image"
+                    onClick={() => showMedia(mediaIndex + 1)}
+                    className="absolute top-1/2 right-3 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-lg text-fb-ink shadow-md hover:text-fb-pink"
+                  >
+                    ›
+                  </button>
+                </>
+              ) : null}
+              {activeMedia.type === "image" ? (
+                <button
+                  type="button"
+                  onClick={() => setZoomOpen(true)}
+                  className="absolute right-4 bottom-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-semibold text-fb-ink shadow-md hover:text-fb-pink"
+                >
+                  ⌕ View full
+                </button>
+              ) : null}
+              {savePercent ? (
+                <span className="absolute top-4 left-4 z-10 rounded-full bg-fb-pink px-3 py-1 text-[11px] font-bold tracking-wide text-white uppercase shadow-sm">
+                  {savePercent}% off
+                </span>
+              ) : product.isNew ? (
+                <span className="absolute top-4 left-4 z-10 rounded-full bg-fb-ink px-3 py-1 text-[11px] font-bold tracking-wide text-white uppercase shadow-sm">
+                  New
+                </span>
+              ) : null}
+            </div>
 
-          <div className="relative order-1 aspect-[4/5] overflow-hidden rounded-2xl bg-fb-pink-mist lg:order-2">
-            {activeMedia.type === "video" ? (
-              ytActive ? (
-                <iframe
-                  src={`https://www.youtube.com/embed/${ytActive}`}
-                  title={product.name}
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                  className="h-full w-full"
-                />
-              ) : (
-                <video
-                  key={activeMedia.src}
-                  src={activeMedia.src}
-                  controls
-                  playsInline
-                  className="h-full w-full object-cover"
-                />
-              )
-            ) : (
-              <Image
-                src={activeMedia.src}
-                alt={product.name}
-                fill
-                priority
-                className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 45vw"
-              />
-            )}
-            {activeMedia.type === "image" ? (
-              <span className="absolute right-4 bottom-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-fb-ink shadow-sm">
-                ⌕
-              </span>
+            {media.length > 1 ? (
+              <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
+                {media.map((item, index) => {
+                  const active =
+                    activeMedia.src === item.src && activeMedia.type === item.type;
+                  return (
+                    <button
+                      key={`${item.type}-${item.src}`}
+                      type="button"
+                      onClick={() => setActiveMedia(item)}
+                      className={`relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border-2 bg-[#fbf6f8] sm:h-[72px] sm:w-[72px] ${
+                        active
+                          ? "border-fb-pink ring-2 ring-fb-pink/20"
+                          : "border-transparent hover:border-fb-pink/40"
+                      }`}
+                    >
+                      {item.type === "video" ? (
+                        <span className="flex h-full w-full items-center justify-center bg-fb-pink-mist text-fb-pink">
+                          ▶
+                        </span>
+                      ) : (
+                        <Image
+                          src={item.src}
+                          alt=""
+                          fill
+                          className="object-contain p-1"
+                          sizes="72px"
+                        />
+                      )}
+                      {item.type === "video" ? (
+                        <span className="absolute inset-0 flex items-center justify-center bg-black/20 text-xs text-white">
+                          ▶
+                        </span>
+                      ) : null}
+                      <span className="sr-only">Image {index + 1}</span>
+                    </button>
+                  );
+                })}
+              </div>
             ) : null}
           </div>
 
-          <div className="order-3">
-            {product.isBestSeller && (
-              <span className="inline-flex rounded bg-fb-pink-wash px-2.5 py-1 text-[10px] font-bold tracking-[0.14em] text-fb-pink uppercase">
-                Best seller
-              </span>
-            )}
+          <div className="lg:sticky lg:top-24">
+            <div className="flex flex-wrap gap-2">
+              {product.isBestSeller ? (
+                <span className="inline-flex rounded-full bg-fb-pink-wash px-2.5 py-1 text-[10px] font-bold tracking-[0.14em] text-fb-pink uppercase">
+                  Best seller
+                </span>
+              ) : null}
+              {product.onSale ? (
+                <span className="inline-flex rounded-full bg-fb-ink px-2.5 py-1 text-[10px] font-bold tracking-[0.14em] text-white uppercase">
+                  Sale
+                </span>
+              ) : null}
+              {settings.codEnabled ? (
+                <span className="inline-flex rounded-full border border-fb-line bg-white px-2.5 py-1 text-[10px] font-bold tracking-[0.12em] text-fb-charcoal uppercase">
+                  Cash on delivery
+                </span>
+              ) : null}
+            </div>
 
-            <h1 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-medium tracking-tight text-fb-ink sm:text-4xl">
+            <h1 className="mt-3 font-[family-name:var(--font-display)] text-[1.65rem] leading-tight font-medium tracking-tight text-fb-ink sm:text-3xl">
               {product.name}
             </h1>
 
-            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+            <button
+              type="button"
+              onClick={() => {
+                setTab("Reviews");
+                window.document.getElementById("product-tabs")?.scrollIntoView({
+                  behavior: "smooth",
+                  block: "start",
+                });
+              }}
+              className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm"
+            >
               <span className="text-fb-pink">
                 {"★".repeat(stars)}
                 {"☆".repeat(5 - stars)}
               </span>
-              <span className="text-fb-mute">
-                {Number(product.rating || 0).toFixed(1)} ({reviewCount} reviews)
+              <span className="font-semibold text-fb-ink">
+                {Number(product.rating || 0).toFixed(1)}
               </span>
-              <span className="text-fb-mute">·</span>
-              <span className="text-fb-mute">
-                Sold {product.sold.toLocaleString("en-PK")}+
+              <span className="text-fb-mute underline decoration-fb-line underline-offset-2">
+                {reviewCount} reviews
               </span>
+              <span className="text-fb-mute">· Sold {product.sold.toLocaleString("en-PK")}+</span>
+            </button>
+
+            <div className="mt-5 rounded-2xl border border-fb-pink/20 bg-fb-pink-mist/50 p-4">
+              <ProductPrice item={product} size="lg" />
+              {saveAmount ? (
+                <p className="mt-1 text-sm font-semibold text-fb-pink">
+                  You save Rs {saveAmount.toLocaleString("en-PK")}
+                </p>
+              ) : null}
             </div>
 
-            <p className="mt-4 text-2xl font-bold text-fb-ink">
-              {product.onSale && product.salePrice ? (
-                <>
-                  <span className="text-fb-pink">{formatPrice(product.salePrice)}</span>{" "}
-                  <span className="text-base font-medium text-fb-mute line-through">
-                    {formatPrice(product.price)}
-                  </span>
-                </>
-              ) : (
-                formatPrice(product.price)
-              )}
-            </p>
+            {bullets.length ? (
+              <ul className="mt-5 space-y-2">
+                {bullets.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2 text-sm text-fb-charcoal"
+                  >
+                    <span className="mt-0.5 text-fb-pink">✓</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
 
             {product.colors.length ? (
             <div className="mt-6">
@@ -265,10 +387,10 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
                     type="button"
                     aria-label={item.name}
                     onClick={() => setColor(item)}
-                    className={`h-8 w-8 rounded-full border-2 ${
+                    className={`h-9 w-9 rounded-full border-2 shadow-sm ${
                       color?.value === item.value
-                        ? "border-fb-pink"
-                        : "border-fb-line"
+                        ? "border-fb-pink ring-2 ring-fb-pink/30"
+                        : "border-white outline outline-fb-line"
                     }`}
                     style={{ backgroundColor: item.value }}
                   />
@@ -299,8 +421,8 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
                       onClick={() => setBand(item)}
                       className={
                         band === item
-                          ? "min-w-14 rounded-md bg-fb-pink px-3 py-2 text-xs font-semibold text-white"
-                          : "min-w-14 rounded-md border border-fb-line bg-white px-3 py-2 text-xs font-semibold text-fb-ink hover:border-fb-pink"
+                          ? "min-w-12 rounded-full bg-fb-pink px-3 py-2 text-xs font-semibold text-white"
+                          : "min-w-12 rounded-full border border-fb-line bg-white px-3 py-2 text-xs font-semibold text-fb-ink hover:border-fb-pink"
                       }
                     >
                       {item}
@@ -317,8 +439,8 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
                       onClick={() => setLetter(item)}
                       className={
                         letter === item
-                          ? "min-w-14 rounded-md bg-fb-pink px-3 py-2 text-xs font-semibold text-white"
-                          : "min-w-14 rounded-md border border-fb-line bg-white px-3 py-2 text-xs font-semibold text-fb-ink hover:border-fb-pink"
+                          ? "min-w-12 rounded-full bg-fb-pink px-3 py-2 text-xs font-semibold text-white"
+                          : "min-w-12 rounded-full border border-fb-line bg-white px-3 py-2 text-xs font-semibold text-fb-ink hover:border-fb-pink"
                       }
                     >
                       {item}
@@ -329,29 +451,55 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
             </div>
             ) : null}
 
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <div className="inline-flex h-12 items-center rounded-md border border-fb-line">
+            <div className="mt-6 hidden items-center gap-3 sm:flex">
+              <div className="inline-flex h-12 items-center rounded-full border border-fb-line bg-white">
                 <button
                   type="button"
                   aria-label="Decrease quantity"
                   onClick={() => setQty((q) => Math.max(1, q - 1))}
-                  className="h-full px-3 text-lg text-fb-ink"
+                  className="h-full px-4 text-lg text-fb-ink"
                 >
                   −
                 </button>
-                <span className="min-w-8 text-center text-sm font-semibold">
-                  {qty}
-                </span>
+                <span className="min-w-8 text-center text-sm font-semibold">{qty}</span>
                 <button
                   type="button"
                   aria-label="Increase quantity"
                   onClick={() => setQty((q) => q + 1)}
-                  className="h-full px-3 text-lg text-fb-ink"
+                  className="h-full px-4 text-lg text-fb-ink"
                 >
                   +
                 </button>
               </div>
+              <button
+                type="button"
+                aria-label="Wishlist"
+                onClick={() => toggleWish(product)}
+                className={`ml-auto flex h-12 w-12 items-center justify-center rounded-full border transition ${
+                  isWished(product.uuid || product.id)
+                    ? "border-fb-pink bg-fb-pink-mist text-fb-pink"
+                    : "border-fb-line text-fb-pink hover:border-fb-pink"
+                }`}
+              >
+                ♥
+              </button>
+            </div>
 
+            <div className="mt-4 hidden gap-3 sm:grid sm:grid-cols-2">
+              <button
+                type="button"
+                onClick={() => {
+                  buyNowItem(product, {
+                    qty,
+                    size,
+                    color: color?.name || "",
+                  });
+                  router.push("/checkout");
+                }}
+                className="flex h-12 items-center justify-center rounded-full bg-fb-pink text-xs font-bold tracking-[0.14em] text-white uppercase shadow-sm transition hover:bg-fb-pink-deep"
+              >
+                Buy now
+              </button>
               <button
                 type="button"
                 onClick={() =>
@@ -363,74 +511,98 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
                 }
                 className={
                   isInCart(product.uuid || product.id)
-                    ? "inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-md border border-fb-pink bg-fb-pink-mist px-5 text-xs font-bold tracking-[0.12em] text-fb-pink uppercase sm:flex-none sm:min-w-[200px]"
-                    : "inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-md bg-fb-pink px-5 text-xs font-bold tracking-[0.12em] text-white uppercase transition hover:bg-fb-pink-deep sm:flex-none sm:min-w-[200px]"
+                    ? "flex h-12 items-center justify-center rounded-full border border-fb-pink bg-fb-pink-mist text-xs font-bold tracking-[0.12em] text-fb-pink uppercase"
+                    : "flex h-12 items-center justify-center rounded-full border-2 border-fb-pink text-xs font-bold tracking-[0.12em] text-fb-pink uppercase transition hover:bg-fb-pink hover:text-white"
                 }
               >
                 {isInCart(product.uuid || product.id) ? "Added ✓" : "Add to cart"}
               </button>
-
-              <button
-                type="button"
-                aria-label="Wishlist"
-                onClick={() => toggleWish(product)}
-                className={`flex h-12 w-12 items-center justify-center rounded-md border transition ${
-                  isWished(product.uuid || product.id)
-                    ? "border-fb-pink bg-fb-pink-mist text-fb-pink"
-                    : "border-fb-line text-fb-pink hover:border-fb-pink"
-                }`}
-              >
-                ♥
-              </button>
             </div>
 
-            <button
-              type="button"
-              onClick={() => {
-                buyNowItem(product, {
-                  qty,
-                  size,
-                  color: color?.name || "",
-                });
-                router.push("/checkout");
-              }}
-              className="mt-3 flex h-12 w-full items-center justify-center rounded-md border-2 border-fb-pink text-xs font-bold tracking-[0.14em] text-fb-pink uppercase transition hover:bg-fb-pink hover:text-white"
-            >
-              Buy now
-            </button>
-
-            <div className="mt-5 grid grid-cols-2 gap-3 text-xs text-fb-mute sm:grid-cols-4">
+            <div className="mt-5 grid grid-cols-2 gap-2 text-xs text-fb-charcoal sm:grid-cols-4">
               {[
-                "Secure Checkout",
-                "Discreet Packaging",
-                "Easy Returns",
-                "Free Shipping",
-              ].map((item) => (
+                ["🔒", "Secure pay"],
+                ["📦", "Discreet box"],
+                ["↩", "Easy returns"],
+                ["🚚", `Free over ${settings.freeShipMin.toLocaleString("en-PK")}`],
+              ].map(([icon, label]) => (
                 <div
-                  key={item}
-                  className="rounded-lg bg-fb-pink-mist px-2 py-2 text-center"
+                  key={label}
+                  className="rounded-2xl border border-fb-line bg-white px-2 py-2.5 text-center"
                 >
-                  {item}
+                  <p className="text-sm">{icon}</p>
+                  <p className="mt-1 font-medium">{label}</p>
                 </div>
               ))}
             </div>
 
-            <div className="mt-4 flex items-center gap-2 rounded-lg bg-fb-pink-wash px-3 py-2.5 text-xs text-fb-charcoal">
+            <div className="mt-4 flex items-center gap-2 rounded-2xl bg-fb-pink-wash px-3 py-2.5 text-xs text-fb-charcoal">
               <span aria-hidden>👁</span>
               <span>
-                <strong className="text-fb-pink">{viewing} people</strong> are viewing
-                this product now
+                <strong className="text-fb-pink">{viewing} people</strong> are looking
+                at this right now
               </span>
             </div>
-
-            <p className="mt-6 text-sm leading-relaxed text-fb-mute">
-              {product.description}
-            </p>
           </div>
         </div>
       </section>
 
-      <section className="border-y border-fb-line bg-white px-4 py-10 sm:px-6 lg:px-8">
+      {zoomOpen && activeMedia.type === "image" ? (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4"
+          onClick={() => setZoomOpen(false)}
+        >
+          <button
+            type="button"
+            aria-label="Close"
+            onClick={() => setZoomOpen(false)}
+            className="absolute top-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-white text-lg text-fb-ink"
+          >
+            ×
+          </button>
+          <div
+            className="relative h-[86vh] w-full max-w-5xl"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <Image
+              src={activeMedia.src}
+              alt={product.name}
+              fill
+              className="object-contain"
+              sizes="100vw"
+            />
+          </div>
+        </div>
+      ) : null}
+
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-fb-line bg-white/95 p-3 shadow-[0_-8px_24px_rgba(0,0,0,0.08)] backdrop-blur sm:hidden">
+        <div className="flex items-center gap-2">
+          <div className="min-w-0 flex-1">
+            <ProductPrice item={product} size="sm" />
+          </div>
+          <button
+            type="button"
+            onClick={() =>
+              toggleCart(product, { qty, size, color: color?.name || "" })
+            }
+            className="h-11 shrink-0 rounded-full border border-fb-pink px-3 text-[10px] font-bold tracking-wide text-fb-pink uppercase"
+          >
+            Cart
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              buyNowItem(product, { qty, size, color: color?.name || "" });
+              router.push("/checkout");
+            }}
+            className="h-11 shrink-0 rounded-full bg-fb-pink px-4 text-[10px] font-bold tracking-wide text-white uppercase"
+          >
+            Buy now
+          </button>
+        </div>
+      </div>
+
+      <section id="product-tabs" className="border-y border-fb-line bg-white px-4 py-10 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="flex gap-5 overflow-x-auto border-b border-fb-line">
             {tabs.map((item) => (
@@ -745,12 +917,12 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
                 href={`/products/${item.id}`}
                 className="group overflow-hidden rounded-2xl border border-fb-line bg-white shadow-sm transition hover:shadow-md"
               >
-                <div className="relative aspect-[4/5] bg-fb-cream">
+                <div className="relative aspect-[3/4] bg-[#fbf6f8]">
                   <Image
                     src={item.image}
                     alt={item.name}
                     fill
-                    className="object-cover transition duration-500 group-hover:scale-105"
+                    className="object-contain p-2 transition duration-500 group-hover:scale-105"
                     sizes="25vw"
                   />
                   <span className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-white text-fb-pink">
@@ -758,15 +930,15 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
                   </span>
                 </div>
                 <div className="p-3.5">
-                  <h3 className="text-sm font-semibold text-fb-ink">{item.name}</h3>
+                  <h3 className="line-clamp-2 text-sm font-semibold text-fb-ink">{item.name}</h3>
                   <p className="mt-1 text-xs text-fb-pink">
                     {"★".repeat(Math.max(0, Math.min(5, Math.round(item.rating || 0))))}
                     {"☆".repeat(5 - Math.max(0, Math.min(5, Math.round(item.rating || 0))))}
                     <span className="text-fb-mute"> ({item.reviews})</span>
                   </p>
-                  <p className="mt-2 text-sm font-bold text-fb-ink">
-                    {formatPrice(item.price)}
-                  </p>
+                  <div className="mt-2">
+                    <ProductPrice item={item} size="sm" />
+                  </div>
                 </div>
               </Link>
             ))}

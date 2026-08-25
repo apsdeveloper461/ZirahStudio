@@ -23,6 +23,8 @@ export type ApiProduct = {
   video_url?: string | null
   price: number
   sale_price: number | null
+  pack_qty?: number | null
+  pack_display?: 'unit' | 'pack' | null
   stock: number
   stock_status: string
   status: string
@@ -114,6 +116,8 @@ export function toStoreProduct(item: ApiProduct): Product {
     isBestSeller: item.is_best_seller,
     onSale: Boolean(item.sale_price),
     salePrice: item.sale_price ? Number(item.sale_price) : undefined,
+    packQty: item.pack_qty && item.pack_qty >= 2 ? Number(item.pack_qty) : undefined,
+    packDisplay: item.pack_display === 'unit' ? 'unit' : item.pack_qty && item.pack_qty >= 2 ? 'pack' : undefined,
   }
 }
 
@@ -152,29 +156,31 @@ export async function fetchPublicProduct(idOrSlug: string): Promise<Product | nu
 }
 
 export async function uploadPublicImage(file: File, folder = 'reviews') {
-  const data = await new Promise<string>((resolve, reject) => {
-    const reader = new FileReader()
-    reader.onload = () => {
-      const result = String(reader.result || '')
-      resolve(result.includes(',') ? result.split(',')[1] : result)
-    }
-    reader.onerror = () => reject(new Error('Could not read image'))
-    reader.readAsDataURL(file)
-  })
-
-  const res = await fetch(`${getApiUrl()}/api/uploads`, {
+  const signRes = await fetch(`${getApiUrl()}/api/uploads/sign`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       fileName: file.name,
-      contentType: file.type,
-      data,
+      contentType: file.type || 'image/jpeg',
       folder,
     }),
   })
-  const body = (await res.json().catch(() => ({}))) as { url?: string; error?: string }
-  if (!res.ok || !body.url) throw new Error(body.error || 'Could not upload image')
-  return body.url
+  const signed = (await signRes.json().catch(() => ({}))) as {
+    signedUrl?: string
+    url?: string
+    error?: string
+  }
+  if (!signRes.ok || !signed.signedUrl || !signed.url) {
+    throw new Error(signed.error || 'Could not start image upload')
+  }
+
+  const put = await fetch(signed.signedUrl, {
+    method: 'PUT',
+    headers: { 'Content-Type': file.type || 'image/jpeg' },
+    body: file,
+  })
+  if (!put.ok) throw new Error('Could not upload image')
+  return signed.url
 }
 
 export async function submitProductReview(

@@ -5,11 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { applyShopCoupon, shippingAmount, taxAmount, uploadShopImage } from "../lib/shop";
+import { formatPrice, packCount, packUnit } from "../lib/pack-price";
 import { useShop } from "../lib/ShopProvider";
-
-function formatPrice(price: number) {
-  return `PKR ${price.toLocaleString("en-PK")}`;
-}
 
 const inputClass =
   "mt-1.5 h-11 w-full rounded-md border border-fb-line px-3 text-sm outline-none focus:border-fb-pink";
@@ -364,6 +361,11 @@ export default function CheckoutPage() {
                     {item.qty} × {formatPrice(item.price)}
                     {item.size ? ` · ${item.size}` : ""}
                   </p>
+                  {packCount(item) ? (
+                    <p className="text-xs font-semibold text-fb-pink">
+                      {formatPrice(packUnit(item.price, packCount(item)))} × {packCount(item)}
+                    </p>
+                  ) : null}
                 </div>
               </li>
             ))}
