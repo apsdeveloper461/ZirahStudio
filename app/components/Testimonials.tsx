@@ -1,17 +1,17 @@
 const testimonials = [
   {
     name: "Ayesha K.",
-    text: "The softest bras I have owned. Fit is honest and comfort lasts all day.",
+    text: "Soft bras, honest fit, and I also ordered face care in the same checkout. One shop is so easy.",
     initials: "A",
   },
   {
     name: "Sara M.",
-    text: "Beautiful sets and packaging. Finally found everyday pieces I love.",
+    text: "Beauty products arrived well packed. Packaging is neat for innerwear and makeup both.",
     initials: "S",
   },
   {
     name: "Hira R.",
-    text: "Quality feels premium. Size guide helped me get the perfect fit first try.",
+    text: "Kitchen tools look as pretty as the photos. I shop innerwear and home stuff here now.",
     initials: "H",
   },
 ];

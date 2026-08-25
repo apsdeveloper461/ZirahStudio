@@ -3,6 +3,7 @@ export type Product = {
   uuid?: string;
   name: string;
   category: string;
+  categories?: string[];
   categorySlug?: string;
   parentCategory?: string;
   parentCategorySlug?: string;

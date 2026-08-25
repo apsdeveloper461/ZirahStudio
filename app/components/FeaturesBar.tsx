@@ -1,7 +1,21 @@
 const features = [
   {
+    title: "Many Categories",
+    text: "Innerwear to home",
+    icon: (
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden>
+        <path
+          d="M4 6h7v12H4V6zm9 0h7v5h-7V6zm0 7h7v5h-7v-5z"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinejoin="round"
+        />
+      </svg>
+    ),
+  },
+  {
     title: "Premium Quality",
-    text: "Finest fabric for you",
+    text: "Picked for everyday life",
     icon: (
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden>
         <path
@@ -13,29 +27,18 @@ const features = [
     ),
   },
   {
-    title: "Perfect Fit",
-    text: "Comfort in every size",
+    title: "Nationwide",
+    text: "Delivered across Pakistan",
     icon: (
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden>
         <path
-          d="M4 10c2-3 4-4 8-4s6 1 8 4l-2 8H6l-2-8z"
+          d="M3 7h11v10H3V7zm11 3h4l3 3v4h-7v-7z"
           stroke="currentColor"
           strokeWidth="1.6"
           strokeLinejoin="round"
         />
-      </svg>
-    ),
-  },
-  {
-    title: "All Day Comfort",
-    text: "Light, soft & breathable",
-    icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden>
-        <path
-          d="M12 20c4-3 7-6 7-10a7 7 0 10-14 0c0 4 3 7 7 10z"
-          stroke="currentColor"
-          strokeWidth="1.6"
-        />
+        <circle cx="7.5" cy="18.5" r="1.5" fill="currentColor" />
+        <circle cx="17.5" cy="18.5" r="1.5" fill="currentColor" />
       </svg>
     ),
   },

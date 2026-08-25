@@ -136,7 +136,9 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
           </Link>
           <span className="mx-2">›</span>
           <Link href="/collections" className="hover:text-fb-pink">
-            {product.category}
+            {(product.categories?.length
+              ? product.categories.join(" · ")
+              : product.category) || "Shop"}
           </Link>
           <span className="mx-2">›</span>
           <span className="text-fb-ink">{product.name}</span>

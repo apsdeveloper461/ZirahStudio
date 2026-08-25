@@ -51,7 +51,7 @@ export default function Newsletter() {
               Get 10% Off Your First Order
             </h2>
             <p className="mt-1 text-sm text-fb-mute">
-              Join our list for soft drops and early offers.
+              Offers on innerwear, beauty, kitchen and home.
             </p>
           </div>
         </div>

@@ -9,6 +9,10 @@ export type ApiProduct = {
   description: string
   short_description: string
   category_id: string | null
+  category_ids?: string[]
+  category_links?: { id: string; name: string; slug: string; parent_id: string | null }[]
+  category_slugs?: string[]
+  parent_slugs?: string[]
   category_name: string | null
   category_slug: string | null
   parent_category_name: string | null
@@ -77,6 +81,9 @@ export function toStoreProduct(item: ApiProduct): Product {
     categorySlug: item.category_slug || undefined,
     parentCategory: item.parent_category_name || undefined,
     parentCategorySlug: item.parent_category_slug || undefined,
+    categories: (item.category_links?.length
+      ? item.category_links.map((row) => row.name)
+      : [item.category_name, item.parent_category_name].filter(Boolean)) as string[],
     price: Number(item.price || 0),
     rating: Number(item.avg_rating ?? item.rating ?? 0),
     reviews: Number(item.review_total ?? item.review_count ?? 0),
