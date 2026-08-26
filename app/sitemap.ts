@@ -54,6 +54,10 @@ function absoluteImage(src?: string | null) {
   return "";
 }
 
+function xmlUrl(url: string) {
+  return url.replace(/&(?!amp;|lt;|gt;|quot;|apos;)/g, "&amp;");
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const site = getSiteUrl();
   const now = new Date();
@@ -64,7 +68,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]);
 
   const pages: MetadataRoute.Sitemap = STATIC_PAGES.map((page) => ({
-    url: `${site}${page.path}`,
+    url: xmlUrl(`${site}${page.path}`),
     lastModified: now,
     changeFrequency: page.changeFrequency,
     priority: page.priority,
@@ -73,13 +77,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const categoryPages: MetadataRoute.Sitemap = toMenuTree(categories).flatMap(
     (parent) => [
       {
-        url: `${site}${categoryHref(parent.slug)}`,
+        url: xmlUrl(`${site}${categoryHref(parent.slug)}`),
         lastModified: now,
         changeFrequency: "weekly" as const,
         priority: 0.8,
       },
       ...parent.subs.map((sub) => ({
-        url: `${site}${categoryHref(parent.slug, sub.slug)}`,
+        url: xmlUrl(`${site}${categoryHref(parent.slug, sub.slug)}`),
         lastModified: now,
         changeFrequency: "weekly" as const,
         priority: 0.7,
@@ -93,11 +97,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       if (!slug) return null;
       const image = absoluteImage(item.image_url || item.images?.[0]);
       return {
-        url: `${site}/products/${slug}`,
+        url: xmlUrl(`${site}/products/${slug}`),
         lastModified: item.created_at ? new Date(item.created_at) : now,
         changeFrequency: "weekly" as const,
         priority: 0.9,
-        ...(image ? { images: [image] } : {}),
+        ...(image ? { images: [xmlUrl(image)] } : {}),
       };
     })
     .filter((item): item is NonNullable<typeof item> => Boolean(item));
