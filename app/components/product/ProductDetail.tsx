@@ -182,7 +182,7 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
         </nav>
       </div>
 
-      <section className="bg-white px-4 pt-5 pb-28 sm:px-6 sm:pt-8 lg:px-8 lg:pb-12">
+      <section className="bg-white px-4 pt-5 pb-40 sm:px-6 sm:pt-8 lg:px-8 lg:pb-12">
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(320px,0.92fr)] lg:items-start lg:gap-10">
           <div className="min-w-0">
             <div className="relative overflow-hidden rounded-3xl border border-fb-line bg-[#fbf6f8] shadow-sm">
@@ -451,7 +451,7 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
             </div>
             ) : null}
 
-            <div className="mt-6 hidden items-center gap-3 sm:flex">
+            <div className="mt-6 flex items-center gap-3">
               <div className="inline-flex h-12 items-center rounded-full border border-fb-line bg-white">
                 <button
                   type="button"
@@ -485,7 +485,7 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
               </button>
             </div>
 
-            <div className="mt-4 hidden gap-3 sm:grid sm:grid-cols-2">
+            <div className="mt-4 grid grid-cols-2 gap-3">
               <button
                 type="button"
                 onClick={() => {
@@ -575,7 +575,7 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
         </div>
       ) : null}
 
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-fb-line bg-white/95 p-3 shadow-[0_-8px_24px_rgba(0,0,0,0.08)] backdrop-blur sm:hidden">
+      <div className="fixed inset-x-0 bottom-[4.75rem] z-[60] border-t border-fb-line bg-white/95 p-3 shadow-[0_-8px_24px_rgba(0,0,0,0.08)] backdrop-blur lg:hidden">
         <div className="flex items-center gap-2">
           <div className="min-w-0 flex-1">
             <ProductPrice item={product} size="sm" />
