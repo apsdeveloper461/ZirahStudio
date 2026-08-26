@@ -101,6 +101,45 @@ const WORLD_DEFS = [
   },
 ] as const;
 
+const INNERWEAR_RE =
+  /\b(bras?|pant(y|ies)|lingerie|shapewear|sleepwear|nightwear|nightdress|innerwear|sports\s*bras?)\b/i;
+
+function isInnerwearLead(item: {
+  name?: string;
+  slug?: string;
+  label?: string;
+  href?: string;
+}) {
+  const name = (item.name || item.label || "").trim();
+  const slug = (item.slug || "").trim().replace(/-/g, " ");
+  const href = decodeURIComponent(item.href || "");
+  return (
+    INNERWEAR_RE.test(name) ||
+    INNERWEAR_RE.test(slug) ||
+    /[?&]category=(bras|panties|lingerie-sets|shapewear|sleepwear|sports-bras)(?:&|$)/i.test(
+      href,
+    )
+  );
+}
+
+export function innerwearLast<
+  T extends { name?: string; slug?: string; label?: string; href?: string },
+>(items: T[]): T[] {
+  const last: T[] = [];
+  const rest: T[] = [];
+  for (const item of items) {
+    if (isInnerwearLead(item)) last.push(item);
+    else rest.push(item);
+  }
+  return [...rest, ...last];
+}
+
+function capHeroSlides(slides: HeroSlide[], max = 8): HeroSlide[] {
+  const last = slides.filter(isInnerwearLead);
+  const rest = slides.filter((item) => !isInnerwearLead(item));
+  return [...rest.slice(0, Math.max(0, max - last.length)), ...last];
+}
+
 export function buildHeroSlides(categories: CategoryMenuItem[]): HeroSlide[] {
   const fromCats = categories
     .filter((item) => item.banner || item.image)
@@ -111,13 +150,13 @@ export function buildHeroSlides(categories: CategoryMenuItem[]): HeroSlide[] {
       href: categoryHref(item.slug),
     }));
 
-  if (fromCats.length >= 6) return fromCats.slice(0, 8);
+  if (fromCats.length >= 6) return capHeroSlides(fromCats);
 
   const used = new Set(fromCats.map((item) => item.label.toLowerCase()));
   const extras = FALLBACK_SLIDES.filter(
     (item) => !used.has(item.label.toLowerCase()),
   );
-  return [...fromCats, ...extras].slice(0, 8);
+  return capHeroSlides([...fromCats, ...extras]);
 }
 
 export function buildShopWorlds(categories: CategoryMenuItem[]): ShopWorld[] {

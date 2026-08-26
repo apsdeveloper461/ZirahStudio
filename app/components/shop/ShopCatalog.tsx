@@ -537,7 +537,7 @@ export default function ShopCatalog() {
             <div
               className={
                 view === "grid"
-                  ? "grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-3"
+                  ? "grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 xl:grid-cols-4"
                   : "grid gap-3 sm:gap-4"
               }
             >
@@ -546,15 +546,15 @@ export default function ShopCatalog() {
                   key={product.id}
                   className={
                     view === "grid"
-                      ? "group overflow-hidden rounded-xl border border-fb-line bg-white shadow-sm transition hover:shadow-md sm:rounded-2xl"
-                      : "group grid overflow-hidden rounded-xl border border-fb-line bg-white shadow-sm transition hover:shadow-md sm:grid-cols-[180px_1fr] sm:rounded-2xl"
+                      ? "group overflow-hidden rounded-lg border border-fb-line bg-white shadow-sm transition hover:shadow-md sm:rounded-xl"
+                      : "group grid overflow-hidden rounded-xl border border-fb-line bg-white shadow-sm transition hover:shadow-md sm:grid-cols-[140px_1fr] sm:rounded-2xl"
                   }
                 >
                   <div
                     className={
                       view === "grid"
-                        ? "relative aspect-[4/5] bg-fb-cream"
-                        : "relative aspect-[4/5] bg-fb-cream sm:aspect-auto sm:min-h-[180px]"
+                        ? "relative aspect-[3/4] bg-fb-cream"
+                        : "relative aspect-[3/4] bg-fb-cream sm:aspect-auto sm:min-h-[140px]"
                     }
                   >
                     <Link
@@ -566,26 +566,26 @@ export default function ShopCatalog() {
                         alt={product.name}
                         fill
                         className="object-cover transition duration-500 group-hover:scale-105"
-                        sizes="(max-width: 640px) 50vw, (max-width: 1280px) 33vw, 25vw"
+                        sizes="(max-width: 640px) 50vw, (max-width: 1280px) 25vw, 18vw"
                       />
                     </Link>
                     {(product.onSale || product.isNew) && (
-                      <span className="pointer-events-none absolute top-2 left-2 rounded bg-fb-pink px-1.5 py-0.5 text-[9px] font-bold tracking-wide text-white uppercase sm:top-3 sm:left-3 sm:px-2 sm:py-1 sm:text-[10px]">
+                      <span className="pointer-events-none absolute top-1.5 left-1.5 rounded bg-fb-pink px-1.5 py-0.5 text-[8px] font-bold tracking-wide text-white uppercase sm:top-2 sm:left-2 sm:text-[9px]">
                         {product.onSale ? "Sale" : "New"}
                       </span>
                     )}
                     <WishlistHeart
                       product={product}
-                      className="absolute top-2 right-2 z-10 h-11 w-11 sm:top-3 sm:right-3 sm:h-12 sm:w-12"
+                      className="absolute top-1.5 right-1.5 z-10 h-8 w-8 sm:top-2 sm:right-2 sm:h-9 sm:w-9"
                     />
                   </div>
 
-                  <div className="p-2.5 sm:p-4">
+                  <div className="p-2 sm:p-2.5">
                     <Link href={`/products/${product.id}`} className="block">
-                      <h3 className="line-clamp-2 text-xs font-semibold text-fb-ink sm:text-sm">
+                      <h3 className="line-clamp-2 text-[11px] font-semibold leading-snug text-fb-ink sm:text-xs">
                         {product.name}
                       </h3>
-                      <p className="mt-1 text-[10px] text-fb-pink sm:text-xs">
+                      <p className="mt-0.5 text-[9px] text-fb-pink sm:text-[10px]">
                         {"★".repeat(starCount(product.rating))}
                         {"☆".repeat(5 - starCount(product.rating))}{" "}
                         <span className="text-fb-mute">({product.reviews})</span>
@@ -594,27 +594,27 @@ export default function ShopCatalog() {
                           · Sold {(product.sold || 0).toLocaleString("en-PK")}+
                         </span>
                       </p>
-                      <div className="mt-1.5 sm:mt-2">
+                      <div className="mt-1">
                         <ProductPrice item={product} size="sm" />
                       </div>
-                      <div className="mt-1.5 flex gap-1 sm:mt-2 sm:gap-1.5">
+                      <div className="mt-1 flex gap-1">
                         {product.colors.map((color) => (
                           <span
                             key={`${product.id}-${color.value}`}
-                            className="h-3 w-3 rounded-full border border-fb-line sm:h-3.5 sm:w-3.5"
+                            className="h-2.5 w-2.5 rounded-full border border-fb-line sm:h-3 sm:w-3"
                             style={{ backgroundColor: color.value }}
                           />
                         ))}
                       </div>
                     </Link>
-                    <div className="mt-2.5 grid grid-cols-2 gap-1.5 sm:mt-3 sm:gap-2">
+                    <div className="mt-2 grid grid-cols-2 gap-1 sm:gap-1.5">
                       <button
                         type="button"
                         onClick={() => toggleCart(product, defaultBuyOptions(product))}
                         className={
                           isInCart(product.uuid || product.id)
-                            ? "inline-flex h-8 items-center justify-center rounded-md border border-fb-pink bg-fb-pink-mist px-1 text-[9px] font-bold tracking-wide text-fb-pink uppercase sm:h-9 sm:text-[10px]"
-                            : "inline-flex h-8 items-center justify-center rounded-md bg-fb-pink px-1 text-[9px] font-bold tracking-wide text-white uppercase transition hover:bg-fb-pink-deep sm:h-9 sm:text-[10px]"
+                            ? "inline-flex h-7 items-center justify-center rounded-md border border-fb-pink bg-fb-pink-mist px-1 text-[8px] font-bold tracking-wide text-fb-pink uppercase sm:h-8 sm:text-[9px]"
+                            : "inline-flex h-7 items-center justify-center rounded-md bg-fb-pink px-1 text-[8px] font-bold tracking-wide text-white uppercase transition hover:bg-fb-pink-deep sm:h-8 sm:text-[9px]"
                         }
                       >
                         {isInCart(product.uuid || product.id) ? "Added ✓" : "Add to cart"}
@@ -625,7 +625,7 @@ export default function ShopCatalog() {
                           buyNowItem(product, defaultBuyOptions(product));
                           router.push("/checkout");
                         }}
-                        className="inline-flex h-8 items-center justify-center rounded-md border border-fb-pink px-1 text-[9px] font-bold tracking-wide text-fb-pink uppercase transition hover:bg-fb-pink hover:text-white sm:h-9 sm:text-[10px]"
+                        className="inline-flex h-7 items-center justify-center rounded-md border border-fb-pink px-1 text-[8px] font-bold tracking-wide text-fb-pink uppercase transition hover:bg-fb-pink hover:text-white sm:h-8 sm:text-[9px]"
                       >
                         Buy now
                       </button>

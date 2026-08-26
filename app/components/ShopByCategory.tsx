@@ -1,14 +1,17 @@
 import CategoryCarousel from "./CategoryCarousel";
 import { fetchPublicCategories, toMenuTree } from "../lib/categories";
+import { innerwearLast } from "../lib/home";
 
 export default async function ShopByCategory() {
-  const items = toMenuTree(await fetchPublicCategories())
-    .filter((item) => item)
-    .map((item) => ({
-      name: item.name,
-      slug: item.slug,
-      image: item.image,
-    }));
+  const items = innerwearLast(
+    toMenuTree(await fetchPublicCategories())
+      .filter((item) => item)
+      .map((item) => ({
+        name: item.name,
+        slug: item.slug,
+        image: item.image,
+      })),
+  );
 
   return (
     <section className="bg-white py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
