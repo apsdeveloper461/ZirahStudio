@@ -59,8 +59,16 @@ export default function SiteFooter() {
   const phoneHref = phoneTelHref(settings.phone);
   const mailHref = `mailto:${settings.email}`;
   const socials = [
-    { href: settings.facebook, label: "Facebook" },
-    { href: settings.instagram, label: "Instagram" },
+    {
+      href:
+        settings.facebook ||
+        "https://www.facebook.com/profile.php?id=61593338739253",
+      label: "Facebook",
+    },
+    {
+      href: settings.instagram || "https://www.instagram.com/femalebazaar06/",
+      label: "Instagram",
+    },
     { href: settings.tiktok, label: "TikTok" },
   ].filter((item) => item.href);
 

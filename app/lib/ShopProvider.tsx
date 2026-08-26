@@ -144,7 +144,15 @@ export function ShopProvider({ children }: { children: ReactNode }) {
 
       try {
         const store = await fetchStoreSettings();
-        if (!cancelled) setSettings(store.item);
+        if (!cancelled) {
+          setSettings({
+            ...store.item,
+            facebook:
+              store.item.facebook || defaultPublicSettings.facebook,
+            instagram:
+              store.item.instagram || defaultPublicSettings.instagram,
+          });
+        }
       } catch {
         // keep defaults if settings API is down
       }

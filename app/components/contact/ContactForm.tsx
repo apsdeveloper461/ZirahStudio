@@ -1,17 +1,37 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { submitContactMessage } from "../../lib/shop";
 
 export default function ContactForm() {
   const [sent, setSent] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
 
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setSent(true);
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    setSaving(true);
+    setError("");
+    try {
+      await submitContactMessage({
+        name: String(data.get("name") || ""),
+        email: String(data.get("email") || ""),
+        subject: String(data.get("subject") || ""),
+        message: String(data.get("message") || ""),
+      });
+      setSent(true);
+      form.reset();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not send message");
+    } finally {
+      setSaving(false);
+    }
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4">
+    <form onSubmit={(event) => void onSubmit(event)} className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block">
           <span className="mb-1.5 block text-xs font-semibold tracking-wide text-fb-ink uppercase">
@@ -68,6 +88,7 @@ export default function ContactForm() {
           required
           name="message"
           rows={5}
+          minLength={8}
           placeholder="Write your message..."
           className="w-full resize-y rounded-xl border border-fb-line bg-white px-4 py-3 text-sm outline-none transition focus:border-fb-pink"
         />
@@ -75,14 +96,18 @@ export default function ContactForm() {
 
       <button
         type="submit"
-        className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-fb-pink text-xs font-bold tracking-[0.14em] text-white uppercase transition hover:bg-fb-pink-deep"
+        disabled={saving}
+        className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-fb-pink text-xs font-bold tracking-[0.14em] text-white uppercase transition hover:bg-fb-pink-deep disabled:opacity-60"
       >
-        Send message →
+        {saving ? "Sending..." : "Send message →"}
       </button>
+
+      {error ? <p className="text-sm text-rose-600">{error}</p> : null}
 
       {sent && (
         <p className="rounded-xl bg-fb-pink-wash px-4 py-3 text-sm text-fb-pink">
-          Thank you! Your message has been noted. We will reply soon.
+          Thank you! We received your message. Admin will reply within 24 hours.
+          Please check your email.
         </p>
       )}
     </form>

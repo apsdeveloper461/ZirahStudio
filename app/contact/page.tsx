@@ -26,6 +26,16 @@ const contactItems = [
     title: "Working Hours",
     lines: ["Monday – Saturday: 9AM – 8PM", "Sunday: Closed"],
   },
+  {
+    title: "Instagram",
+    lines: ["@femalebazaar06"],
+    href: "https://www.instagram.com/femalebazaar06/",
+  },
+  {
+    title: "Facebook",
+    lines: ["Female Bazaar"],
+    href: "https://www.facebook.com/profile.php?id=61593338739253",
+  },
 ];
 
 export default function ContactPage() {
@@ -90,11 +100,23 @@ export default function ContactPage() {
                     <p className="text-sm font-semibold text-fb-ink">
                       {item.title}
                     </p>
-                    {item.lines.map((line) => (
-                      <p key={line} className="mt-0.5 text-sm text-fb-mute">
-                        {line}
-                      </p>
-                    ))}
+                    {item.lines.map((line) =>
+                      "href" in item && item.href ? (
+                        <a
+                          key={line}
+                          href={item.href}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="mt-0.5 block text-sm text-fb-pink hover:underline"
+                        >
+                          {line}
+                        </a>
+                      ) : (
+                        <p key={line} className="mt-0.5 text-sm text-fb-mute">
+                          {line}
+                        </p>
+                      ),
+                    )}
                   </div>
                 </li>
               ))}

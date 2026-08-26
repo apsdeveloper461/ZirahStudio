@@ -99,8 +99,8 @@ export const defaultPublicSettings: PublicStoreSettings = {
   freeShipMin: 5000,
   taxOn: false,
   taxRate: 0,
-  facebook: '',
-  instagram: '',
+  facebook: 'https://www.facebook.com/profile.php?id=61593338739253',
+  instagram: 'https://www.instagram.com/femalebazaar06/',
   tiktok: '',
   metaTitle: 'FemaleBazaar | Innerwear for every you',
   metaDesc: 'Shop bras, panties, and lingerie with comfort and confidence.',
@@ -426,4 +426,16 @@ export function fetchReviewStatus(productId: string, token?: string | null) {
     `/api/account/review-status?productId=${encodeURIComponent(productId)}`,
     { token },
   )
+}
+
+export function submitContactMessage(payload: {
+  name: string
+  email: string
+  subject: string
+  message: string
+}) {
+  return request<{ ok: boolean }>('/api/contact', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })
 }
