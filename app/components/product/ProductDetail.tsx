@@ -182,7 +182,7 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
         </nav>
       </div>
 
-      <section className="bg-white px-4 pt-5 pb-40 sm:px-6 sm:pt-8 lg:px-8 lg:pb-12">
+      <section className="bg-white px-4 pt-5 pb-5 sm:px-6 sm:pt-8 sm:pb-8 lg:px-8 lg:pb-12">
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(320px,0.92fr)] lg:items-start lg:gap-10">
           <div className="min-w-0">
             <div className="relative overflow-hidden rounded-3xl border border-fb-line bg-[#fbf6f8] shadow-sm">
@@ -896,7 +896,7 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
         </div>
       </section>
 
-      <section className="bg-white px-4 py-12 sm:px-6 lg:px-8">
+      <section className="bg-white px-4 pt-12 pb-24 sm:px-6 lg:px-8 lg:pb-12">
         <div className="mx-auto max-w-7xl">
           <div className="mb-6 flex items-end justify-between gap-3">
             <h2 className="font-[family-name:var(--font-display)] text-3xl text-fb-ink">
