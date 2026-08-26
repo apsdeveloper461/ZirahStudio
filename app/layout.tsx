@@ -23,10 +23,14 @@ const API_URL = getApiUrl();
 const icons: Metadata["icons"] = {
   icon: [
     { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
-    { url: "/female_bazaar_favicon.png", sizes: "512x512", type: "image/png" },
+    { url: "/femalebazaar-favicon.png", sizes: "512x512", type: "image/png" },
   ],
   apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
 };
+
+const googleVerification = {
+  google: "gGdujc8ceEhKoD-3ZSTxs0hqH1kvQKzBeBg4Y0iQw8A",
+} as const;
 
 export async function generateMetadata(): Promise<Metadata> {
   try {
@@ -45,6 +49,7 @@ export async function generateMetadata(): Promise<Metadata> {
         item.metaDesc ||
         "Discover bras, panties, and soft sets designed for comfort, fit, and confidence.",
       icons,
+      verification: googleVerification,
     };
   } catch {
     return {
@@ -55,6 +60,7 @@ export async function generateMetadata(): Promise<Metadata> {
       description:
         "Discover bras, panties, and soft sets designed for comfort, fit, and confidence.",
       icons,
+      verification: googleVerification,
     };
   }
 }

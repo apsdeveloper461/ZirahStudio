@@ -78,11 +78,11 @@ export default function SiteFooter() {
             className="inline-flex items-center justify-center gap-2 md:justify-start"
           >
             <Image
-              src="/female_bazaar_favicon.png"
+              src="/femalebazaar-logo.png"
               alt="FemaleBazaar"
-              width={52}
-              height={52}
-              className="h-12 w-12 rounded-full sm:h-14 sm:w-14"
+              width={112}
+              height={112}
+              className="h-12 w-12 rounded-full object-cover sm:h-14 sm:w-14"
             />
             <span className="font-[family-name:var(--font-display)] text-base font-semibold sm:text-lg">
               Female<span className="text-fb-pink">Bazaar</span>

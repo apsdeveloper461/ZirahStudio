@@ -201,11 +201,11 @@ export default function SiteHeader() {
 
           <Link href="/" className="shrink-0" onClick={() => setMenuOpen(false)}>
             <Image
-              src="/female_bazaar_logo_header.png"
+              src="/femalebazaar-logo.png"
               alt="FemaleBazaar"
-              width={220}
-              height={110}
-              className="h-11 w-auto object-contain sm:h-14 lg:h-16"
+              width={128}
+              height={128}
+              className="h-12 w-12 rounded-full object-cover sm:h-14 sm:w-14 lg:h-16 lg:w-16"
               priority
             />
           </Link>
