@@ -9,6 +9,29 @@ declare global {
   }
 }
 
+export type MetaContent = {
+  id: string;
+  quantity: number;
+};
+
+export type MetaEventParams = {
+  content_ids?: string[];
+  content_type?: "product";
+  contents?: MetaContent[];
+  content_name?: string;
+  value?: number;
+  currency?: string;
+  num_items?: number;
+};
+
+type CatalogItem = {
+  id?: string;
+  slug?: string;
+  productId?: string;
+  uuid?: string;
+  name?: string;
+};
+
 const recent = new Map<string, number>();
 
 function recentlyFired(key: string, windowMs = 1500) {
@@ -19,81 +42,70 @@ function recentlyFired(key: string, windowMs = 1500) {
   return false;
 }
 
-function fbqTrack(
-  event: string,
-  params?: Record<string, unknown>,
-  options?: { eventID?: string },
-) {
-  if (typeof window === "undefined" || typeof window.fbq !== "function") return;
-  if (options?.eventID) {
-    window.fbq("track", event, params, { eventID: options.eventID });
-    return;
-  }
-  window.fbq("track", event, params);
-}
-
-export function catalogId(item: {
-  id?: string;
-  slug?: string;
-  productId?: string;
-  uuid?: string;
-}) {
+export function catalogId(item: CatalogItem) {
   return String(item.slug || item.id || item.productId || item.uuid || "").trim();
 }
 
-export function trackViewContent(product: {
-  id?: string;
-  slug?: string;
-  uuid?: string;
-  name: string;
-  price: number;
-  salePrice?: number;
-}) {
+export function toMetaContents(
+  items: (CatalogItem & { qty?: number; quantity?: number })[],
+): MetaContent[] {
+  return items
+    .map((item) => ({
+      id: catalogId(item),
+      quantity: Math.max(1, Number(item.qty || item.quantity || 1)),
+    }))
+    .filter((item) => item.id);
+}
+
+export function trackMetaEvent(
+  eventName: string,
+  params?: MetaEventParams,
+  options?: { eventID?: string },
+) {
+  if (typeof window === "undefined" || typeof window.fbq !== "function") return;
+  const payload = params ? { ...params, currency: params.currency || CURRENCY } : undefined;
+  if (options?.eventID) {
+    window.fbq("track", eventName, payload, { eventID: options.eventID });
+    return;
+  }
+  window.fbq("track", eventName, payload);
+}
+
+export function trackViewContent(product: CatalogItem & { price: number; salePrice?: number }) {
   const id = catalogId(product);
   if (!id || recentlyFired(`ViewContent:${id}`)) return;
   const value = Number(product.salePrice || product.price || 0);
-  fbqTrack("ViewContent", {
+  trackMetaEvent("ViewContent", {
     content_ids: [id],
-    content_name: product.name,
     content_type: "product",
     value,
     currency: CURRENCY,
   });
 }
 
-export function trackAddToCart(product: {
-  id?: string;
-  slug?: string;
-  productId?: string;
-  uuid?: string;
-  name: string;
-  price: number;
-  qty?: number;
-}) {
+export function trackAddToCart(
+  product: CatalogItem & { price: number; qty?: number },
+) {
   const id = catalogId(product);
   if (!id) return;
-  const qty = Math.max(1, product.qty || 1);
-  fbqTrack("AddToCart", {
+  const quantity = Math.max(1, Number(product.qty || 1));
+  const value = Number(product.price || 0) * quantity;
+  trackMetaEvent("AddToCart", {
     content_ids: [id],
-    content_name: product.name,
     content_type: "product",
-    value: Number(product.price || 0) * qty,
+    contents: [{ id, quantity }],
+    value,
     currency: CURRENCY,
   });
 }
 
 export function trackInitiateCheckout(
-  cart: {
-    id?: string;
-    slug?: string;
-    productId?: string;
-    price: number;
-    qty: number;
-  }[],
+  cart: (CatalogItem & { price: number; qty: number })[],
   extras?: { value?: number },
 ) {
   if (!cart.length || typeof window === "undefined") return;
-  const content_ids = cart.map(catalogId).filter(Boolean);
+  const contents = toMetaContents(cart);
+  const content_ids = contents.map((item) => item.id);
   if (!content_ids.length) return;
 
   const signature = content_ids.slice().sort().join(",");
@@ -104,28 +116,36 @@ export function trackInitiateCheckout(
     if (recentlyFired(`InitiateCheckout:${signature}`, 4000)) return;
   }
 
-  const num_items = cart.reduce((sum, item) => sum + Math.max(1, item.qty || 1), 0);
+  const num_items = contents.reduce((sum, item) => sum + item.quantity, 0);
   const fallbackValue = cart.reduce(
     (sum, item) => sum + Number(item.price || 0) * Math.max(1, item.qty || 1),
     0,
   );
-  fbqTrack("InitiateCheckout", {
+  trackMetaEvent("InitiateCheckout", {
     content_ids,
     content_type: "product",
+    contents,
     value: Number(extras?.value ?? fallbackValue),
-    currency: CURRENCY,
     num_items,
+    currency: CURRENCY,
   });
 }
 
 export function trackPurchase(order: {
   orderId: string;
-  contentIds: string[];
+  contents: MetaContent[];
   value: number;
-  numItems: number;
 }) {
   const orderId = String(order.orderId || "").trim();
   if (!orderId || typeof window === "undefined") return;
+
+  const contents = order.contents
+    .map((item) => ({
+      id: String(item.id || ""),
+      quantity: Math.max(1, Number(item.quantity || 1)),
+    }))
+    .filter((item) => item.id);
+  if (!contents.length) return;
 
   const storageKey = `${PURCHASE_KEY}:${orderId}`;
   try {
@@ -141,14 +161,14 @@ export function trackPurchase(order: {
     // ignore
   }
 
-  fbqTrack(
+  trackMetaEvent(
     "Purchase",
     {
-      content_ids: order.contentIds.filter(Boolean),
+      content_ids: contents.map((item) => item.id),
       content_type: "product",
+      contents,
       value: Number(order.value || 0),
       currency: CURRENCY,
-      num_items: Math.max(1, order.numItems || 0),
     },
     { eventID: orderId },
   );

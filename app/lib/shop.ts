@@ -146,6 +146,12 @@ export type ShopOrder = {
   paymentMethod: string
   paymentStatus: string
   total: number
+  items?: {
+    productId: string
+    slug?: string
+    qty: number
+    price: number
+  }[]
 }
 
 function headers(token?: string | null): HeadersInit {

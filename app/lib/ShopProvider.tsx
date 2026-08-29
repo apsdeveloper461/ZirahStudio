@@ -76,6 +76,8 @@ type ShopContextValue = {
     accountCreated: boolean
     email: string
     passwordHint: string
+    total: number
+    items: { productId: string; slug?: string; qty: number }[]
   }>
 }
 
@@ -377,6 +379,12 @@ export function ShopProvider({ children }: { children: ReactNode }) {
         accountCreated: result.accountCreated,
         email: result.email,
         passwordHint: result.passwordHint,
+        total: Number(result.item.total || 0),
+        items: (result.item.items || []).map((item) => ({
+          productId: item.productId,
+          slug: item.slug,
+          qty: item.qty,
+        })),
       };
     },
     [cart, persistCart, token],

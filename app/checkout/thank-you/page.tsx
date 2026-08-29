@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { trackPurchase } from "../../lib/meta-pixel";
+import { trackPurchase, type MetaContent } from "../../lib/meta-pixel";
 
 type Thanks = {
   orderNumber: string
@@ -11,9 +11,8 @@ type Thanks = {
   passwordHint: string
   method: string
   pixel?: {
-    contentIds: string[]
+    contents: MetaContent[]
     value: number
-    numItems: number
   }
 }
 
@@ -26,12 +25,11 @@ export default function ThankYouPage() {
       if (!raw) return;
       const parsed = JSON.parse(raw) as Thanks;
       setThanks(parsed);
-      if (parsed.orderNumber && parsed.pixel) {
+      if (parsed.orderNumber && parsed.pixel?.contents?.length) {
         trackPurchase({
           orderId: parsed.orderNumber,
-          contentIds: parsed.pixel.contentIds,
+          contents: parsed.pixel.contents,
           value: parsed.pixel.value,
-          numItems: parsed.pixel.numItems,
         });
       }
     } catch {
