@@ -78,6 +78,7 @@ export function toStoreProduct(item: ApiProduct): Product {
   return {
     id: item.slug || item.id,
     uuid: item.id,
+    sku: item.sku || undefined,
     name: item.name,
     category: item.category_name || item.parent_category_name || 'Shop',
     categorySlug: item.category_slug || undefined,

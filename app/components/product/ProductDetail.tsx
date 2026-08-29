@@ -338,6 +338,11 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
             <h1 className="mt-3 font-[family-name:var(--font-display)] text-[1.65rem] leading-tight font-medium tracking-tight text-fb-ink sm:text-3xl">
               {product.name}
             </h1>
+            {product.sku ? (
+              <p className="mt-1.5 text-sm text-fb-mute">
+                SKU: <span className="font-medium text-fb-charcoal">{product.sku}</span>
+              </p>
+            ) : null}
 
             <button
               type="button"

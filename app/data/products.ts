@@ -1,6 +1,7 @@
 export type Product = {
   id: string;
   uuid?: string;
+  sku?: string;
   name: string;
   category: string;
   categories?: string[];
