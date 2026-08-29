@@ -6,9 +6,6 @@ import { useSearchParams } from "next/navigation";
 import { useCategoryMenu } from "../../lib/useCategoryMenu";
 import { shopFilters } from "../../data/shopFilters";
 
-const WAVE_PATH =
-  "M0.02 0.08 C0.10 0.00 0.18 0.10 0.26 0.03 C0.34 -0.01 0.42 0.08 0.50 0.02 C0.58 -0.01 0.66 0.08 0.74 0.03 C0.82 0.00 0.90 0.08 0.97 0.10 C1.01 0.18 0.95 0.26 0.99 0.34 C1.02 0.42 0.95 0.50 0.99 0.58 C1.02 0.66 0.95 0.74 0.98 0.82 C0.95 0.92 0.86 0.91 0.78 0.97 C0.70 1.02 0.60 0.94 0.52 0.98 C0.44 1.02 0.36 0.93 0.28 0.98 C0.20 1.02 0.10 0.94 0.04 0.88 C0.00 0.80 0.06 0.72 0.01 0.64 C-0.02 0.56 0.06 0.48 0.01 0.40 C-0.02 0.32 0.06 0.24 0.02 0.16 C0.00 0.12 0.00 0.12 0.02 0.08 Z";
-
 export default function ShopBanner() {
   const { items: categoryMenu } = useCategoryMenu();
   const searchParams = useSearchParams();
@@ -21,24 +18,24 @@ export default function ShopBanner() {
   const sub = category?.subs.find((item) => item.slug === subSlug);
   const shopFilter = shopFilters.find((item) => item.slug === filterSlug);
 
-  const title =
-    searchQuery
-      ? `Search “${searchQuery}”`
-      : shopFilter?.name || sub?.name || category?.name || "Shop Collection";
-  const subtitle =
-    searchQuery
-      ? "Products matching your search."
-      : shopFilter?.blurb ||
-    (sub?.name
-      ? `Soft picks in ${category?.name ?? "our"} ${sub.name.toLowerCase()}.`
-      : category
-        ? category.blurb
-        : "Find the perfect fit for every you.");
+  const title = searchQuery
+    ? `Search “${searchQuery}”`
+    : shopFilter?.name || sub?.name || category?.name || "Shop Collection";
+  const subtitle = searchQuery
+    ? "Products matching your search."
+    : shopFilter?.blurb ||
+      (sub?.name
+        ? `Soft picks in ${category?.name ?? "our"} ${sub.name.toLowerCase()}.`
+        : category
+          ? category.blurb
+          : "Find the perfect fit for every you.");
+  const imageSrc = category?.banner || category?.image || "/home/hero-slide-2.png";
+  const imageLabel = shopFilter?.name || sub?.name || category?.name || "Shop";
 
   return (
-    <section className="border-b border-fb-line bg-fb-pink-wash">
-      <div className="mx-auto grid max-w-7xl items-center gap-5 px-4 py-3 sm:gap-8 sm:px-6 sm:py-4 lg:grid-cols-[1.05fr_0.95fr] lg:px-8 lg:py-5">
-        <div className="min-w-0">
+    <section className="relative overflow-hidden bg-[linear-gradient(135deg,#fff7fa_0%,#ffe8f1_45%,#fff0f5_100%)]">
+      <div className="mx-auto grid max-w-7xl items-center gap-6 px-4 py-8 sm:gap-10 sm:px-6 sm:py-12 lg:grid-cols-2 lg:gap-8 lg:px-8 lg:py-14">
+        <div className="relative z-10 min-w-0">
           <nav className="flex flex-wrap items-center gap-x-1 text-[11px] text-fb-mute sm:text-xs">
             <Link href="/" className="hover:text-fb-pink">
               Home
@@ -71,70 +68,48 @@ export default function ShopBanner() {
               </>
             )}
           </nav>
-          <h1 className="mt-2 font-[family-name:var(--font-display)] text-[1.75rem] leading-tight font-medium tracking-tight text-fb-ink sm:mt-3 sm:text-5xl">
+          <h1 className="mt-3 font-[family-name:var(--font-display)] text-[2rem] leading-[1.12] font-medium tracking-tight text-fb-ink sm:mt-4 sm:text-5xl">
             {title}{" "}
-            <span className="text-fb-pink" aria-hidden>
+            <span className="text-fb-pink italic" aria-hidden>
               ♥
             </span>
           </h1>
-          <p className="mt-2 max-w-md text-sm text-fb-mute sm:mt-3 sm:text-base">
+          <p className="mt-3 max-w-md text-sm leading-relaxed text-fb-mute sm:mt-4 sm:text-base">
             {subtitle}
           </p>
         </div>
 
-        <div className="relative mx-auto hidden w-full max-w-xl lg:block lg:max-w-none">
-          <div className="pointer-events-none absolute top-4 right-6 h-28 w-28 rounded-full bg-fb-pink/20 blur-3xl sm:h-40 sm:w-40" />
-
-          <div className="relative mx-auto h-72 w-full sm:h-96 lg:h-[28rem]">
-            <svg
-              className="pointer-events-none absolute inset-0 h-full w-full text-fb-pink/30"
-              viewBox="0 0 1 1"
-              preserveAspectRatio="none"
-              aria-hidden
-            >
-              <defs>
-                <clipPath id="fb-wavy-banner" clipPathUnits="objectBoundingBox">
-                  <path d={WAVE_PATH} />
-                </clipPath>
-              </defs>
-              <path d={WAVE_PATH} fill="currentColor" />
-            </svg>
-
-            <div className="absolute inset-[5px] overflow-hidden shadow-[0_18px_40px_rgba(234,0,102,0.22)] sm:inset-[6px] [clip-path:url(#fb-wavy-banner)]">
+        <div className="relative mx-auto hidden w-full max-w-md lg:block lg:max-w-none">
+          <div className="absolute -inset-3 rounded-[2rem] bg-fb-pink/10 blur-2xl sm:-inset-4" />
+          <div className="relative overflow-hidden rounded-2xl shadow-[0_20px_60px_rgba(234,0,102,0.18)] sm:rounded-[1.5rem]">
+            <div className="relative aspect-[5/4] w-full bg-fb-pink-mist lg:aspect-[4/3]">
               <Image
-                src={category?.banner || "/home/product-set-1.png"}
+                src={imageSrc}
                 alt={title}
                 fill
-                className="object-cover object-top"
-                sizes="(max-width: 1024px) 90vw, 560px"
+                className="object-cover"
+                sizes="(max-width: 1024px) 90vw, 45vw"
                 priority
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#ea0066]/15 via-transparent to-white/10" />
             </div>
-
-            <svg
-              className="pointer-events-none absolute inset-[5px] h-[calc(100%-10px)] w-[calc(100%-10px)] text-fb-pink sm:inset-[6px] sm:h-[calc(100%-12px)] sm:w-[calc(100%-12px)]"
-              viewBox="0 0 1 1"
-              preserveAspectRatio="none"
-              aria-hidden
-            >
-              <path
-                d={WAVE_PATH}
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="0.012"
-              />
-            </svg>
-
-            <span className="absolute top-1 left-2 text-base text-fb-pink sm:top-2 sm:left-3 sm:text-xl" aria-hidden>
-              ♥
-            </span>
-            <span className="absolute right-3 bottom-4 text-sm text-fb-pink/80 sm:right-5 sm:bottom-6" aria-hidden>
-              ✦
+            <span className="absolute top-3 left-3 z-10 rounded-full bg-white/95 px-3 py-1.5 text-[10px] font-bold tracking-[0.14em] text-fb-pink uppercase shadow-sm sm:top-4 sm:left-4 sm:text-xs">
+              {imageLabel}
             </span>
           </div>
         </div>
       </div>
+
+      <svg
+        className="fb-hero-wave"
+        viewBox="0 0 1440 80"
+        preserveAspectRatio="none"
+        aria-hidden
+      >
+        <path
+          fill="currentColor"
+          d="M0,40 C240,80 480,0 720,30 C960,60 1200,80 1440,30 L1440,80 L0,80 Z"
+        />
+      </svg>
     </section>
   );
 }

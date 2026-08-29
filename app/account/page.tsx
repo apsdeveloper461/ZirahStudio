@@ -12,6 +12,7 @@ import {
 } from "../lib/shop";
 import { submitProductReview, uploadPublicImage } from "../lib/products";
 import { useShop } from "../lib/ShopProvider";
+import { pushRoute } from "../lib/route-progress";
 
 function formatPrice(price: number) {
   return `PKR ${price.toLocaleString("en-PK")}`;
@@ -171,7 +172,7 @@ export default function AccountPage() {
             type="button"
             onClick={() => {
               logout();
-              router.push("/");
+              pushRoute(router, "/");
             }}
             className="text-sm font-semibold text-fb-pink"
           >

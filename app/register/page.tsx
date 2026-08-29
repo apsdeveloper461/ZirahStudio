@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useShop } from "../lib/ShopProvider";
+import { pushRoute } from "../lib/route-progress";
 
 const inputClass =
   "mt-1.5 h-11 w-full rounded-md border border-fb-line px-3 text-sm outline-none focus:border-fb-pink";
@@ -24,7 +25,7 @@ export default function RegisterPage() {
     setSaving(true);
     try {
       await register({ name, email, phone, password });
-      router.push("/account");
+      pushRoute(router, "/account");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not create account");
     } finally {

@@ -1,23 +1,27 @@
 import Link from "next/link";
 import { policyLinks, type PolicyContent } from "../../data/policies";
+import PageHero from "../PageHero";
 
 export default function PolicyPage({ policy }: { policy: PolicyContent }) {
   return (
     <main className="flex-1 bg-white">
-      <section className="bg-fb-pink-mist">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-          <p className="text-[11px] font-bold tracking-[0.22em] text-fb-pink uppercase">
-            {policy.eyebrow} ♥
-          </p>
-          <h1 className="mt-3 max-w-3xl font-[family-name:var(--font-display)] text-4xl font-medium tracking-tight text-fb-ink sm:text-5xl md:text-6xl">
-            {policy.title}
-          </h1>
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-fb-mute sm:text-base">
-            {policy.intro}
-          </p>
-          <p className="mt-3 text-xs text-fb-mute">Last updated {policy.updated}</p>
-        </div>
-      </section>
+      <PageHero
+        crumbs={[
+          { href: "/", label: "Home" },
+          { label: policy.title },
+        ]}
+        eyebrow={policy.eyebrow}
+        title={policy.title}
+        subtitle={
+          <>
+            <p>{policy.intro}</p>
+            <p className="mt-3 text-xs">Last updated {policy.updated}</p>
+          </>
+        }
+        image="/home/hero-slide-2.png"
+        imageAlt={policy.title}
+        imageLabel={policy.title}
+      />
 
       <section className="relative z-10 -mt-6 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto grid max-w-7xl gap-4 rounded-2xl border border-fb-line bg-white p-5 shadow-[0_12px_40px_rgba(234,0,102,0.08)] sm:grid-cols-3">

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import ContactFaq from "../components/contact/ContactFaq";
 import ContactForm from "../components/contact/ContactForm";
+import PageHero from "../components/PageHero";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -41,33 +41,18 @@ const contactItems = [
 export default function ContactPage() {
   return (
     <main className="flex-1 bg-white">
-      <section className="px-4 pt-8 sm:px-6 lg:px-8">
-        <div className="mx-auto grid max-w-7xl overflow-hidden rounded-3xl bg-[linear-gradient(135deg,#fff0f5_0%,#ffe4ef_50%,#fff7fa_100%)] lg:grid-cols-[1.1fr_0.9fr]">
-          <div className="flex flex-col justify-center px-6 py-12 sm:px-10 lg:py-16">
-            <p className="text-xs font-bold tracking-[0.2em] text-fb-pink uppercase">
-              We&apos;d love to hear from you ♥
-            </p>
-            <h1 className="mt-3 font-[family-name:var(--font-display)] text-4xl font-medium tracking-tight text-fb-ink sm:text-5xl md:text-6xl">
-              Contact Us
-            </h1>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-fb-mute sm:text-base">
-              Have a question, feedback, or need help? We&apos;re here for you!
-            </p>
-          </div>
-
-          <div className="relative hidden min-h-[240px] lg:block lg:min-h-full">
-            <Image
-              src="/home/hero-slide-1.png"
-              alt="Contact FemaleBazaar"
-              fill
-              priority
-              className="object-cover"
-              sizes="(max-width: 1024px) 100vw, 45vw"
-            />
-            <div className="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-[#fff0f5]/40 lg:to-transparent" />
-          </div>
-        </div>
-      </section>
+      <PageHero
+        crumbs={[
+          { href: "/", label: "Home" },
+          { label: "Contact Us" },
+        ]}
+        eyebrow="We'd love to hear from you"
+        title="Contact Us"
+        subtitle="Have a question, feedback, or need help? We're here for you!"
+        image="/home/hero-slide-1.png"
+        imageAlt="Contact FemaleBazaar"
+        imageLabel="Contact"
+      />
 
       <section className="px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1.15fr_0.85fr]">

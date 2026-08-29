@@ -36,9 +36,9 @@ export default async function CategoriesPage() {
   const categoryMenu = toMenuTree(await fetchPublicCategories());
   return (
     <main className="flex-1 bg-white">
-      <section className="px-4 pt-5 sm:px-6 sm:pt-8 lg:px-8">
-        <div className="mx-auto grid max-w-7xl overflow-hidden rounded-2xl bg-fb-pink-wash sm:rounded-3xl lg:grid-cols-[1.15fr_0.85fr]">
-          <div className="flex flex-col justify-center px-5 py-8 sm:px-10 sm:py-12 lg:py-16">
+      <section className="relative overflow-hidden bg-[linear-gradient(135deg,#fff7fa_0%,#ffe8f1_45%,#fff0f5_100%)]">
+        <div className="mx-auto grid max-w-7xl items-center gap-6 px-4 py-8 sm:gap-10 sm:px-6 sm:py-12 lg:grid-cols-2 lg:gap-8 lg:px-8 lg:py-14">
+          <div className="relative z-10 min-w-0">
             <nav className="flex flex-wrap items-center gap-x-1 text-[11px] text-fb-mute sm:text-xs">
               <Link href="/" className="hover:text-fb-pink">
                 Home
@@ -46,9 +46,9 @@ export default async function CategoriesPage() {
               <span className="mx-1">›</span>
               <span className="text-fb-ink">Categories</span>
             </nav>
-            <h1 className="mt-2 font-[family-name:var(--font-display)] text-[1.75rem] leading-tight font-medium tracking-tight text-fb-ink sm:mt-3 sm:text-5xl md:text-6xl">
+            <h1 className="mt-3 font-[family-name:var(--font-display)] text-[2rem] leading-[1.12] font-medium tracking-tight text-fb-ink sm:mt-4 sm:text-5xl">
               Categories{" "}
-              <span className="text-fb-pink" aria-hidden>
+              <span className="text-fb-pink italic" aria-hidden>
                 ♥
               </span>
             </h1>
@@ -58,17 +58,37 @@ export default async function CategoriesPage() {
             </p>
           </div>
 
-          <div className="relative min-h-[180px] sm:min-h-[220px] lg:min-h-full">
-            <Image
-              src="/home/product-set-1.png"
-              alt="FemaleBazaar categories"
-              fill
-              priority
-              className="object-cover"
-              sizes="(max-width: 1024px) 100vw, 45vw"
-            />
+          <div className="relative mx-auto hidden w-full max-w-md lg:block lg:max-w-none">
+            <div className="absolute -inset-3 rounded-[2rem] bg-fb-pink/10 blur-2xl sm:-inset-4" />
+            <div className="relative overflow-hidden rounded-2xl shadow-[0_20px_60px_rgba(234,0,102,0.18)] sm:rounded-[1.5rem]">
+              <div className="relative aspect-[5/4] w-full bg-fb-pink-mist lg:aspect-[4/3]">
+                <Image
+                  src="/home/hero-slide-2.png"
+                  alt="FemaleBazaar categories"
+                  fill
+                  priority
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 90vw, 45vw"
+                />
+              </div>
+              <span className="absolute top-3 left-3 z-10 rounded-full bg-white/95 px-3 py-1.5 text-[10px] font-bold tracking-[0.14em] text-fb-pink uppercase shadow-sm sm:top-4 sm:left-4 sm:text-xs">
+                Categories
+              </span>
+            </div>
           </div>
         </div>
+
+        <svg
+          className="fb-hero-wave"
+          viewBox="0 0 1440 80"
+          preserveAspectRatio="none"
+          aria-hidden
+        >
+          <path
+            fill="currentColor"
+            d="M0,40 C240,80 480,0 720,30 C960,60 1200,80 1440,30 L1440,80 L0,80 Z"
+          />
+        </svg>
       </section>
 
       <section className="px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16">

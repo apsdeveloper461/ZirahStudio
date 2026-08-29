@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { Outfit } from "next/font/google";
+import { Suspense } from "react";
 import AnnouncementBar from "./components/AnnouncementBar";
 import CouponAlert from "./components/CouponAlert";
 import CouponBanner from "./components/CouponBanner";
 import MobileBottomNav from "./components/MobileBottomNav";
+import RouteLoader from "./components/RouteLoader";
 import SiteFooter from "./components/SiteFooter";
 import SiteHeader from "./components/SiteHeader";
 import WhatsAppFloat from "./components/WhatsAppFloat";
@@ -39,7 +41,9 @@ const googleVerification = {
 
 export async function generateMetadata(): Promise<Metadata> {
   try {
-    const res = await fetch(`${API_URL}/api/settings/public`, { cache: "no-store" });
+    const res = await fetch(`${API_URL}/api/settings/public`, {
+      next: { revalidate: 60 },
+    });
     if (!res.ok) throw new Error("Could not load settings");
     const body = (await res.json()) as {
       item?: { siteName?: string; metaTitle?: string; metaDesc?: string };
@@ -91,6 +95,9 @@ export default function RootLayout({
       </head>
       <body className="flex min-h-full flex-col bg-white text-fb-ink">
         <ShopProvider>
+          <Suspense fallback={null}>
+            <RouteLoader />
+          </Suspense>
           <VisitTracker />
           <AnnouncementBar />
           <CouponBanner />

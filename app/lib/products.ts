@@ -188,7 +188,7 @@ export async function fetchPublicProducts(query?: {
 
   try {
     const res = await fetch(`${getApiUrl()}/api/products?${params.toString()}`, {
-      cache: 'no-store',
+      next: { revalidate: 30 },
     })
     if (!res.ok) return []
     const body = (await res.json()) as { items?: ApiProduct[] }
@@ -201,7 +201,7 @@ export async function fetchPublicProducts(query?: {
 export async function fetchPublicProduct(idOrSlug: string): Promise<Product | null> {
   try {
     const res = await fetch(`${getApiUrl()}/api/products/${idOrSlug}`, {
-      cache: 'no-store',
+      next: { revalidate: 30 },
     })
     if (!res.ok) return null
     const body = (await res.json()) as { item?: ApiProduct }

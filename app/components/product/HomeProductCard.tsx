@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { Product } from "../../data/products";
 import { useShop } from "../../lib/ShopProvider";
+import { pushRoute } from "../../lib/route-progress";
 import ProductPrice from "./ProductPrice";
 import WishlistHeart from "../shop/WishlistHeart";
 
@@ -83,7 +84,7 @@ export default function HomeProductCard({ product }: { product: Product }) {
             type="button"
             onClick={() => {
               buyNowItem(product, defaultBuyOptions(product));
-              router.push("/checkout");
+              pushRoute(router, "/checkout");
             }}
             className="inline-flex h-7 items-center justify-center rounded-md border border-fb-pink px-1 text-[8px] font-bold tracking-wide text-fb-pink uppercase transition hover:bg-fb-pink hover:text-white sm:h-8 sm:text-[9px]"
           >

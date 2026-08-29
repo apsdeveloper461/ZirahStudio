@@ -46,7 +46,7 @@ function displayImage(slug: string, url: string | null) {
 export async function fetchPublicCategories(): Promise<ApiCategory[]> {
   try {
     const res = await fetch(`${getApiUrl()}/api/categories?status=Active`, {
-      cache: 'no-store',
+      next: { revalidate: 30 },
     })
     if (!res.ok) return []
     const body = (await res.json()) as { items?: ApiCategory[] }

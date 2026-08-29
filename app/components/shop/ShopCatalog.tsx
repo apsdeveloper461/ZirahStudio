@@ -8,6 +8,7 @@ import { useCategoryMenu } from "../../lib/useCategoryMenu";
 import { fetchPublicProducts } from "../../lib/products";
 import type { Product } from "../../data/products";
 import { useShop } from "../../lib/ShopProvider";
+import { pushRoute } from "../../lib/route-progress";
 import ProductPrice from "../product/ProductPrice";
 import WishlistHeart from "./WishlistHeart";
 
@@ -697,7 +698,7 @@ export default function ShopCatalog() {
                         type="button"
                         onClick={() => {
                           buyNowItem(product, defaultBuyOptions(product));
-                          router.push("/checkout");
+                          pushRoute(router, "/checkout");
                         }}
                         className="inline-flex h-6 items-center justify-center rounded border border-fb-pink px-0.5 text-[7px] font-bold tracking-wide text-fb-pink uppercase transition hover:bg-fb-pink hover:text-white sm:h-8 sm:rounded-md sm:px-1 sm:text-[9px]"
                       >

@@ -8,6 +8,7 @@ import { applyShopCoupon, shippingAmount, taxAmount } from "../lib/shop";
 // import { uploadShopImage } from "../lib/shop"; // Bank transfer hidden for now
 import { formatPrice, packCount, packUnit } from "../lib/pack-price";
 import { useShop } from "../lib/ShopProvider";
+import { pushRoute } from "../lib/route-progress";
 
 const inputClass =
   "mt-1.5 h-11 w-full min-w-0 rounded-md border border-fb-line px-3 text-base outline-none focus:border-fb-pink sm:text-sm";
@@ -144,7 +145,7 @@ export default function CheckoutPage() {
           method,
         }),
       );
-      router.push("/checkout/thank-you");
+      pushRoute(router, "/checkout/thank-you");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not place order");
     } finally {

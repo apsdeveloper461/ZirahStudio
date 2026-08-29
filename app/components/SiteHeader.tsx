@@ -7,6 +7,7 @@ import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import CategoriesMegaMenu from "./CategoriesMegaMenu";
 import ShopMegaMenu from "./ShopMegaMenu";
 import { useShop } from "../lib/ShopProvider";
+import { pushRoute } from "../lib/route-progress";
 import { fetchPublicProducts } from "../lib/products";
 import { formatPrice, shopShowPrice } from "../lib/pack-price";
 import type { Product } from "../data/products";
@@ -182,7 +183,8 @@ export default function SiteHeader() {
     const needle = query.trim();
     if (!needle) return;
     setSearchOpen(false);
-    router.push(`/collections?q=${encodeURIComponent(needle)}`);
+    startRouteProgress();
+    pushRoute(router, `/collections?q=${encodeURIComponent(needle)}`);
   }
 
   return (

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import AboutTestimonials from "../components/about/AboutTestimonials";
+import PageHero from "../components/PageHero";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -56,47 +57,42 @@ const values = [
 export default function AboutPage() {
   return (
     <main className="flex-1 bg-white">
-      <section className="bg-fb-pink-mist">
-        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:gap-10 lg:px-8 lg:py-16">
-          <div>
-            <p className="text-xs font-bold tracking-[0.22em] text-fb-pink uppercase">
-              Get to know us ♥
-            </p>
-            <h1 className="mt-3 font-[family-name:var(--font-display)] text-4xl font-medium tracking-tight text-fb-ink sm:text-5xl md:text-6xl">
-              About Female<span className="text-fb-pink">Bazaar</span>
-            </h1>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-fb-mute sm:text-base">
+      <PageHero
+        crumbs={[
+          { href: "/", label: "Home" },
+          { label: "About Us" },
+        ]}
+        eyebrow="Get to know us"
+        title={
+          <>
+            About Female<span className="text-fb-pink">Bazaar</span>
+          </>
+        }
+        subtitle={
+          <>
+            <p>
               We are more than just an online store. We are a community that
               celebrates comfort, confidence and every woman.
             </p>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-fb-mute">
+            <p className="mt-3">
               From everyday bras to soft matching sets, we curate pieces that
               feel as good as they look — discreet, modern, and made for real
               days.
             </p>
-            <Link
-              href="/collections"
-              className="mt-7 inline-flex h-12 items-center rounded-md bg-fb-pink px-6 text-xs font-bold tracking-[0.14em] text-white uppercase transition hover:bg-fb-pink-deep"
-            >
-              Our collections →
-            </Link>
-          </div>
-
-          <div className="relative overflow-hidden rounded-3xl shadow-[0_20px_50px_rgba(234,0,102,0.15)]">
-            <div className="relative aspect-[16/10] w-full">
-              <Image
-                src="/about/hero-about.png"
-                alt="FemaleBazaar about hero"
-                fill
-                priority
-                quality={95}
-                className="object-cover object-center"
-                sizes="(max-width: 1024px) 100vw, 640px"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
+          </>
+        }
+        extra={
+          <Link
+            href="/collections"
+            className="mt-7 inline-flex h-12 items-center rounded-md bg-fb-pink px-6 text-xs font-bold tracking-[0.14em] text-white uppercase transition hover:bg-fb-pink-deep"
+          >
+            Our collections →
+          </Link>
+        }
+        image="/about/hero-about.png"
+        imageAlt="FemaleBazaar about"
+        imageLabel="About us"
+      />
 
       <section className="relative z-10 -mt-6 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto grid max-w-7xl gap-4 rounded-2xl border border-fb-line bg-white p-5 shadow-[0_12px_40px_rgba(234,0,102,0.08)] sm:grid-cols-2 lg:grid-cols-5 lg:gap-2 lg:p-6">

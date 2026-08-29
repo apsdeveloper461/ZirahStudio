@@ -9,6 +9,7 @@ import { pingProductView, submitProductReview, uploadPublicImage } from "../../l
 import { packPay } from "../../lib/pack-price";
 import { fetchReviewStatus, readToken } from "../../lib/shop";
 import { useShop } from "../../lib/ShopProvider";
+import { pushRoute } from "../../lib/route-progress";
 import ProductPrice from "./ProductPrice";
 
 type ProductDetailProps = {
@@ -494,7 +495,7 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
                     size,
                     color: color?.name || "",
                   });
-                  router.push("/checkout");
+                  pushRoute(router, "/checkout");
                 }}
                 className="flex h-12 items-center justify-center rounded-full bg-fb-pink text-xs font-bold tracking-[0.14em] text-white uppercase shadow-sm transition hover:bg-fb-pink-deep"
               >
@@ -593,7 +594,7 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
             type="button"
             onClick={() => {
               buyNowItem(product, { qty, size, color: color?.name || "" });
-              router.push("/checkout");
+              pushRoute(router, "/checkout");
             }}
             className="h-11 shrink-0 rounded-full bg-fb-pink px-4 text-[10px] font-bold tracking-wide text-white uppercase"
           >

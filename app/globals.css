@@ -260,6 +260,19 @@ body {
   animation: fb-coupon-bar 0.45s ease both;
 }
 
+@keyframes fb-route-bar {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(420%);
+  }
+}
+
+.fb-route-bar {
+  animation: fb-route-bar 1s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -272,7 +285,8 @@ body {
   .fb-coupon-spark,
   .fb-coupon-shimmer,
   .fb-coupon-pulse,
-  .fb-coupon-bar {
+  .fb-coupon-bar,
+  .fb-route-bar {
     animation: none;
   }
 }

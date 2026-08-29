@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import { useShop } from "../lib/ShopProvider";
+import { pushRoute } from "../lib/route-progress";
 
 function LoginForm() {
   const router = useRouter();
@@ -21,7 +22,7 @@ function LoginForm() {
     setSaving(true);
     try {
       await login(email, password);
-      router.push(next);
+      pushRoute(router, next);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not login");
     } finally {
