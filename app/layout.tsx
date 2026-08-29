@@ -6,6 +6,7 @@ import AnnouncementBar from "./components/AnnouncementBar";
 import CouponAlert from "./components/CouponAlert";
 import CouponBanner from "./components/CouponBanner";
 import MobileBottomNav from "./components/MobileBottomNav";
+import MetaPixel from "./components/MetaPixel";
 import RouteLoader from "./components/RouteLoader";
 import SiteFooter from "./components/SiteFooter";
 import SiteHeader from "./components/SiteHeader";
@@ -97,6 +98,7 @@ export default function RootLayout({
         <ShopProvider>
           <Suspense fallback={null}>
             <RouteLoader />
+            <MetaPixel />
           </Suspense>
           <VisitTracker />
           <AnnouncementBar />
