@@ -183,7 +183,6 @@ export default function SiteHeader() {
     const needle = query.trim();
     if (!needle) return;
     setSearchOpen(false);
-    startRouteProgress();
     pushRoute(router, `/collections?q=${encodeURIComponent(needle)}`);
   }
 
