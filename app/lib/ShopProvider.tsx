@@ -35,6 +35,7 @@ import {
   type ShopCustomer,
   type ShopWishItem,
 } from "./shop";
+import { trackAddToCart } from "./meta-pixel";
 
 type ShopContextValue = {
   ready: boolean
@@ -233,6 +234,7 @@ export function ShopProvider({ children }: { children: ReactNode }) {
       }
       void persistCart([...cart, incoming]);
       showToast("Added to cart");
+      trackAddToCart(incoming);
     },
     [cart, persistCart, showToast],
   );
@@ -247,6 +249,7 @@ export function ShopProvider({ children }: { children: ReactNode }) {
       }
       void persistCart([...cart, incoming]);
       showToast("Added to cart");
+      trackAddToCart(incoming);
     },
     [cart, persistCart, showToast],
   );
@@ -257,6 +260,7 @@ export function ShopProvider({ children }: { children: ReactNode }) {
       const existing = cart.find((item) => item.productId === incoming.productId);
       if (existing) return existing;
       void persistCart([...cart, incoming]);
+      trackAddToCart(incoming);
       return incoming;
     },
     [cart, persistCart],

@@ -9,6 +9,7 @@ import { applyShopCoupon, shippingAmount, taxAmount } from "../lib/shop";
 import { formatPrice, packCount, packUnit } from "../lib/pack-price";
 import { useShop } from "../lib/ShopProvider";
 import { pushRoute } from "../lib/route-progress";
+import { trackInitiateCheckout } from "../lib/meta-pixel";
 
 const inputClass =
   "mt-1.5 h-11 w-full min-w-0 rounded-md border border-fb-line px-3 text-base outline-none focus:border-fb-pink sm:text-sm";
@@ -63,6 +64,11 @@ export default function CheckoutPage() {
   const discount = bankDiscount + couponDiscount;
   const tax = taxAmount(subtotal, settings);
   const total = Math.max(0, subtotal + shipping + tax - discount);
+
+  useEffect(() => {
+    if (!ready || !cart.length) return;
+    trackInitiateCheckout(cart, { value: total });
+  }, [ready, cart, total]);
 
   async function applyCoupon() {
     setCouponError("");
@@ -121,6 +127,11 @@ export default function CheckoutPage() {
       //   const uploaded = await uploadShopImage(screenshot, "payments");
       //   screenshotUrl = uploaded.url;
       // }
+      const pixel = {
+        contentIds: cart.map((item) => item.slug || item.productId),
+        value: total,
+        numItems: cart.reduce((sum, item) => sum + item.qty, 0),
+      };
       const result = await placeOrder({
         name,
         email,
@@ -143,6 +154,7 @@ export default function CheckoutPage() {
           email: result.email,
           passwordHint: result.passwordHint,
           method,
+          pixel,
         }),
       );
       pushRoute(router, "/checkout/thank-you");

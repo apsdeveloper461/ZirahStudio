@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { trackPurchase } from "../../lib/meta-pixel";
 
 type Thanks = {
   orderNumber: string
@@ -9,6 +10,11 @@ type Thanks = {
   email: string
   passwordHint: string
   method: string
+  pixel?: {
+    contentIds: string[]
+    value: number
+    numItems: number
+  }
 }
 
 export default function ThankYouPage() {
@@ -17,7 +23,17 @@ export default function ThankYouPage() {
   useEffect(() => {
     try {
       const raw = window.sessionStorage.getItem("fb-order-thanks");
-      if (raw) setThanks(JSON.parse(raw) as Thanks);
+      if (!raw) return;
+      const parsed = JSON.parse(raw) as Thanks;
+      setThanks(parsed);
+      if (parsed.orderNumber && parsed.pixel) {
+        trackPurchase({
+          orderId: parsed.orderNumber,
+          contentIds: parsed.pixel.contentIds,
+          value: parsed.pixel.value,
+          numItems: parsed.pixel.numItems,
+        });
+      }
     } catch {
       setThanks(null);
     }

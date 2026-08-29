@@ -9,6 +9,7 @@ import { pingProductView, submitProductReview, uploadPublicImage } from "../../l
 import { packPay } from "../../lib/pack-price";
 import { fetchReviewStatus, readToken } from "../../lib/shop";
 import { useShop } from "../../lib/ShopProvider";
+import { trackViewContent } from "../../lib/meta-pixel";
 import { pushRoute } from "../../lib/route-progress";
 import ProductPrice from "./ProductPrice";
 
@@ -99,6 +100,15 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
   useEffect(() => {
     setActiveMedia(media[0] || { type: "image", src: product.gallery[0] });
   }, [product.id]);
+
+  useEffect(() => {
+    trackViewContent({
+      id: product.id,
+      uuid: product.uuid,
+      name: product.name,
+      price: packPay(product),
+    });
+  }, [product.id, product.uuid, product.name, product.price, product.salePrice]);
 
   useEffect(() => {
     setReviewList(product.reviewList || []);
