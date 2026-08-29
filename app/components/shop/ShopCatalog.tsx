@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useCategoryMenu } from "../../lib/useCategoryMenu";
 import { fetchPublicProducts } from "../../lib/products";
 import type { Product } from "../../data/products";
@@ -11,7 +11,7 @@ import { useShop } from "../../lib/ShopProvider";
 import ProductPrice from "../product/ProductPrice";
 import WishlistHeart from "./WishlistHeart";
 
-const PAGE_SIZE = 9;
+const PAGE_SIZE = 10;
 
 type FilterPanelProps = {
   categoryCounts: { name: string; count: number }[];
@@ -250,13 +250,26 @@ export default function ShopCatalog() {
   const [selectedFeatures, setSelectedFeatures] = useState<string[]>([]);
   const [maxPrice, setMaxPrice] = useState(5000);
   const [sortBy, setSortBy] = useState("newest");
-  const [page, setPage] = useState(1);
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [view, setView] = useState<"grid" | "list">("grid");
   const [shopFilter, setShopFilter] = useState<string | null>(null);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const sentinelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    fetchPublicProducts().then(setProducts);
+    let cancelled = false;
+    setLoading(true);
+    fetchPublicProducts()
+      .then((items) => {
+        if (!cancelled) setProducts(items);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   useEffect(() => {
@@ -276,7 +289,7 @@ export default function ShopCatalog() {
       setSelectedCategories([]);
     }
 
-    setPage(1);
+    setVisibleCount(PAGE_SIZE);
   }, [searchParams, categoryMenu]);
 
   useEffect(() => {
@@ -402,12 +415,49 @@ export default function ShopCatalog() {
     selectedFeatures.length +
     (maxPrice < 5000 ? 1 : 0);
 
-  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
-  const currentPage = Math.min(page, totalPages);
-  const pageItems = filtered.slice(
-    (currentPage - 1) * PAGE_SIZE,
-    currentPage * PAGE_SIZE,
-  );
+  const visibleItems = filtered.slice(0, visibleCount);
+  const hasMore = visibleCount < filtered.length;
+
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [
+    shopFilter,
+    selectedCategories,
+    selectedSizes,
+    selectedColors,
+    selectedFeatures,
+    maxPrice,
+    sortBy,
+  ]);
+
+  useEffect(() => {
+    if (loading || !hasMore) return;
+    const node = sentinelRef.current;
+    if (!node) return;
+
+    let batchUsed = false;
+    let ticking = false;
+
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        const el = sentinelRef.current;
+        if (!el) return;
+        const nearBottom = el.getBoundingClientRect().top < window.innerHeight + 40;
+        if (nearBottom && !batchUsed) {
+          batchUsed = true;
+          setVisibleCount((count) => Math.min(count + PAGE_SIZE, filtered.length));
+        } else if (!nearBottom) {
+          batchUsed = false;
+        }
+      });
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [loading, hasMore, filtered.length]);
 
   function clearFilters() {
     setSelectedCategories([]);
@@ -415,7 +465,7 @@ export default function ShopCatalog() {
     setSelectedColors([]);
     setSelectedFeatures([]);
     setMaxPrice(5000);
-    setPage(1);
+    setVisibleCount(PAGE_SIZE);
   }
 
   const filterProps: FilterPanelProps = {
@@ -433,40 +483,43 @@ export default function ShopCatalog() {
     setSelectedColors,
     setSelectedFeatures,
     setMaxPrice,
-    setPage,
+    setPage: () => setVisibleCount(PAGE_SIZE),
     clearFilters,
   };
 
   return (
-    <section className="bg-white px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
+    <section className="bg-white px-3 py-3 sm:px-6 sm:py-10 lg:px-8">
       <div className="mx-auto grid max-w-7xl gap-5 lg:grid-cols-[260px_1fr] lg:gap-8">
         <aside className="hidden h-fit rounded-2xl border border-fb-line bg-fb-pink-mist/40 p-5 lg:block">
           <FilterPanel {...filterProps} />
         </aside>
 
         <div>
-          <div className="mb-4 flex flex-col gap-3 rounded-xl border border-fb-line bg-fb-pink-mist/30 p-3 sm:mb-5 sm:px-4 sm:py-3">
-            <div className="flex items-center justify-between gap-2">
-              <p className="text-xs text-fb-mute sm:text-sm">
-                Showing{" "}
-                <span className="font-semibold text-fb-ink">
-                  {filtered.length === 0
-                    ? 0
-                    : (currentPage - 1) * PAGE_SIZE + 1}
-                  –{Math.min(currentPage * PAGE_SIZE, filtered.length)}
-                </span>{" "}
-                of{" "}
-                <span className="font-semibold text-fb-ink">
-                  {filtered.length}
-                </span>
+          <div className="mb-2 flex flex-col gap-1.5 rounded-lg border border-fb-line bg-fb-pink-mist/30 p-2 sm:mb-5 sm:gap-3 sm:rounded-xl sm:px-4 sm:py-3">
+            <div className="flex items-center justify-between gap-1.5">
+              <p className="min-w-0 truncate text-[10px] text-fb-mute sm:text-sm">
+                {loading ? (
+                  "Loading products..."
+                ) : (
+                  <>
+                    Showing{" "}
+                    <span className="font-semibold text-fb-ink">
+                      {filtered.length === 0 ? 0 : 1}–{visibleItems.length}
+                    </span>{" "}
+                    of{" "}
+                    <span className="font-semibold text-fb-ink">
+                      {filtered.length}
+                    </span>
+                  </>
+                )}
               </p>
 
               <button
                 type="button"
                 onClick={() => setFiltersOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-md border border-fb-line bg-white px-3 py-2 text-xs font-semibold text-fb-ink lg:hidden"
+                className="inline-flex h-7 items-center gap-1 rounded border border-fb-line bg-white px-2 text-[10px] font-semibold text-fb-ink lg:hidden sm:h-9 sm:gap-1.5 sm:rounded-md sm:px-3 sm:text-xs"
               >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
+                <svg className="h-3 w-3 sm:h-4 sm:w-4" viewBox="0 0 24 24" fill="none" aria-hidden>
                   <path
                     d="M4 6h16M7 12h10M10 18h4"
                     stroke="currentColor"
@@ -476,23 +529,23 @@ export default function ShopCatalog() {
                 </svg>
                 Filters
                 {activeFilterCount > 0 ? (
-                  <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-fb-pink px-1 text-[10px] text-white">
+                  <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-fb-pink px-1 text-[9px] text-white sm:h-5 sm:min-w-5 sm:text-[10px]">
                     {activeFilterCount}
                   </span>
                 ) : null}
               </button>
             </div>
 
-            <div className="flex items-center justify-between gap-2">
-              <label className="flex min-w-0 flex-1 items-center gap-2 text-xs text-fb-mute sm:text-sm">
+            <div className="flex items-center justify-between gap-1.5 sm:gap-2">
+              <label className="flex min-w-0 flex-1 items-center gap-1.5 text-[10px] text-fb-mute sm:gap-2 sm:text-sm">
                 <span className="shrink-0">Sort</span>
                 <select
                   value={sortBy}
                   onChange={(e) => {
                     setSortBy(e.target.value);
-                    setPage(1);
+                    setVisibleCount(PAGE_SIZE);
                   }}
-                  className="h-9 w-full min-w-0 rounded-md border border-fb-line bg-white px-2 text-xs text-fb-ink outline-none sm:text-sm"
+                  className="h-7 w-full min-w-0 rounded border border-fb-line bg-white px-1.5 text-[10px] text-fb-ink outline-none sm:h-9 sm:rounded-md sm:px-2 sm:text-sm"
                 >
                   <option value="newest">Newest First</option>
                   <option value="price-low">Price: Low to High</option>
@@ -500,7 +553,7 @@ export default function ShopCatalog() {
                 </select>
               </label>
 
-              <div className="flex shrink-0 overflow-hidden rounded-md border border-fb-line">
+              <div className="hidden shrink-0 overflow-hidden rounded-md border border-fb-line sm:flex">
                 <button
                   type="button"
                   aria-label="Grid view"
@@ -517,7 +570,7 @@ export default function ShopCatalog() {
                   type="button"
                   aria-label="List view"
                   onClick={() => setView("list")}
-                  className={`hidden px-2.5 py-2 text-xs sm:inline-flex ${
+                  className={`px-2.5 py-2 text-xs ${
                     view === "list"
                       ? "bg-fb-pink text-white"
                       : "bg-white text-fb-ink"
@@ -529,7 +582,28 @@ export default function ShopCatalog() {
             </div>
           </div>
 
-          {pageItems.length === 0 ? (
+          {loading ? (
+            <div>
+              <div className="mb-4 flex items-center justify-center gap-2 py-2 text-sm text-fb-pink">
+                <span className="h-4 w-4 animate-spin rounded-full border-2 border-fb-pink border-t-transparent" />
+                Loading products...
+              </div>
+              <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-3 sm:gap-3 xl:grid-cols-4">
+                {Array.from({ length: 8 }).map((_, index) => (
+                  <div
+                    key={index}
+                    className="overflow-hidden rounded-lg border border-fb-line bg-white sm:rounded-xl"
+                  >
+                    <div className="aspect-[3/4] animate-pulse bg-fb-cream" />
+                    <div className="space-y-2 p-2 sm:p-2.5">
+                      <div className="h-3 w-4/5 animate-pulse rounded bg-fb-line" />
+                      <div className="h-3 w-2/5 animate-pulse rounded bg-fb-line" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : visibleItems.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-fb-line px-4 py-16 text-center text-sm text-fb-mute sm:py-20">
               No products match your filters.
             </div>
@@ -537,16 +611,16 @@ export default function ShopCatalog() {
             <div
               className={
                 view === "grid"
-                  ? "grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 xl:grid-cols-4"
+                  ? "grid grid-cols-3 gap-1.5 sm:grid-cols-3 sm:gap-3 xl:grid-cols-4"
                   : "grid gap-3 sm:gap-4"
               }
             >
-              {pageItems.map((product) => (
+              {visibleItems.map((product) => (
                 <article
                   key={product.id}
                   className={
                     view === "grid"
-                      ? "group overflow-hidden rounded-lg border border-fb-line bg-white shadow-sm transition hover:shadow-md sm:rounded-xl"
+                      ? "group overflow-hidden rounded-md border border-fb-line bg-white shadow-sm transition hover:shadow-md sm:rounded-xl"
                       : "group grid overflow-hidden rounded-xl border border-fb-line bg-white shadow-sm transition hover:shadow-md sm:grid-cols-[140px_1fr] sm:rounded-2xl"
                   }
                 >
@@ -566,7 +640,7 @@ export default function ShopCatalog() {
                         alt={product.name}
                         fill
                         className="object-cover transition duration-500 group-hover:scale-105"
-                        sizes="(max-width: 640px) 50vw, (max-width: 1280px) 25vw, 18vw"
+                        sizes="(max-width: 640px) 33vw, (max-width: 1280px) 25vw, 18vw"
                       />
                     </Link>
                     {(product.onSale || product.isNew) && (
@@ -576,16 +650,16 @@ export default function ShopCatalog() {
                     )}
                     <WishlistHeart
                       product={product}
-                      className="absolute top-1.5 right-1.5 z-10 h-8 w-8 sm:top-2 sm:right-2 sm:h-9 sm:w-9"
+                      className="absolute top-1 right-1 z-10 h-5 w-5 sm:top-2 sm:right-2 sm:h-9 sm:w-9"
                     />
                   </div>
 
-                  <div className="p-2 sm:p-2.5">
+                  <div className="p-1.5 sm:p-2.5">
                     <Link href={`/products/${product.id}`} className="block">
-                      <h3 className="line-clamp-2 text-[11px] font-semibold leading-snug text-fb-ink sm:text-xs">
+                      <h3 className="line-clamp-2 text-[10px] font-semibold leading-snug text-fb-ink sm:text-xs">
                         {product.name}
                       </h3>
-                      <p className="mt-0.5 text-[9px] text-fb-pink sm:text-[10px]">
+                      <p className="mt-0.5 text-[8px] text-fb-pink sm:text-[10px]">
                         {"★".repeat(starCount(product.rating))}
                         {"☆".repeat(5 - starCount(product.rating))}{" "}
                         <span className="text-fb-mute">({product.reviews})</span>
@@ -607,14 +681,14 @@ export default function ShopCatalog() {
                         ))}
                       </div>
                     </Link>
-                    <div className="mt-2 grid grid-cols-2 gap-1 sm:gap-1.5">
+                    <div className="mt-1.5 grid grid-cols-2 gap-0.5 sm:mt-2 sm:gap-1.5">
                       <button
                         type="button"
                         onClick={() => toggleCart(product, defaultBuyOptions(product))}
                         className={
                           isInCart(product.uuid || product.id)
-                            ? "inline-flex h-7 items-center justify-center rounded-md border border-fb-pink bg-fb-pink-mist px-1 text-[8px] font-bold tracking-wide text-fb-pink uppercase sm:h-8 sm:text-[9px]"
-                            : "inline-flex h-7 items-center justify-center rounded-md bg-fb-pink px-1 text-[8px] font-bold tracking-wide text-white uppercase transition hover:bg-fb-pink-deep sm:h-8 sm:text-[9px]"
+                            ? "inline-flex h-6 items-center justify-center rounded px-0.5 text-[7px] font-bold tracking-wide text-fb-pink uppercase sm:h-8 sm:rounded-md sm:px-1 sm:text-[9px] border border-fb-pink bg-fb-pink-mist"
+                            : "inline-flex h-6 items-center justify-center rounded bg-fb-pink px-0.5 text-[7px] font-bold tracking-wide text-white uppercase transition hover:bg-fb-pink-deep sm:h-8 sm:rounded-md sm:px-1 sm:text-[9px]"
                         }
                       >
                         {isInCart(product.uuid || product.id) ? "Added ✓" : "Add to cart"}
@@ -625,7 +699,7 @@ export default function ShopCatalog() {
                           buyNowItem(product, defaultBuyOptions(product));
                           router.push("/checkout");
                         }}
-                        className="inline-flex h-7 items-center justify-center rounded-md border border-fb-pink px-1 text-[8px] font-bold tracking-wide text-fb-pink uppercase transition hover:bg-fb-pink hover:text-white sm:h-8 sm:text-[9px]"
+                        className="inline-flex h-6 items-center justify-center rounded border border-fb-pink px-0.5 text-[7px] font-bold tracking-wide text-fb-pink uppercase transition hover:bg-fb-pink hover:text-white sm:h-8 sm:rounded-md sm:px-1 sm:text-[9px]"
                       >
                         Buy now
                       </button>
@@ -636,22 +710,9 @@ export default function ShopCatalog() {
             </div>
           )}
 
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-1.5 sm:mt-8 sm:gap-2">
-            {Array.from({ length: totalPages }, (_, i) => i + 1).map((num) => (
-              <button
-                key={num}
-                type="button"
-                onClick={() => setPage(num)}
-                className={
-                  num === currentPage
-                    ? "flex h-9 min-w-9 items-center justify-center rounded-md bg-fb-pink px-2 text-sm font-semibold text-white"
-                    : "flex h-9 min-w-9 items-center justify-center rounded-md border border-fb-line bg-white px-2 text-sm text-fb-ink hover:border-fb-pink hover:text-fb-pink"
-                }
-              >
-                {num}
-              </button>
-            ))}
-          </div>
+          {hasMore && !loading ? (
+            <div ref={sentinelRef} className="h-10" aria-hidden />
+          ) : null}
         </div>
       </div>
 

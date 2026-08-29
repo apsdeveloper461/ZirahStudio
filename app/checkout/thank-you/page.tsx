@@ -37,15 +37,17 @@ export default function ThankYouPage() {
             ? `Your order ${thanks.orderNumber} is placed.`
             : "Your order is placed."}
         </p>
+        {/* Bank transfer hidden for now
         {thanks?.method === "Bank Transfer" ? (
           <p className="mt-2 text-sm text-fb-charcoal">
             Payment is marked paid. Admin will verify the screenshot within 30 minutes.
           </p>
         ) : (
+        */}
           <p className="mt-2 text-sm text-fb-charcoal">
             You will pay cash when the order arrives.
           </p>
-        )}
+        {/* )} */}
 
         {thanks?.accountCreated ? (
           <div className="mt-6 rounded-2xl bg-white px-4 py-4 text-left text-sm">

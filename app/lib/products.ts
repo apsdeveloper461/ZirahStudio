@@ -121,6 +121,62 @@ export function toStoreProduct(item: ApiProduct): Product {
   }
 }
 
+export type HomeReview = {
+  id: string
+  name: string
+  initials: string
+  text: string
+  rating: number
+  productName: string
+  productHref: string
+  image?: string
+}
+
+function shortName(name: string) {
+  const parts = name.trim().split(/\s+/).filter(Boolean)
+  if (parts.length < 2) return parts[0] || "Customer"
+  return `${parts[0]} ${parts[1][0]?.toUpperCase()}.`
+}
+
+export function pickRandomHomeReviews(products: Product[], limit = 15): HomeReview[] {
+  const pool: HomeReview[] = []
+  for (const product of products) {
+    for (const review of product.reviewList || []) {
+      const text = String(review.comment || "").trim()
+      if (!text) continue
+      const name = String(review.name || "Customer").trim() || "Customer"
+      pool.push({
+        id: `${product.uuid || product.id}-${name}-${text.slice(0, 40)}`,
+        name: shortName(name),
+        initials: name.charAt(0).toUpperCase(),
+        text,
+        rating: Math.max(1, Math.min(5, Math.round(Number(review.rating) || 5))),
+        productName: product.name,
+        productHref: `/products/${product.id}`,
+        image: review.images?.[0],
+      })
+    }
+  }
+
+  for (let i = pool.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1))
+    const current = pool[i]
+    pool[i] = pool[j]
+    pool[j] = current
+  }
+
+  const seen = new Set<string>()
+  const unique: HomeReview[] = []
+  for (const item of pool) {
+    const key = `${item.name}|${item.text}`
+    if (seen.has(key)) continue
+    seen.add(key)
+    unique.push(item)
+    if (unique.length >= limit) break
+  }
+  return unique
+}
+
 export async function fetchPublicProducts(query?: {
   categorySlug?: string | null
   subSlug?: string | null

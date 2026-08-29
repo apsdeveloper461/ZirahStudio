@@ -4,12 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { applyShopCoupon, shippingAmount, taxAmount, uploadShopImage } from "../lib/shop";
+import { applyShopCoupon, shippingAmount, taxAmount } from "../lib/shop";
+// import { uploadShopImage } from "../lib/shop"; // Bank transfer hidden for now
 import { formatPrice, packCount, packUnit } from "../lib/pack-price";
 import { useShop } from "../lib/ShopProvider";
 
 const inputClass =
-  "mt-1.5 h-11 w-full rounded-md border border-fb-line px-3 text-sm outline-none focus:border-fb-pink";
+  "mt-1.5 h-11 w-full min-w-0 rounded-md border border-fb-line px-3 text-base outline-none focus:border-fb-pink sm:text-sm";
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -45,9 +46,10 @@ export default function CheckoutPage() {
     }
   }, [customer]);
 
-  useEffect(() => {
-    if (!settings.codEnabled && settings.bankEnabled) setMethod("Bank Transfer");
-  }, [settings.codEnabled, settings.bankEnabled]);
+  // Bank transfer hidden for now
+  // useEffect(() => {
+  //   if (!settings.codEnabled && settings.bankEnabled) setMethod("Bank Transfer");
+  // }, [settings.codEnabled, settings.bankEnabled]);
 
   const subtotal = useMemo(
     () => cart.reduce((sum, item) => sum + item.price * item.qty, 0),
@@ -105,18 +107,19 @@ export default function CheckoutPage() {
     setSaving(true);
     try {
       let screenshotUrl = "";
-      if (method === "Bank Transfer") {
-        if (!screenshot) throw new Error("Upload your payment screenshot");
-        const paid = Number(transferAmount);
-        if (!Number.isFinite(paid) || paid <= 0) {
-          throw new Error("Enter how much amount you transferred");
-        }
-        if (Math.round(paid) !== Math.round(total)) {
-          throw new Error(`Please transfer exactly ${formatPrice(total)}`);
-        }
-        const uploaded = await uploadShopImage(screenshot, "payments");
-        screenshotUrl = uploaded.url;
-      }
+      // Bank transfer hidden for now
+      // if (method === "Bank Transfer") {
+      //   if (!screenshot) throw new Error("Upload your payment screenshot");
+      //   const paid = Number(transferAmount);
+      //   if (!Number.isFinite(paid) || paid <= 0) {
+      //     throw new Error("Enter how much amount you transferred");
+      //   }
+      //   if (Math.round(paid) !== Math.round(total)) {
+      //     throw new Error(`Please transfer exactly ${formatPrice(total)}`);
+      //   }
+      //   const uploaded = await uploadShopImage(screenshot, "payments");
+      //   screenshotUrl = uploaded.url;
+      // }
       const result = await placeOrder({
         name,
         email,
@@ -183,13 +186,16 @@ export default function CheckoutPage() {
   }
 
   return (
-    <main className="flex-1 bg-white px-4 py-8 sm:px-6 lg:px-8">
-      <form onSubmit={onSubmit} className="mx-auto grid max-w-5xl gap-8 lg:grid-cols-[1fr_320px]">
-        <div>
-          <p className="text-[11px] font-bold tracking-[0.2em] text-fb-pink uppercase">
+    <main className="flex-1 overflow-x-hidden bg-white px-3 py-5 sm:px-6 sm:py-8 lg:px-8">
+      <form
+        onSubmit={onSubmit}
+        className="mx-auto grid w-full max-w-5xl gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,320px)] lg:gap-8"
+      >
+        <div className="order-2 min-w-0 lg:order-1">
+          <p className="text-[10px] font-bold tracking-[0.2em] text-fb-pink uppercase sm:text-[11px]">
             Checkout
           </p>
-          <h1 className="mt-2 font-[family-name:var(--font-display)] text-3xl font-medium text-fb-ink">
+          <h1 className="mt-1.5 font-[family-name:var(--font-display)] text-2xl font-medium break-words text-fb-ink sm:mt-2 sm:text-3xl">
             Delivery details
           </h1>
           <p className="mt-2 text-sm text-fb-mute">
@@ -198,12 +204,12 @@ export default function CheckoutPage() {
               : "You can order without login. We will create your account when you confirm."}
           </p>
 
-          <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            <label className="text-sm font-semibold text-fb-ink">
+          <div className="mt-5 grid gap-3 sm:mt-6 sm:grid-cols-2 sm:gap-4">
+            <label className="min-w-0 text-sm font-semibold text-fb-ink">
               Full name
               <input className={inputClass} value={name} onChange={(e) => setName(e.target.value)} required />
             </label>
-            <label className="text-sm font-semibold text-fb-ink">
+            <label className="min-w-0 text-sm font-semibold text-fb-ink">
               Email
               <input
                 type="email"
@@ -213,76 +219,83 @@ export default function CheckoutPage() {
                 required
               />
             </label>
-            <label className="text-sm font-semibold text-fb-ink">
+            <label className="min-w-0 text-sm font-semibold text-fb-ink">
               Mobile number
-              <input className={inputClass} value={phone} onChange={(e) => setPhone(e.target.value)} required />
+              <input
+                className={inputClass}
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                required
+                inputMode="tel"
+              />
             </label>
-            <label className="text-sm font-semibold text-fb-ink">
+            <label className="min-w-0 text-sm font-semibold text-fb-ink">
               City
               <input className={inputClass} value={city} onChange={(e) => setCity(e.target.value)} required />
             </label>
-            <label className="sm:col-span-2 text-sm font-semibold text-fb-ink">
+            <label className="min-w-0 text-sm font-semibold text-fb-ink sm:col-span-2">
               Address
               <input className={inputClass} value={address} onChange={(e) => setAddress(e.target.value)} required />
             </label>
-            <label className="sm:col-span-2 text-sm font-semibold text-fb-ink">
+            <label className="min-w-0 text-sm font-semibold text-fb-ink sm:col-span-2">
               Note (optional)
               <input className={inputClass} value={note} onChange={(e) => setNote(e.target.value)} />
             </label>
           </div>
 
-          <h2 className="mt-8 text-lg font-semibold text-fb-ink">Payment method</h2>
-          <div className="mt-3 grid gap-3">
-            {settings.codEnabled ? (
-              <label className={`flex cursor-pointer items-start gap-3 rounded-2xl border p-4 ${method === "COD" ? "border-fb-pink bg-fb-pink-mist" : "border-fb-line"}`}>
+          <h2 className="mt-6 text-base font-semibold text-fb-ink sm:mt-8 sm:text-lg">Payment method</h2>
+          <div className="mt-3 grid gap-2.5 sm:gap-3">
+            <label className={`flex cursor-pointer items-start gap-2.5 rounded-xl border p-3 sm:gap-3 sm:rounded-2xl sm:p-4 ${method === "COD" ? "border-fb-pink bg-fb-pink-mist" : "border-fb-line"}`}>
                 <input
                   type="radio"
                   name="method"
                   checked={method === "COD"}
                   onChange={() => setMethod("COD")}
-                  className="mt-1"
+                  className="mt-1 shrink-0"
                 />
-                <span>
+                <span className="min-w-0">
                   <span className="block text-sm font-semibold">Cash on Delivery</span>
                   <span className="mt-1 block text-xs text-fb-mute">Pay when your order arrives.</span>
                 </span>
               </label>
-            ) : null}
 
+            {/* Bank transfer hidden for now
             {settings.bankEnabled ? (
-              <label className={`flex cursor-pointer items-start gap-3 rounded-2xl border p-4 ${method === "Bank Transfer" ? "border-fb-pink bg-fb-pink-mist" : "border-fb-line"}`}>
+              <label className={`flex cursor-pointer items-start gap-2.5 rounded-xl border p-3 sm:gap-3 sm:rounded-2xl sm:p-4 ${method === "Bank Transfer" ? "border-fb-pink bg-fb-pink-mist" : "border-fb-line"}`}>
                 <input
                   type="radio"
                   name="method"
                   checked={method === "Bank Transfer"}
                   onChange={() => setMethod("Bank Transfer")}
-                  className="mt-1"
+                  className="mt-1 shrink-0"
                 />
-                <span>
+                <span className="min-w-0">
                   <span className="block text-sm font-semibold">
                     Bank Transfer · {formatPrice(settings.bankDiscount || 0)} off
                   </span>
-                  <span className="mt-1 block text-xs text-fb-mute">
+                  <span className="mt-1 block text-xs leading-relaxed text-fb-mute">
                     Transfer to our account, upload screenshot, and your order will be marked paid.
                   </span>
                 </span>
               </label>
             ) : null}
+            */}
           </div>
 
+          {/* Bank transfer form hidden for now
           {method === "Bank Transfer" ? (
-            <div className="mt-4 rounded-2xl border border-fb-line bg-fb-cream p-4">
+            <div className="mt-4 overflow-hidden rounded-xl border border-fb-line bg-fb-cream p-3 sm:rounded-2xl sm:p-4">
               <p className="text-sm font-semibold text-fb-ink">Send payment to</p>
-              <p className="mt-2 text-sm">Bank: {settings.bankName || "Will be shown after admin adds details"}</p>
-              <p className="text-sm">Account title: {settings.bankAccountHolder || "—"}</p>
-              <p className="text-sm">Account number: {settings.bankAccountNumber || "—"}</p>
+              <p className="mt-2 break-words text-sm">Bank: {settings.bankName || "Will be shown after admin adds details"}</p>
+              <p className="break-words text-sm">Account title: {settings.bankAccountHolder || "—"}</p>
+              <p className="break-all text-sm">Account number: {settings.bankAccountNumber || "—"}</p>
               <p className="mt-3 text-xs text-fb-mute">
                 Admin will verify your screenshot within 30 minutes.
               </p>
 
               <div className="mt-4 rounded-xl bg-white p-3">
                 <p className="text-xs font-semibold text-fb-mute">Amount to send</p>
-                <p className="mt-1 text-xl font-bold text-fb-pink">{formatPrice(total)}</p>
+                <p className="mt-1 text-lg font-bold break-all text-fb-pink sm:text-xl">{formatPrice(total)}</p>
               </div>
 
               <label className="mt-4 block text-sm font-semibold">
@@ -313,24 +326,25 @@ export default function CheckoutPage() {
                 <input
                   type="file"
                   accept="image/*"
-                  className="mt-1.5 w-full text-sm"
+                  className="mt-1.5 w-full max-w-full text-sm file:mr-2 file:rounded-md file:border-0 file:bg-fb-pink file:px-3 file:py-2 file:text-xs file:font-semibold file:text-white"
                   onChange={(e) => setScreenshot(e.target.files?.[0] || null)}
                   required={method === "Bank Transfer"}
                 />
               </label>
             </div>
           ) : null}
+          */}
 
           {error ? <p className="mt-4 text-sm text-red-600">{error}</p> : null}
 
           <button
             type="submit"
             disabled={saving}
-            className="mt-6 flex h-12 w-full items-center justify-center rounded-md bg-fb-pink text-xs font-bold tracking-[0.14em] text-white uppercase disabled:opacity-60 sm:w-auto sm:px-10"
+            className="mt-6 flex h-12 w-full items-center justify-center rounded-md bg-fb-pink px-4 text-xs font-bold tracking-[0.12em] text-white uppercase disabled:opacity-60 sm:w-auto sm:px-10"
           >
             {saving ? "Placing order..." : "Confirm order"}
           </button>
-          <p className="mt-3 text-xs text-fb-mute">
+          <p className="mt-3 text-xs leading-relaxed text-fb-mute">
             By confirming, you agree to our{" "}
             <Link href="/terms" className="font-semibold text-fb-pink">
               Terms
@@ -347,12 +361,12 @@ export default function CheckoutPage() {
           </p>
         </div>
 
-        <aside className="h-fit rounded-2xl border border-fb-line p-5">
+        <aside className="order-1 h-fit min-w-0 rounded-xl border border-fb-line p-3 sm:rounded-2xl sm:p-5 lg:order-2">
           <h2 className="text-sm font-bold text-fb-ink">Your items</h2>
-          <ul className="mt-4 space-y-3">
+          <ul className="mt-3 space-y-3 sm:mt-4">
             {cart.map((item) => (
-              <li key={`${item.productId}|${item.size}|${item.color}`} className="flex gap-3">
-                <div className="relative h-14 w-12 overflow-hidden rounded-lg bg-fb-cream">
+              <li key={`${item.productId}|${item.size}|${item.color}`} className="flex min-w-0 gap-3">
+                <div className="relative h-14 w-12 shrink-0 overflow-hidden rounded-lg bg-fb-cream">
                   <Image src={item.image} alt="" fill className="object-cover" sizes="48px" />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -372,18 +386,18 @@ export default function CheckoutPage() {
           </ul>
           <div className="mt-4 space-y-2 border-t border-fb-line pt-3">
             <p className="text-sm font-semibold text-fb-ink">Coupon code</p>
-            <div className="flex gap-2">
+            <div className="flex min-w-0 gap-2">
               <input
                 value={couponInput}
                 onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
                 placeholder="Enter code"
-                className="h-10 min-w-0 flex-1 rounded-md border border-fb-line px-3 text-sm outline-none focus:border-fb-pink"
+                className="h-10 min-w-0 flex-1 rounded-md border border-fb-line px-3 text-base outline-none focus:border-fb-pink sm:text-sm"
               />
               <button
                 type="button"
                 onClick={applyCoupon}
                 disabled={couponSaving}
-                className="h-10 rounded-md bg-fb-pink px-3 text-[11px] font-bold tracking-wide text-white uppercase disabled:opacity-60"
+                className="h-10 shrink-0 rounded-md bg-fb-pink px-3 text-[11px] font-bold tracking-wide text-white uppercase disabled:opacity-60"
               >
                 {couponSaving ? "..." : appliedCoupon ? "Applied" : "Apply"}
               </button>
@@ -409,35 +423,35 @@ export default function CheckoutPage() {
             {couponError ? <p className="text-xs text-red-600">{couponError}</p> : null}
           </div>
           <div className="mt-4 space-y-1.5 border-t border-fb-line pt-3 text-sm">
-            <div className="flex justify-between">
+            <div className="flex items-start justify-between gap-3">
               <span className="text-fb-mute">Subtotal</span>
-              <span>{formatPrice(subtotal)}</span>
+              <span className="shrink-0 text-right">{formatPrice(subtotal)}</span>
             </div>
-            <div className="flex justify-between">
+            <div className="flex items-start justify-between gap-3">
               <span className="text-fb-mute">Shipping</span>
-              <span>{shipping ? formatPrice(shipping) : "Free"}</span>
+              <span className="shrink-0 text-right">{shipping ? formatPrice(shipping) : "Free"}</span>
             </div>
             {tax ? (
-              <div className="flex justify-between">
+              <div className="flex items-start justify-between gap-3">
                 <span className="text-fb-mute">Tax</span>
-                <span>{formatPrice(tax)}</span>
+                <span className="shrink-0 text-right">{formatPrice(tax)}</span>
               </div>
             ) : null}
             {discount ? (
-              <div className="flex justify-between text-fb-pink">
-                <span>
+              <div className="flex items-start justify-between gap-3 text-fb-pink">
+                <span className="min-w-0">
                   {bankDiscount && couponDiscount
                     ? "Discounts"
                     : couponDiscount
                       ? `Coupon ${appliedCoupon?.code}`
                       : "Bank transfer discount"}
                 </span>
-                <span>- {formatPrice(discount)}</span>
+                <span className="shrink-0 text-right">- {formatPrice(discount)}</span>
               </div>
             ) : null}
-            <div className="flex justify-between border-t border-fb-line pt-2 font-bold">
+            <div className="flex items-start justify-between gap-3 border-t border-fb-line pt-2 font-bold">
               <span>Total</span>
-              <span>{formatPrice(total)}</span>
+              <span className="shrink-0 text-right">{formatPrice(total)}</span>
             </div>
           </div>
         </aside>

@@ -55,7 +55,7 @@ export default function ContactPage() {
             </p>
           </div>
 
-          <div className="relative min-h-[240px] lg:min-h-full">
+          <div className="relative hidden min-h-[240px] lg:block lg:min-h-full">
             <Image
               src="/home/hero-slide-1.png"
               alt="Contact FemaleBazaar"

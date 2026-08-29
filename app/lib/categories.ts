@@ -35,6 +35,14 @@ export function categoryHref(categorySlug: string, subSlug?: string) {
   return `/collections?${params.toString()}`
 }
 
+const CATEGORY_IMAGE_OVERRIDE: Record<string, string> = {
+  panties: '/home/category-sets.png',
+}
+
+function displayImage(slug: string, url: string | null) {
+  return CATEGORY_IMAGE_OVERRIDE[slug] || url || ''
+}
+
 export async function fetchPublicCategories(): Promise<ApiCategory[]> {
   try {
     const res = await fetch(`${getApiUrl()}/api/categories?status=Active`, {
@@ -56,8 +64,8 @@ export function toMenuTree(items: ApiCategory[]): CategoryMenuItem[] {
   return parents.map((parent) => ({
     name: parent.name,
     slug: parent.slug,
-    image: parent.image_url || '',
-    banner: parent.banner_url || '',
+    image: displayImage(parent.slug, parent.image_url),
+    banner: displayImage(parent.slug, parent.banner_url || parent.image_url),
     blurb: parent.description || `Shop ${parent.name}`,
     description: parent.description || `Explore ${parent.name} at FemaleBazaar.`,
     cta: `Shop ${parent.name}`,

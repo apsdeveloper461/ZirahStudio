@@ -7,6 +7,7 @@ import CouponBanner from "./components/CouponBanner";
 import MobileBottomNav from "./components/MobileBottomNav";
 import SiteFooter from "./components/SiteFooter";
 import SiteHeader from "./components/SiteHeader";
+import WhatsAppFloat from "./components/WhatsAppFloat";
 import { ShopProvider } from "./lib/ShopProvider";
 import { getApiUrl } from "./lib/api-url";
 import VisitTracker from "./components/VisitTracker";
@@ -100,6 +101,7 @@ export default function RootLayout({
             <SiteFooter />
           </div>
           <MobileBottomNav />
+          <WhatsAppFloat />
         </ShopProvider>
         <Analytics />
       </body>

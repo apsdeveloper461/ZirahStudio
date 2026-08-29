@@ -43,7 +43,7 @@ export default function Newsletter() {
     <section className="bg-fb-pink-wash px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 lg:flex-row lg:gap-6">
         <div className="flex flex-col items-center gap-3 text-center sm:flex-row lg:text-left">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-lg text-fb-pink shadow-sm sm:h-12 sm:w-12 sm:text-xl">
+          <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-white text-3xl text-fb-pink shadow-sm sm:h-20 sm:w-20 sm:text-4xl">
             ✉
           </span>
           <div>

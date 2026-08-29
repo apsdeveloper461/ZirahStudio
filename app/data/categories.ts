@@ -32,7 +32,7 @@ export const categoryMenu: CategoryMenuItem[] = [
   {
     name: "Panties",
     slug: "panties",
-    image: "/home/category-panties.png",
+    image: "/home/category-sets.png",
     blurb: "Everyday soft & seamless",
     description: "Soft everyday styles for all-day ease.",
     cta: "Shop Panties",

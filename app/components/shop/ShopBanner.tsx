@@ -82,7 +82,7 @@ export default function ShopBanner() {
           </p>
         </div>
 
-        <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
+        <div className="relative mx-auto hidden w-full max-w-xl lg:block lg:max-w-none">
           <div className="pointer-events-none absolute top-4 right-6 h-28 w-28 rounded-full bg-fb-pink/20 blur-3xl sm:h-40 sm:w-40" />
 
           <div className="relative mx-auto h-72 w-full sm:h-96 lg:h-[28rem]">

@@ -47,7 +47,7 @@ export default function HomeProductCard({ product }: { product: Product }) {
         )}
         <WishlistHeart
           product={product}
-          className="absolute top-1.5 right-1.5 z-10 h-8 w-8 sm:top-2 sm:right-2 sm:h-9 sm:w-9"
+          className="absolute top-1 right-1 z-10 h-5 w-5 sm:top-2 sm:right-2 sm:h-9 sm:w-9"
         />
       </div>
       <div className="p-2 sm:p-2.5">

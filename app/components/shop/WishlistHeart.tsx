@@ -37,7 +37,7 @@ export default function WishlistHeart({
       } ${className}`}
     >
       <span className={`inline-flex ${pop ? "fb-heart-pop" : ""}`}>
-        <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden>
+        <svg className="h-3 w-3 sm:h-[18px] sm:w-[18px]" viewBox="0 0 24 24" aria-hidden>
           {active ? (
             <path d={HEART_PATH} fill="#ea0066" />
           ) : (

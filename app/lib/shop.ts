@@ -128,6 +128,18 @@ export function phoneTelHref(phone: string) {
   return `tel:${digits}`
 }
 
+export const STORE_WHATSAPP = '03000606375'
+
+export function whatsappHref(phone = STORE_WHATSAPP, message?: string) {
+  let digits = phone.replace(/\D/g, '')
+  if (digits.startsWith('0')) digits = `92${digits.slice(1)}`
+  else if (!digits.startsWith('92')) digits = `92${digits}`
+  const text = message
+    ? `?text=${encodeURIComponent(message)}`
+    : ''
+  return `https://wa.me/${digits}${text}`
+}
+
 export type ShopOrder = {
   id: string
   orderNumber: string

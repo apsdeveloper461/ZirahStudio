@@ -90,10 +90,10 @@ export const products: Product[] = [
     rating: 5,
     reviews: 96,
     sold: 2104,
-    image: "/home/product-panty-1.png",
+    image: "/home/product-set-1.png",
     gallery: [
-      "/home/product-panty-1.png",
-      "/home/category-panties.png",
+      "/home/product-set-1.png",
+      "/home/category-sets.png",
       "/home/product-set-1.png",
       "/home/hero-slide-1.png",
     ],
@@ -137,7 +137,7 @@ export const products: Product[] = [
       "/home/product-set-1.png",
       "/home/category-sets.png",
       "/home/product-bra-1.png",
-      "/home/product-panty-1.png",
+      "/home/product-set-1.png",
     ],
     colors: [
       { name: "Magenta", value: "#ea0066" },
@@ -349,8 +349,8 @@ export const products: Product[] = [
     image: "/home/category-shapewear.png",
     gallery: [
       "/home/category-shapewear.png",
-      "/home/product-panty-1.png",
-      "/home/category-panties.png",
+      "/home/product-set-1.png",
+      "/home/category-sets.png",
       "/home/hero-slide-1.png",
     ],
     colors: [
@@ -389,10 +389,10 @@ export const products: Product[] = [
     rating: 5,
     reviews: 112,
     sold: 980,
-    image: "/home/category-panties.png",
+    image: "/home/category-sets.png",
     gallery: [
-      "/home/category-panties.png",
-      "/home/product-panty-1.png",
+      "/home/category-sets.png",
+      "/home/product-set-1.png",
       "/home/product-set-1.png",
       "/home/category-sets.png",
     ],
