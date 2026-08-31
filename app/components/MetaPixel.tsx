@@ -4,7 +4,7 @@ import Script from "next/script";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useRef } from "react";
 
-const PIXEL_ID = "4549372521949307";
+const PIXEL_IDS = ["4549372521949307", "1732777471325468"] as const;
 
 declare global {
   interface Window {
@@ -38,18 +38,21 @@ export default function MetaPixel() {
           t.src=v;s=b.getElementsByTagName(e)[0];
           s.parentNode.insertBefore(t,s)}(window, document,'script',
           'https://connect.facebook.net/en_US/fbevents.js');
-          fbq('init', '${PIXEL_ID}');
+          ${PIXEL_IDS.map((id) => `fbq('init', '${id}');`).join("\n          ")}
           fbq('track', 'PageView');
         `}
       </Script>
       <noscript>
-        <img
-          height={1}
-          width={1}
-          style={{ display: "none" }}
-          src={`https://www.facebook.com/tr?id=${PIXEL_ID}&ev=PageView&noscript=1`}
-          alt=""
-        />
+        {PIXEL_IDS.map((id) => (
+          <img
+            key={id}
+            height={1}
+            width={1}
+            style={{ display: "none" }}
+            src={`https://www.facebook.com/tr?id=${id}&ev=PageView&noscript=1`}
+            alt=""
+          />
+        ))}
       </noscript>
     </>
   );
