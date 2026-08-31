@@ -1,3 +1,5 @@
+export const META_PIXEL_IDS = ["4549372521949307", "1732777471325468"] as const;
+
 const CURRENCY = "PKR";
 const PURCHASE_KEY = "fb-meta-purchase";
 const CHECKOUT_KEY = "fb-meta-initiate-checkout";
