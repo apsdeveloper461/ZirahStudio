@@ -111,8 +111,8 @@ export function shippingAmount(
   settings: PublicStoreSettings,
   freeShipping = false,
 ) {
-  if (freeShipping || subtotal >= settings.freeShipMin || subtotal === 0) return 0
-  return settings.defaultShip
+  if (freeShipping || subtotal >= Number(settings.freeShipMin || 0) || subtotal === 0) return 0
+  return Number(settings.defaultShip || 0)
 }
 
 export function taxAmount(subtotal: number, settings: PublicStoreSettings) {
@@ -256,7 +256,9 @@ export function fetchPaymentSettings() {
 }
 
 export function fetchStoreSettings() {
-  return request<{ item: PublicStoreSettings }>('/api/settings/public')
+  return request<{ item: PublicStoreSettings }>('/api/settings/public', {
+    cache: 'no-store',
+  })
 }
 
 export function loginCustomer(email: string, password: string) {

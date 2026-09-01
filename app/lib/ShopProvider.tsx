@@ -148,12 +148,14 @@ export function ShopProvider({ children }: { children: ReactNode }) {
       try {
         const store = await fetchStoreSettings();
         if (!cancelled) {
+          const item = store.item
           setSettings({
-            ...store.item,
-            facebook:
-              store.item.facebook || defaultPublicSettings.facebook,
-            instagram:
-              store.item.instagram || defaultPublicSettings.instagram,
+            ...defaultPublicSettings,
+            ...item,
+            defaultShip: Number(item.defaultShip ?? defaultPublicSettings.defaultShip),
+            freeShipMin: Number(item.freeShipMin ?? defaultPublicSettings.freeShipMin),
+            facebook: item.facebook || defaultPublicSettings.facebook,
+            instagram: item.instagram || defaultPublicSettings.instagram,
           });
         }
       } catch {
