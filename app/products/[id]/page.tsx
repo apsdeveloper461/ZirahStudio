@@ -14,9 +14,25 @@ export async function generateMetadata({
   const { id } = await params;
   const product = await fetchPublicProduct(id);
   if (!product) return { title: "Product" };
+  const description = product.description?.replace(/\s+/g, " ").trim().slice(0, 160)
+    || product.name;
+  const image = product.gallery[0] || product.image;
   return {
     title: product.name,
-    description: product.description,
+    description,
+    openGraph: {
+      title: product.name,
+      description,
+      type: "website",
+      siteName: "FemaleBazaar",
+      images: image ? [{ url: image, alt: product.name }] : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: product.name,
+      description,
+      images: image ? [image] : undefined,
+    },
   };
 }
 

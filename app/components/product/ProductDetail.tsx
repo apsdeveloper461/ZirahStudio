@@ -12,6 +12,7 @@ import { useShop } from "../../lib/ShopProvider";
 import { trackViewContent } from "../../lib/meta-pixel";
 import { pushRoute } from "../../lib/route-progress";
 import ProductPrice from "./ProductPrice";
+import ProductShare from "./ProductShare";
 
 type ProductDetailProps = {
   product: Product;
@@ -487,18 +488,26 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
                   +
                 </button>
               </div>
-              <button
-                type="button"
-                aria-label="Wishlist"
-                onClick={() => toggleWish(product)}
-                className={`ml-auto flex h-12 w-12 items-center justify-center rounded-full border transition ${
-                  isWished(product.uuid || product.id)
-                    ? "border-fb-pink bg-fb-pink-mist text-fb-pink"
-                    : "border-fb-line text-fb-pink hover:border-fb-pink"
-                }`}
-              >
-                ♥
-              </button>
+              <div className="ml-auto flex items-center gap-2">
+                <ProductShare
+                  name={product.name}
+                  price={pay}
+                  onSale={product.onSale}
+                  savePercent={savePercent}
+                />
+                <button
+                  type="button"
+                  aria-label="Wishlist"
+                  onClick={() => toggleWish(product)}
+                  className={`flex h-12 w-12 items-center justify-center rounded-full border transition ${
+                    isWished(product.uuid || product.id)
+                      ? "border-fb-pink bg-fb-pink-mist text-fb-pink"
+                      : "border-fb-line text-fb-pink hover:border-fb-pink"
+                  }`}
+                >
+                  ♥
+                </button>
+              </div>
             </div>
 
             <div className="mt-4 grid grid-cols-2 gap-3">
