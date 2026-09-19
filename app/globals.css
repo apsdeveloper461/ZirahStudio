@@ -133,6 +133,28 @@ body {
   animation: fb-heart-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+@keyframes fb-buy-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(234, 0, 102, 0.5);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 8px 22px rgba(234, 0, 102, 0.35), 0 0 0 10px rgba(234, 0, 102, 0);
+  }
+}
+
+.fb-buy-now-pulse {
+  animation: fb-buy-pulse 1.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fb-buy-now-pulse {
+    animation: none;
+  }
+}
+
 .fb-hero-wave {
   position: absolute;
   right: 0;

@@ -602,7 +602,7 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
 
       <div className="fixed inset-x-0 bottom-[4.75rem] z-[60] border-t border-fb-line bg-white/95 p-3 shadow-[0_-8px_24px_rgba(0,0,0,0.08)] backdrop-blur lg:hidden">
         <div className="flex items-center gap-2">
-          <div className="min-w-0 flex-1">
+          <div className="min-w-0 shrink">
             <ProductPrice item={product} size="sm" />
           </div>
           <button
@@ -610,7 +610,7 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
             onClick={() =>
               toggleCart(product, { qty, size, color: color?.name || "" })
             }
-            className="h-11 shrink-0 rounded-full border border-fb-pink px-3 text-[10px] font-bold tracking-wide text-fb-pink uppercase"
+            className="h-12 shrink-0 rounded-full border border-fb-pink px-3 text-[11px] font-bold tracking-wide text-fb-pink uppercase"
           >
             Cart
           </button>
@@ -620,7 +620,7 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
               buyNowItem(product, { qty, size, color: color?.name || "" });
               pushRoute(router, "/checkout");
             }}
-            className="h-11 shrink-0 rounded-full bg-fb-pink px-4 text-[10px] font-bold tracking-wide text-white uppercase"
+            className="fb-buy-now-pulse flex h-14 min-w-0 flex-1 items-center justify-center rounded-full bg-fb-pink px-5 text-[13px] font-bold tracking-[0.14em] text-white uppercase"
           >
             Buy now
           </button>
