@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Newsletter from "../../components/Newsletter";
 import ProductDetail from "../../components/product/ProductDetail";
+import { BRAND_NAME } from "../../lib/brand";
 import { fetchPublicProduct, fetchPublicProducts } from "../../lib/products";
 
 type ProductPageProps = {
@@ -24,7 +25,7 @@ export async function generateMetadata({
       title: product.name,
       description,
       type: "website",
-      siteName: "FemaleBazaar",
+      siteName: BRAND_NAME,
       images: image ? [{ url: image, alt: product.name }] : undefined,
     },
     twitter: {

@@ -5,7 +5,7 @@ import { policies } from "../data/policies";
 export const metadata: Metadata = {
   title: "Terms & Conditions",
   description:
-    "The rules for shopping at FemaleBazaar, including orders, payments, coupons, and accounts.",
+    "Review the terms for orders, payments, accounts, and use of the ZIRAH STUDIO store.",
 };
 
 export default function TermsRoute() {

@@ -5,7 +5,7 @@ import { policies } from "../data/policies";
 export const metadata: Metadata = {
   title: "Shipping & Service Policy",
   description:
-    "Discreet packaging, Pakistan-wide delivery, and FemaleBazaar customer service details.",
+    "Find ZIRAH STUDIO delivery details, shipping coverage, and customer support information.",
 };
 
 export default function ShippingRoute() {

@@ -36,6 +36,7 @@ import {
   type ShopWishItem,
 } from "./shop";
 import { trackAddToCart } from "./meta-pixel";
+import { BRAND_NAME, BRAND_TAGLINE, BRAND_META_DESCRIPTION } from "./brand";
 
 type ShopContextValue = {
   ready: boolean
@@ -152,6 +153,11 @@ export function ShopProvider({ children }: { children: ReactNode }) {
           setSettings({
             ...defaultPublicSettings,
             ...item,
+            siteName: BRAND_NAME,
+            tagline: BRAND_TAGLINE,
+            footer: `© ${new Date().getFullYear()} ${BRAND_NAME}. All rights reserved.`,
+            metaTitle: `${BRAND_NAME} | Activewear & Lifestyle Clothing`,
+            metaDesc: BRAND_META_DESCRIPTION,
             defaultShip: Number(item.defaultShip ?? defaultPublicSettings.defaultShip),
             freeShipMin: Number(item.freeShipMin ?? defaultPublicSettings.freeShipMin),
             facebook: item.facebook || defaultPublicSettings.facebook,
@@ -446,7 +452,7 @@ export function ShopProvider({ children }: { children: ReactNode }) {
       {closed ? (
         <main className="flex min-h-screen flex-col items-center justify-center px-6 text-center">
           <h1 className="font-[family-name:var(--font-display)] text-3xl font-medium text-fb-ink">
-            {settings.siteName}
+            {BRAND_NAME}
           </h1>
           <p className="mt-3 max-w-md text-sm text-fb-mute">{settings.maintenanceMsg}</p>
         </main>

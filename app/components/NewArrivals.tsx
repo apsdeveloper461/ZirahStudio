@@ -46,7 +46,7 @@ export default async function NewArrivals() {
             New arrivals
           </p>
           <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-medium text-fb-ink sm:text-4xl md:text-5xl">
-            Fresh Across Every Aisle
+            New arrivals. Made to move.
           </h2>
         </div>
 

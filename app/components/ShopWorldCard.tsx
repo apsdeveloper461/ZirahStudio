@@ -40,7 +40,7 @@ export default function ShopWorldCard({ world }: { world: ShopWorld }) {
       <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
       <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-6">
         <p className="text-[10px] font-bold tracking-[0.18em] text-fb-pink-soft uppercase">
-          Shop world
+          ZIRAH STUDIO
         </p>
         <h3 className="mt-1 font-[family-name:var(--font-display)] text-3xl">
           {world.title}

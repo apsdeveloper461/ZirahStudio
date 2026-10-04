@@ -5,29 +5,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { HeroSlide } from "../lib/home";
 
-const fallbackSlides: HeroSlide[] = [
-  {
-    src: "/home/hero-slide-2.png",
-    alt: "Innerwear collection",
-    label: "Innerwear",
-    href: "/collections?category=bras",
-  },
-  {
-    src: "/home/hero-beauty.png",
-    alt: "Beauty essentials",
-    label: "Beauty",
-    href: "/collections?category=beauty",
-  },
-  {
-    src: "/home/hero-kitchen.png",
-    alt: "Kitchen essentials",
-    label: "Kitchen",
-    href: "/collections?category=kitchen",
-  },
-];
-
 export default function HomeHero({ slides }: { slides?: HeroSlide[] }) {
-  const list = slides?.length ? slides : fallbackSlides;
+  const list = slides || [];
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
 
@@ -47,18 +26,18 @@ export default function HomeHero({ slides }: { slides?: HeroSlide[] }) {
 
   return (
     <section className="relative overflow-hidden bg-[linear-gradient(135deg,#fff7fa_0%,#ffe8f1_45%,#fff0f5_100%)]">
-      <div className="mx-auto grid max-w-7xl items-center gap-6 px-4 py-8 sm:gap-10 sm:px-6 sm:py-12 lg:grid-cols-2 lg:gap-8 lg:px-8 lg:py-16">
+      <div className={`mx-auto grid max-w-7xl items-center gap-6 px-4 py-8 sm:gap-10 sm:px-6 sm:py-12 lg:gap-8 lg:px-8 lg:py-16 ${list.length ? "lg:grid-cols-2" : "lg:grid-cols-1"}`}>
         <div className="relative z-10 max-w-xl order-2 lg:order-1">
           <p className="fb-fade-up text-[11px] font-bold tracking-[0.22em] text-fb-pink uppercase sm:text-xs">
-            Innerwear · Beauty · Home
+            ZIRAH STUDIO
           </p>
           <h1 className="fb-fade-up fb-fade-up-delay-1 mt-3 font-[family-name:var(--font-display)] text-[2rem] leading-[1.12] font-medium tracking-tight text-fb-ink sm:mt-4 sm:text-5xl lg:text-6xl">
-            One shop for{" "}
-            <span className="text-fb-pink italic">every you</span>
+            Built for{" "}
+            <span className="text-fb-pink italic">motion.</span>
           </h1>
           <p className="fb-fade-up fb-fade-up-delay-2 mt-3 max-w-md text-sm leading-relaxed text-fb-mute sm:mt-4 sm:text-base">
-            From innerwear and beauty to electronics, kitchen and home —
-            curated for women in Pakistan.
+            A modern activewear and lifestyle clothing brand built for movement,
+            training and everyday confidence.
           </p>
 
           <div className="fb-fade-up fb-fade-up-delay-2 mt-5 flex flex-col gap-2.5 sm:mt-7 sm:flex-row sm:flex-wrap sm:gap-3">
@@ -66,18 +45,18 @@ export default function HomeHero({ slides }: { slides?: HeroSlide[] }) {
               href="/collections"
               className="inline-flex h-11 items-center justify-center rounded-md bg-fb-pink px-6 text-xs font-bold tracking-[0.14em] text-white uppercase transition hover:bg-fb-pink-deep sm:h-12"
             >
-              Shop all →
+              Shop collection →
             </Link>
             <Link
               href="/categories"
               className="inline-flex h-11 items-center justify-center rounded-md border border-fb-ink/20 bg-white px-6 text-xs font-bold tracking-[0.14em] text-fb-ink uppercase transition hover:border-fb-pink hover:text-fb-pink sm:h-12"
             >
-              Browse categories
+              Explore categories
             </Link>
           </div>
 
           <div className="mt-6 flex flex-wrap gap-2 sm:mt-8">
-            {["Innerwear", "Beauty", "Hair", "Kitchen", "Home"].map((tag) => (
+            {["TRAIN", "MOVE", "PERFORM", "LIVE"].map((tag) => (
               <span
                 key={tag}
                 className="rounded-full border border-fb-pink/20 bg-white/80 px-3 py-1 text-[11px] font-semibold tracking-wide text-fb-ink"
@@ -88,7 +67,7 @@ export default function HomeHero({ slides }: { slides?: HeroSlide[] }) {
           </div>
         </div>
 
-        <div
+        {list.length ? <div
           className="relative mx-auto w-full max-w-md order-1 lg:order-2 lg:max-w-none"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
@@ -166,7 +145,7 @@ export default function HomeHero({ slides }: { slides?: HeroSlide[] }) {
               </>
             ) : null}
           </div>
-        </div>
+        </div> : null}
       </div>
 
       <svg

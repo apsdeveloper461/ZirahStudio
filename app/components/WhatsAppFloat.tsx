@@ -5,7 +5,7 @@ import { STORE_WHATSAPP, whatsappHref } from "../lib/shop";
 
 const CHAT_HREF = whatsappHref(
   STORE_WHATSAPP,
-  "Hi FemaleBazaar, I have a question.",
+  "Hi ZIRAH STUDIO, I have a question.",
 );
 
 export default function WhatsAppFloat() {

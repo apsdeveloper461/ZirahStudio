@@ -6,7 +6,7 @@ import PageHero from "../components/PageHero";
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Contact FemaleBazaar for order help, shipping and returns support.",
+    "Contact ZIRAH STUDIO for help with orders, delivery, returns, and the current collection.",
 };
 
 const contactItems = [
@@ -28,12 +28,12 @@ const contactItems = [
   },
   {
     title: "Instagram",
-    lines: ["@femalebazaar06"],
+    lines: ["Visit our Instagram profile"],
     href: "https://www.instagram.com/femalebazaar06/",
   },
   {
     title: "Facebook",
-    lines: ["Female Bazaar"],
+    lines: ["ZIRAH STUDIO"],
     href: "https://www.facebook.com/profile.php?id=61593338739253",
   },
 ];
@@ -50,7 +50,7 @@ export default function ContactPage() {
         title="Contact Us"
         subtitle="Have a question, feedback, or need help? We're here for you!"
         image="/home/hero-slide-1.png"
-        imageAlt="Contact FemaleBazaar"
+        imageAlt="Contact ZIRAH STUDIO"
         imageLabel="Contact"
       />
 

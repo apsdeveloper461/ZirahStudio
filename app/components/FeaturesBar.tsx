@@ -1,7 +1,7 @@
 const features = [
   {
-    title: "Many Categories",
-    text: "Innerwear to home",
+    title: "Made to Move",
+    text: "Training to everyday",
     icon: (
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden>
         <path

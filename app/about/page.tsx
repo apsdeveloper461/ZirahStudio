@@ -7,7 +7,7 @@ import PageHero from "../components/PageHero";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Get to know FemaleBazaar — premium innerwear made for comfort, confidence, and every woman.",
+    "Get to know ZIRAH STUDIO, a modern activewear and lifestyle clothing brand built for movement, training, and everyday confidence.",
 };
 
 const benefits = [
@@ -63,21 +63,16 @@ export default function AboutPage() {
           { label: "About Us" },
         ]}
         eyebrow="Get to know us"
-        title={
-          <>
-            About Female<span className="text-fb-pink">Bazaar</span>
-          </>
-        }
+        title="About ZIRAH STUDIO"
         subtitle={
           <>
             <p>
-              We are more than just an online store. We are a community that
-              celebrates comfort, confidence and every woman.
+              ZIRAH STUDIO is a modern activewear and lifestyle clothing brand
+              built for movement, training and everyday confidence.
             </p>
             <p className="mt-3">
-              From everyday bras to soft matching sets, we curate pieces that
-              feel as good as they look — discreet, modern, and made for real
-              days.
+              From training sessions to the rest of your day, our point of view
+              is simple: move with purpose and feel like yourself.
             </p>
           </>
         }
@@ -90,7 +85,7 @@ export default function AboutPage() {
           </Link>
         }
         image="/about/hero-about.png"
-        imageAlt="FemaleBazaar about"
+        imageAlt="ZIRAH STUDIO story"
         imageLabel="About us"
       />
 
@@ -118,7 +113,7 @@ export default function AboutPage() {
             <div className="relative aspect-[4/3] w-full">
               <Image
                 src="/about/story-about.png"
-                alt="FemaleBazaar community"
+                alt="ZIRAH STUDIO community"
                 fill
                 quality={95}
                 className="object-cover object-center"
@@ -138,19 +133,16 @@ export default function AboutPage() {
               Our story
             </p>
             <h2 className="mt-2 font-[family-name:var(--font-display)] text-3xl font-medium tracking-tight text-fb-ink sm:text-4xl">
-              Empowering Confidence, Every Single Day{" "}
+              Made for movement. Ready for every day.{" "}
               <span className="text-fb-pink">♥</span>
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-fb-mute sm:text-base">
-              FemaleBazaar was founded with a simple belief — every woman
-              deserves to feel confident, comfortable and beautiful in her own
-              skin. We curate premium lingerie that blends style, comfort and
-              quality, because we know that the right fit can change the way you
-              feel.
+              ZIRAH STUDIO is built around the way people move: in training, on
+              the go, and through everyday life. We bring an athletic point of
+              view to clothing designed for confidence beyond the gym.
             </p>
             <p className="mt-3 text-sm leading-relaxed text-fb-mute sm:text-base">
-              From everyday essentials to indulgent pieces, we are here to
-              support you in every moment of your life.
+              Performance meets everyday. Train, move, perform, live.
             </p>
 
             <div className="mt-7 grid gap-4 sm:grid-cols-3">

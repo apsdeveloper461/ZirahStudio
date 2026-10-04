@@ -5,7 +5,7 @@ import { policies } from "../data/policies";
 export const metadata: Metadata = {
   title: "Return & Refund Policy",
   description:
-    "Return or exchange unused FemaleBazaar innerwear within 7 days. Simple, private, and fair.",
+    "Review ZIRAH STUDIO return and refund terms, eligibility, and timelines before placing an order.",
 };
 
 export default function ReturnsRoute() {

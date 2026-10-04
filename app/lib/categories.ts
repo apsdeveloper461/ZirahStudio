@@ -1,4 +1,5 @@
 import { getApiUrl } from './api-url'
+import { BRAND_NAME } from './brand'
 
 export type ApiCategory = {
   id: string
@@ -67,7 +68,7 @@ export function toMenuTree(items: ApiCategory[]): CategoryMenuItem[] {
     image: displayImage(parent.slug, parent.image_url),
     banner: displayImage(parent.slug, parent.banner_url || parent.image_url),
     blurb: parent.description || `Shop ${parent.name}`,
-    description: parent.description || `Explore ${parent.name} at FemaleBazaar.`,
+    description: parent.description || `Explore ${parent.name} at ${BRAND_NAME}.`,
     cta: `Shop ${parent.name}`,
     subs: items
       .filter((item) => item.parent_id === parent.id)

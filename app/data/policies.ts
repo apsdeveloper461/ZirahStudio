@@ -27,7 +27,7 @@ export const policies: Record<(typeof policyLinks)[number]["id"], PolicyContent>
     eyebrow: "Your privacy comes first",
     title: "Privacy Policy",
     intro:
-      "FemaleBazaar is a discreet innerwear shop. We only collect what we need to deliver your order, keep your account safe, and make shopping easier.",
+      "ZIRAH STUDIO only collects the information needed to deliver your order, keep your account secure, and operate the store.",
     updated: "16 August 2026",
     highlights: [
       { title: "Discreet always", text: "Parcels do not show product names on the outside." },
@@ -38,7 +38,7 @@ export const policies: Record<(typeof policyLinks)[number]["id"], PolicyContent>
       {
         title: "Who we are",
         paragraphs: [
-          "FemaleBazaar is an online store for bras, panties, lingerie sets, and sleepwear in Pakistan. This policy explains how we handle personal information when you visit femalebazaar.com, create an account, place an order, or contact support.",
+          "ZIRAH STUDIO is a clothing store in Pakistan. This policy explains how we handle personal information when you visit our website, create an account, place an order, or contact support.",
         ],
       },
       {
@@ -77,7 +77,7 @@ export const policies: Record<(typeof policyLinks)[number]["id"], PolicyContent>
       {
         title: "Who can see your data",
         paragraphs: [
-          "Only FemaleBazaar staff who need it for packing, support, or accounts can see order details. Couriers receive your name, phone, and address so they can deliver the parcel. They do not receive a public product description on the package.",
+          "Only ZIRAH STUDIO staff who need it for packing, support, or accounts can see order details. Couriers receive your name, phone, and address so they can deliver the parcel. They do not receive a public product description on the package.",
         ],
       },
       {
@@ -225,7 +225,7 @@ export const policies: Record<(typeof policyLinks)[number]["id"], PolicyContent>
     eyebrow: "Clear rules, fair shopping",
     title: "Terms & Conditions",
     intro:
-      "These terms apply when you browse FemaleBazaar, create an account, or place an order. By using the site, you agree to shop with us in a fair and lawful way.",
+      "These terms apply when you browse ZIRAH STUDIO, create an account, or place an order. By using the site, you agree to shop with us in a fair and lawful way.",
     updated: "16 August 2026",
     highlights: [
       { title: "Pakistan store", text: "Orders are for delivery inside Pakistan only." },
@@ -272,7 +272,7 @@ export const policies: Record<(typeof policyLinks)[number]["id"], PolicyContent>
       {
         title: "Intellectual property",
         paragraphs: [
-          "Product photos, logos, and text on FemaleBazaar belong to us or our partners. You may not copy them for another shop.",
+          "Product photos, logos, and text on ZIRAH STUDIO belong to us or our partners. You may not copy them for another shop.",
         ],
       },
       {

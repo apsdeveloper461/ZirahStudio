@@ -23,7 +23,7 @@ function shareMessage({
   const priceLine = onSale && savePercent
     ? `🔥 ${savePercent}% OFF — Rs ${price.toLocaleString("en-PK")}`
     : `Rs ${price.toLocaleString("en-PK")}`;
-  return `Look what I found on FemaleBazaar 💕\n\n${name}\n${priceLine}\n\n${pageUrl()}`;
+  return `Look what I found at ZIRAH STUDIO.\n\n${name}\n${priceLine}\n\n${pageUrl()}`;
 }
 
 export default function ProductShare(props: ProductShareProps) {
@@ -54,7 +54,7 @@ export default function ProductShare(props: ProductShareProps) {
       try {
         await navigator.share({
           title: props.name,
-          text: `Look what I found on FemaleBazaar 💕 ${props.name}`,
+          text: `Look what I found at ZIRAH STUDIO: ${props.name}`,
           url,
         });
         return;

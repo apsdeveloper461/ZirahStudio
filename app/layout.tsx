@@ -12,7 +12,10 @@ import SiteFooter from "./components/SiteFooter";
 import SiteHeader from "./components/SiteHeader";
 import WhatsAppFloat from "./components/WhatsAppFloat";
 import { ShopProvider } from "./lib/ShopProvider";
-import { getApiUrl } from "./lib/api-url";
+import {
+  BRAND_META_DESCRIPTION,
+  BRAND_NAME,
+} from "./lib/brand";
 import { META_PIXEL_IDS } from "./lib/meta-pixel";
 import VisitTracker from "./components/VisitTracker";
 import "./globals.css";
@@ -23,58 +26,36 @@ const body = Outfit({
   weight: ["300", "400", "500", "600", "700"],
 });
 
-const API_URL = getApiUrl();
-
 const icons: Metadata["icons"] = {
-  icon: [
-    { url: "/favicon.ico", sizes: "any" },
-    { url: "/favicon-48.png", sizes: "48x48", type: "image/png" },
-    { url: "/favicon-96.png", sizes: "96x96", type: "image/png" },
-    { url: "/favicon-192.png", sizes: "192x192", type: "image/png" },
-    { url: "/femalebazaar-favicon.png", sizes: "512x512", type: "image/png" },
-  ],
-  apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
-  shortcut: "/favicon.ico",
+  icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+  shortcut: "/favicon.svg",
 };
 
 const googleVerification = {
   google: "gGdujc8ceEhKoD-3ZSTxs0hqH1kvQKzBeBg4Y0iQw8A",
 } as const;
 
-export async function generateMetadata(): Promise<Metadata> {
-  try {
-    const res = await fetch(`${API_URL}/api/settings/public`, {
-      next: { revalidate: 60 },
-    });
-    if (!res.ok) throw new Error("Could not load settings");
-    const body = (await res.json()) as {
-      item?: { siteName?: string; metaTitle?: string; metaDesc?: string };
-    };
-    const item = body.item || {};
-    return {
-      title: {
-        default: item.metaTitle || "FemaleBazaar | Intimate Wear for Everyday Confidence",
-        template: `%s | ${item.siteName || "FemaleBazaar"}`,
-      },
-      description:
-        item.metaDesc ||
-        "Discover bras, panties, and soft sets designed for comfort, fit, and confidence.",
-      icons,
-      verification: googleVerification,
-    };
-  } catch {
-    return {
-      title: {
-        default: "FemaleBazaar | Intimate Wear for Everyday Confidence",
-        template: "%s | FemaleBazaar",
-      },
-      description:
-        "Discover bras, panties, and soft sets designed for comfort, fit, and confidence.",
-      icons,
-      verification: googleVerification,
-    };
-  }
-}
+export const metadata: Metadata = {
+  title: {
+    default: `${BRAND_NAME} | Activewear & Lifestyle Clothing`,
+    template: `%s | ${BRAND_NAME}`,
+  },
+  description: BRAND_META_DESCRIPTION,
+  applicationName: BRAND_NAME,
+  openGraph: {
+    type: "website",
+    siteName: BRAND_NAME,
+    title: `${BRAND_NAME} | Activewear & Lifestyle Clothing`,
+    description: BRAND_META_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${BRAND_NAME} | Activewear & Lifestyle Clothing`,
+    description: BRAND_META_DESCRIPTION,
+  },
+  icons,
+  verification: googleVerification,
+};
 
 export default function RootLayout({
   children,

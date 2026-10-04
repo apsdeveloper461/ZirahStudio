@@ -1,4 +1,5 @@
 import { getApiUrl } from './api-url'
+import { BRAND_META_DESCRIPTION, BRAND_NAME, BRAND_TAGLINE } from './brand'
 
 const API_URL = getApiUrl()
 
@@ -73,8 +74,8 @@ export type PublicStoreSettings = PaymentSettings & {
 }
 
 export const defaultPublicSettings: PublicStoreSettings = {
-  siteName: 'FemaleBazaar',
-  tagline: 'Innerwear for every you',
+  siteName: BRAND_NAME,
+  tagline: BRAND_TAGLINE,
   email: 'femalebazaar06@gmail.com',
   phone: '0300-0000000',
   currency: 'PKR',
@@ -84,7 +85,7 @@ export const defaultPublicSettings: PublicStoreSettings = {
   allowRegister: true,
   guestCheckout: true,
   productReviews: true,
-  footer: '© 2026 FemaleBazaar. All rights reserved.',
+  footer: `© ${new Date().getFullYear()} ${BRAND_NAME}. All rights reserved.`,
   trackingId: '',
   storeCity: '',
   storeProvince: 'Punjab',
@@ -102,8 +103,8 @@ export const defaultPublicSettings: PublicStoreSettings = {
   facebook: 'https://www.facebook.com/profile.php?id=61593338739253',
   instagram: 'https://www.instagram.com/femalebazaar06/',
   tiktok: '',
-  metaTitle: 'FemaleBazaar | Innerwear for every you',
-  metaDesc: 'Shop bras, panties, and lingerie with comfort and confidence.',
+  metaTitle: `${BRAND_NAME} | Activewear & Lifestyle Clothing`,
+  metaDesc: BRAND_META_DESCRIPTION,
 }
 
 export function shippingAmount(

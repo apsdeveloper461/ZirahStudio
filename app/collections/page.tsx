@@ -7,7 +7,7 @@ import ShopFeatures from "../components/shop/ShopFeatures";
 export const metadata: Metadata = {
   title: "Shop",
   description:
-    "Shop FemaleBazaar bras, panties, sets, sleepwear and more. Find your perfect fit.",
+    "Discover the latest from ZIRAH STUDIO, a modern activewear and lifestyle clothing brand.",
 };
 
 function ShopFallback() {

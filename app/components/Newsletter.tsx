@@ -51,7 +51,7 @@ export default function Newsletter() {
               Get 10% Off Your First Order
             </h2>
             <p className="mt-1 text-sm text-fb-mute">
-              Offers on innerwear, beauty, kitchen and home.
+              New drops, fresh movement, and everyday essentials.
             </p>
           </div>
         </div>
@@ -100,7 +100,7 @@ export default function Newsletter() {
             <p className="mt-2 text-sm text-fb-mute">
               {already
                 ? "You are already on our list."
-                : "You are subscribed to FemaleBazaar."}
+                : "You are subscribed to ZIRAH STUDIO."}
             </p>
             <p className="mt-3 text-sm font-semibold text-fb-ink">
               Coupon codes aapko future mein milte rahenge.

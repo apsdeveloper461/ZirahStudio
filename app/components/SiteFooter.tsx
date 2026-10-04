@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { shopFilters } from "../data/shopFilters";
@@ -8,6 +7,7 @@ import { categoryHref } from "../lib/categories";
 import { phoneTelHref, STORE_WHATSAPP, whatsappHref } from "../lib/shop";
 import { useCategoryMenu } from "../lib/useCategoryMenu";
 import { useShop } from "../lib/ShopProvider";
+import { BRAND_NAME, BRAND_TAGLINE } from "../lib/brand";
 
 type FooterLink = { href: string; label: string };
 
@@ -140,7 +140,7 @@ export default function SiteFooter() {
   const mailHref = `mailto:${settings.email}`;
   const waHref = whatsappHref(
     STORE_WHATSAPP,
-    "Hi FemaleBazaar, I have a question.",
+    "Hi ZIRAH STUDIO, I have a question.",
   );
   const waLabel = "0300 0606375";
   const socials = [
@@ -170,19 +170,15 @@ export default function SiteFooter() {
             href="/"
             className="inline-flex items-center justify-center gap-2 md:justify-start"
           >
-            <Image
-              src="/femalebazaar-logo.png"
-              alt="FemaleBazaar"
-              width={112}
-              height={112}
-              className="h-12 w-12 rounded-full object-cover sm:h-14 sm:w-14"
-            />
-            <span className="font-[family-name:var(--font-display)] text-base font-semibold sm:text-lg">
-              Female<span className="text-fb-pink">Bazaar</span>
+            <span className="text-left text-sm font-bold leading-none tracking-[0.12em] text-fb-ink sm:text-base">
+              <span className="block">ZIRAH</span>
+              <span className="mt-1 block text-[9px] font-medium tracking-[0.28em] text-fb-mute sm:text-[10px]">
+                STUDIO
+              </span>
             </span>
           </Link>
           <p className="mx-auto mt-2.5 max-w-xs text-xs leading-relaxed text-fb-mute sm:mt-3 sm:max-w-md sm:text-sm md:mx-0">
-            {settings.tagline}
+            {BRAND_TAGLINE}
           </p>
           <a
             href={waHref}
@@ -410,7 +406,7 @@ export default function SiteFooter() {
 
       <div className="border-t border-white/10 bg-fb-footer-dark px-4 py-3.5 text-center text-[10px] leading-relaxed text-white/70 sm:px-6 sm:py-4 sm:text-xs lg:px-8">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-1.5 sm:flex-row sm:gap-3">
-          <p>{settings.footer || `© ${new Date().getFullYear()} FemaleBazaar. All rights reserved.`}</p>
+          <p>© {new Date().getFullYear()} {BRAND_NAME}. All rights reserved.</p>
           <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 tracking-wide">
             <Link href="/privacy" className="hover:text-white">
               Privacy

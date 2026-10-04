@@ -200,15 +200,16 @@ export default function SiteHeader() {
             <IconMenu />
           </button>
 
-          <Link href="/" className="shrink-0" onClick={() => setMenuOpen(false)}>
-            <Image
-              src="/femalebazaar-logo.png"
-              alt="FemaleBazaar"
-              width={128}
-              height={128}
-              className="h-12 w-12 rounded-full object-cover sm:h-14 sm:w-14 lg:h-16 lg:w-16"
-              priority
-            />
+          <Link
+            href="/"
+            className="shrink-0 text-[13px] font-bold leading-none tracking-[0.12em] text-fb-ink sm:text-sm"
+            aria-label="ZIRAH STUDIO home"
+            onClick={() => setMenuOpen(false)}
+          >
+            <span className="block">ZIRAH</span>
+            <span className="mt-1 block text-[9px] font-medium tracking-[0.28em] text-fb-mute sm:text-[10px]">
+              STUDIO
+            </span>
           </Link>
         </div>
 
@@ -282,7 +283,7 @@ export default function SiteHeader() {
                 ref={inputRef}
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search bras, panties, sets..."
+                placeholder="Search products and collections..."
                 className="h-9 w-full bg-transparent text-sm text-fb-ink outline-none placeholder:text-fb-mute"
               />
               <button

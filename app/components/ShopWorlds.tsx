@@ -12,14 +12,13 @@ export default async function ShopWorlds() {
       <div className="mx-auto max-w-7xl">
         <div className="text-center">
           <p className="text-[11px] font-bold tracking-[0.22em] text-fb-pink uppercase sm:text-xs">
-            More than innerwear
+            ZIRAH STUDIO
           </p>
           <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-medium text-fb-ink sm:text-4xl md:text-5xl">
-            Shop Every Side of You
+            Train. Move. Live.
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-sm text-fb-mute sm:text-base">
-            Innerwear, beauty, hair, electronics, kitchen and home — all in one
-            place.
+            Performance-minded clothing for training and everyday movement.
           </p>
         </div>
 

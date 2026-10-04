@@ -7,7 +7,7 @@ import { shopFilters } from "../data/shopFilters";
 export const metadata: Metadata = {
   title: "Categories",
   description:
-    "Explore FemaleBazaar categories — bras, panties, lingerie sets, shapewear and more.",
+    "Explore the collections currently available from ZIRAH STUDIO.",
 };
 
 const values = [
@@ -53,8 +53,7 @@ export default async function CategoriesPage() {
               </span>
             </h1>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-fb-mute sm:mt-4 sm:text-base">
-              Explore our wide range of premium innerwear designed for every
-              you.
+              Browse the collections currently available from ZIRAH STUDIO.
             </p>
           </div>
 
@@ -64,7 +63,7 @@ export default async function CategoriesPage() {
               <div className="relative aspect-[5/4] w-full bg-fb-pink-mist lg:aspect-[4/3]">
                 <Image
                   src="/home/hero-slide-2.png"
-                  alt="FemaleBazaar categories"
+                  alt="ZIRAH STUDIO collection"
                   fill
                   priority
                   className="object-cover"

@@ -5,7 +5,7 @@ import { policies } from "../data/policies";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "How FemaleBazaar collects, uses, and protects your personal information with discreet care.",
+    "How ZIRAH STUDIO collects, uses, and protects your account and order information.",
 };
 
 export default function PrivacyRoute() {

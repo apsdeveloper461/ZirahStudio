@@ -49,14 +49,14 @@ export default function SpecialOffer() {
             Flat 20% Off On Your First Order
           </h2>
           <p className="mt-3 text-sm text-fb-mute sm:text-base">
-            Use on innerwear, beauty, kitchen or home. Code:{" "}
+            Your first-order welcome. Use code:{" "}
             <span className="font-bold text-fb-ink">WELCOME20</span>
           </p>
           <Link
             href="/collections"
             className="mt-5 inline-flex h-11 w-full items-center justify-center rounded-md bg-fb-ink px-6 text-xs font-bold tracking-[0.14em] text-white uppercase transition hover:bg-fb-pink sm:mt-6 sm:w-fit"
           >
-            Shop all categories →
+            Shop the collection →
           </Link>
 
           <div className="absolute top-4 right-4 flex h-14 w-14 flex-col items-center justify-center rounded-full bg-fb-pink text-center text-[8px] font-bold tracking-wide text-white uppercase shadow-lg sm:top-5 sm:right-5 sm:h-24 sm:w-24 sm:text-xs">
