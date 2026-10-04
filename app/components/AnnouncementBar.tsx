@@ -7,7 +7,7 @@ export default function AnnouncementBar() {
   const amount = settings.freeShipMin.toLocaleString("en-PK");
 
   return (
-    <div className="bg-fb-pink px-4 py-2.5 text-center text-[11px] font-semibold tracking-[0.12em] text-white uppercase sm:text-xs">
+    <div className="bg-zirah-black px-4 py-2.5 text-center text-[11px] font-semibold tracking-[0.12em] text-white uppercase sm:text-xs">
       <span className="inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
         <span className="inline-flex items-center gap-2">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
@@ -32,7 +32,7 @@ export default function AnnouncementBar() {
               strokeLinejoin="round"
             />
           </svg>
-          Discreet packaging
+          Premium activewear
         </span>
         <span className="hidden text-white/50 md:inline">|</span>
         <span className="hidden items-center gap-2 md:inline-flex">

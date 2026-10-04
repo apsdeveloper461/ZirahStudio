@@ -31,7 +31,7 @@ const statusClass: Record<string, string> = {
   New: "bg-orange-50 text-orange-700",
   Processing: "bg-sky-50 text-sky-700",
   Shipped: "bg-violet-50 text-violet-700",
-  "Out for Delivery": "bg-fb-pink-mist text-fb-pink",
+  "Out for Delivery": "bg-zirah-stone-light text-zirah-black",
   Delivered: "bg-emerald-50 text-emerald-700",
   Cancelled: "bg-gray-100 text-gray-600",
   Refunded: "bg-red-50 text-red-600",
@@ -54,7 +54,7 @@ function ReviewBox({
 
   return (
     <form
-      className="mt-3 rounded-xl border border-fb-line bg-fb-cream/50 p-3"
+      className="mt-3 rounded-xl border border-zirah-stone-light bg-zirah-stone-light/50 p-3"
       onSubmit={async (event) => {
         event.preventDefault();
         setError("");
@@ -76,14 +76,14 @@ function ReviewBox({
         }
       }}
     >
-      <p className="text-xs font-semibold text-fb-ink">Write a review</p>
+      <p className="text-xs font-semibold text-zirah-ink">Write a review</p>
       <div className="mt-2 flex items-center gap-1">
         {[1, 2, 3, 4, 5].map((star) => (
           <button
             key={star}
             type="button"
             onClick={() => setRating(star)}
-            className={`text-xl leading-none ${star <= rating ? "text-fb-pink" : "text-[#d1d5db]"}`}
+            className={`text-xl leading-none ${star <= rating ? "text-zirah-black" : "text-[#d1d5db]"}`}
           >
             ★
           </button>
@@ -94,9 +94,9 @@ function ReviewBox({
         onChange={(e) => setComment(e.target.value)}
         placeholder="How was this product?"
         rows={3}
-        className="mt-2 w-full rounded-md border border-fb-line px-3 py-2 text-sm outline-none focus:border-fb-pink"
+        className="mt-2 w-full rounded-md border border-zirah-stone-light px-3 py-2 text-sm outline-none focus:border-zirah-black"
       />
-      <label className="mt-2 inline-flex h-9 cursor-pointer items-center rounded-md border border-dashed border-fb-pink/40 px-3 text-[11px] font-semibold text-fb-pink">
+      <label className="mt-2 inline-flex h-9 cursor-pointer items-center rounded-md border border-dashed border-zirah-black/40 px-3 text-[11px] font-semibold text-zirah-black">
         + Add pictures
         <input
           type="file"
@@ -113,7 +113,7 @@ function ReviewBox({
       <button
         type="submit"
         disabled={saving}
-        className="mt-3 inline-flex h-9 items-center rounded-md bg-fb-pink px-4 text-[11px] font-bold tracking-wide text-white uppercase disabled:opacity-60"
+        className="mt-3 inline-flex h-9 items-center rounded-md bg-zirah-black px-4 text-[11px] font-bold tracking-wide text-white uppercase disabled:opacity-60"
       >
         {saving ? "Saving..." : "Submit review"}
       </button>
@@ -149,24 +149,24 @@ export default function AccountPage() {
 
   if (!ready || !customer) {
     return (
-      <main className="flex-1 bg-white px-4 py-16 text-center text-sm text-fb-mute">
+      <main className="flex-1 bg-white px-4 py-16 text-center text-sm text-zirah-graphite">
         Loading account...
       </main>
     );
   }
 
   return (
-    <main className="flex-1 bg-fb-cream/40 px-4 py-8 sm:px-6 lg:px-8">
+    <main className="flex-1 bg-zirah-stone-light/40 px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-5xl">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-[11px] font-bold tracking-[0.18em] text-fb-pink uppercase">
+            <p className="text-[11px] font-bold tracking-[0.18em] text-zirah-black uppercase">
               My dashboard
             </p>
-            <h1 className="mt-1 font-[family-name:var(--font-display)] text-3xl font-medium text-fb-ink sm:text-4xl">
+            <h1 className="mt-1 font-primary text-3xl font-medium text-zirah-ink sm:text-4xl">
               Hi {customer.name.split(" ")[0]}
             </h1>
-            <p className="mt-1 text-sm text-fb-mute">{customer.email}</p>
+            <p className="mt-1 text-sm text-zirah-graphite">{customer.email}</p>
           </div>
           <button
             type="button"
@@ -174,7 +174,7 @@ export default function AccountPage() {
               logout();
               pushRoute(router, "/");
             }}
-            className="text-sm font-semibold text-fb-pink"
+            className="text-sm font-semibold text-zirah-black"
           >
             Logout
           </button>
@@ -189,26 +189,26 @@ export default function AccountPage() {
             ["Coupons", data?.stats.coupons ?? 0],
             ["Reviews pending", data?.stats.pendingReviews ?? 0],
           ].map(([label, value]) => (
-            <article key={label} className="rounded-2xl border border-fb-line bg-white p-4">
-              <p className="text-xs text-fb-mute">{label}</p>
-              <p className="mt-1 text-2xl font-bold text-fb-ink">{value}</p>
+            <article key={label} className="rounded-2xl border border-zirah-stone-light bg-white p-4">
+              <p className="text-xs text-zirah-graphite">{label}</p>
+              <p className="mt-1 text-2xl font-bold text-zirah-ink">{value}</p>
             </article>
           ))}
         </section>
 
         {loading ? (
-          <p className="mt-8 text-sm text-fb-mute">Loading your orders...</p>
+          <p className="mt-8 text-sm text-zirah-graphite">Loading your orders...</p>
         ) : (
           <>
             <section className="mt-10">
-              <h2 className="text-lg font-semibold text-fb-ink">Order tracking</h2>
-              <p className="mt-1 text-sm text-fb-mute">
+              <h2 className="text-lg font-semibold text-zirah-ink">Order tracking</h2>
+              <p className="mt-1 text-sm text-zirah-graphite">
                 See what you bought and the status of each order.
               </p>
               {!data?.orders.length ? (
-                <p className="mt-4 rounded-2xl border border-dashed border-fb-line bg-white px-4 py-10 text-center text-sm text-fb-mute">
+                <p className="mt-4 rounded-2xl border border-dashed border-zirah-stone-light bg-white px-4 py-10 text-center text-sm text-zirah-graphite">
                   You have not placed an order yet.{" "}
-                  <Link href="/collections" className="font-semibold text-fb-pink">
+                  <Link href="/collections" className="font-semibold text-zirah-black">
                     Shop now
                   </Link>
                 </p>
@@ -217,14 +217,14 @@ export default function AccountPage() {
                   {data.orders.map((order) => (
                     <article
                       key={order.id}
-                      className="rounded-2xl border border-fb-line bg-white p-4 sm:p-5"
+                      className="rounded-2xl border border-zirah-stone-light bg-white p-4 sm:p-5"
                     >
                       <div className="flex flex-wrap items-start justify-between gap-2">
                         <div>
-                          <p className="text-sm font-semibold text-fb-ink">
+                          <p className="text-sm font-semibold text-zirah-ink">
                             {order.orderNumber}
                           </p>
-                          <p className="text-xs text-fb-mute">
+                          <p className="text-xs text-zirah-graphite">
                             Placed {formatDate(order.createdAt)} · {order.paymentMethod}
                           </p>
                         </div>
@@ -242,17 +242,17 @@ export default function AccountPage() {
                           <div key={step.status} className="min-w-[110px] flex-1">
                             <div
                               className={`h-1.5 rounded-full ${
-                                step.done ? "bg-fb-pink" : "bg-fb-line"
+                                step.done ? "bg-zirah-black" : "bg-zirah-stone-light"
                               }`}
                             />
                             <p
                               className={`mt-2 text-[11px] font-semibold ${
-                                step.current ? "text-fb-pink" : "text-fb-mute"
+                                step.current ? "text-zirah-black" : "text-zirah-graphite"
                               }`}
                             >
                               {step.status}
                             </p>
-                            <p className="text-[10px] text-fb-mute">
+                            <p className="text-[10px] text-zirah-graphite">
                               {step.status === "New" && step.done
                                 ? formatDate(step.at)
                                 : step.current
@@ -266,7 +266,7 @@ export default function AccountPage() {
                       </div>
 
                       {order.trackingNumber ? (
-                        <p className="mt-3 text-xs text-fb-mute">
+                        <p className="mt-3 text-xs text-zirah-graphite">
                           Tracking: {order.courier ? `${order.courier} · ` : ""}
                           {order.trackingNumber}
                         </p>
@@ -277,7 +277,7 @@ export default function AccountPage() {
                           <li key={item.id} className="flex gap-3">
                             <Link
                               href={`/products/${item.slug || item.productId}`}
-                              className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-fb-cream"
+                              className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-zirah-stone-light"
                             >
                               {item.image ? (
                                 <Image
@@ -290,20 +290,20 @@ export default function AccountPage() {
                               ) : null}
                             </Link>
                             <div className="min-w-0 flex-1">
-                              <p className="text-sm font-semibold text-fb-ink">{item.name}</p>
-                              <p className="text-xs text-fb-mute">
+                              <p className="text-sm font-semibold text-zirah-ink">{item.name}</p>
+                              <p className="text-xs text-zirah-graphite">
                                 {[item.size, item.color].filter(Boolean).join(" · ") || "Standard"}
                                 {" · "}
                                 Qty {item.qty}
                               </p>
-                              <p className="text-xs font-semibold text-fb-pink">
+                              <p className="text-xs font-semibold text-zirah-black">
                                 {formatPrice(item.price * item.qty)}
                               </p>
                             </div>
                           </li>
                         ))}
                       </ul>
-                      <p className="mt-3 text-right text-sm font-bold text-fb-ink">
+                      <p className="mt-3 text-right text-sm font-bold text-zirah-ink">
                         Total {formatPrice(order.total)}
                       </p>
                     </article>
@@ -313,13 +313,13 @@ export default function AccountPage() {
             </section>
 
             <section className="mt-10">
-              <h2 className="text-lg font-semibold text-fb-ink">Coupon codes</h2>
-              <p className="mt-1 text-sm text-fb-mute">
+              <h2 className="text-lg font-semibold text-zirah-ink">Coupon codes</h2>
+              <p className="mt-1 text-sm text-zirah-graphite">
                 {data?.coupons.length || 0} coupon
                 {(data?.coupons.length || 0) === 1 ? "" : "s"} on your account.
               </p>
               {!data?.coupons.length ? (
-                <p className="mt-4 rounded-2xl border border-dashed border-fb-line bg-white px-4 py-8 text-center text-sm text-fb-mute">
+                <p className="mt-4 rounded-2xl border border-dashed border-zirah-stone-light bg-white px-4 py-8 text-center text-sm text-zirah-graphite">
                   No coupon codes on this account yet.
                 </p>
               ) : (
@@ -327,16 +327,16 @@ export default function AccountPage() {
                   {data.coupons.map((coupon) => (
                     <article
                       key={`${coupon.source}-${coupon.code}`}
-                      className="rounded-2xl border border-fb-line bg-white p-4"
+                      className="rounded-2xl border border-zirah-stone-light bg-white p-4"
                     >
-                      <p className="text-[11px] font-bold tracking-[0.14em] text-fb-pink uppercase">
+                      <p className="text-[11px] font-bold tracking-[0.14em] text-zirah-black uppercase">
                         {coupon.used ? "Used" : "Available"}
                       </p>
-                      <p className="mt-1 text-lg font-bold tracking-[0.12em] text-fb-ink">
+                      <p className="mt-1 text-lg font-bold tracking-[0.12em] text-zirah-ink">
                         {coupon.code}
                       </p>
-                      <p className="text-sm text-fb-mute">{coupon.name}</p>
-                      <p className="mt-1 text-xs text-fb-mute">
+                      <p className="text-sm text-zirah-graphite">{coupon.name}</p>
+                      <p className="mt-1 text-xs text-zirah-graphite">
                         {coupon.type === "Percentage"
                           ? `${coupon.value}% off`
                           : coupon.type === "Free Shipping"
@@ -351,12 +351,12 @@ export default function AccountPage() {
             </section>
 
             <section className="mt-10 mb-6">
-              <h2 className="text-lg font-semibold text-fb-ink">Product reviews</h2>
-              <p className="mt-1 text-sm text-fb-mute">
+              <h2 className="text-lg font-semibold text-zirah-ink">Product reviews</h2>
+              <p className="mt-1 text-sm text-zirah-graphite">
                 You can review a product only after you buy it.
               </p>
               {!data?.products.length ? (
-                <p className="mt-4 rounded-2xl border border-dashed border-fb-line bg-white px-4 py-8 text-center text-sm text-fb-mute">
+                <p className="mt-4 rounded-2xl border border-dashed border-zirah-stone-light bg-white px-4 py-8 text-center text-sm text-zirah-graphite">
                   Buy a product to leave a review.
                 </p>
               ) : (
@@ -364,12 +364,12 @@ export default function AccountPage() {
                   {data.products.map((product) => (
                     <article
                       key={product.productId}
-                      className="rounded-2xl border border-fb-line bg-white p-4"
+                      className="rounded-2xl border border-zirah-stone-light bg-white p-4"
                     >
                       <div className="flex gap-3">
                         <Link
                           href={`/products/${product.slug || product.productId}`}
-                          className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-fb-cream"
+                          className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-zirah-stone-light"
                         >
                           {product.image ? (
                             <Image
@@ -382,8 +382,8 @@ export default function AccountPage() {
                           ) : null}
                         </Link>
                         <div className="min-w-0 flex-1">
-                          <p className="text-sm font-semibold text-fb-ink">{product.name}</p>
-                          <p className="text-xs text-fb-mute">
+                          <p className="text-sm font-semibold text-zirah-ink">{product.name}</p>
+                          <p className="text-xs text-zirah-graphite">
                             Order {product.lastOrderNumber} · {product.lastStatus} ·{" "}
                             {formatDate(product.lastOrderDate)}
                           </p>

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 function ShopFallback() {
   return (
-    <div className="flex min-h-[40vh] items-center justify-center text-sm text-fb-mute">
+    <div className="flex min-h-[40vh] items-center justify-center text-sm text-zirah-graphite">
       Loading shop...
     </div>
   );

@@ -85,7 +85,7 @@ export default function ProductShare(props: ProductShareProps) {
         aria-label="Share product"
         aria-expanded={open}
         onClick={() => void share()}
-        className="flex h-12 w-12 items-center justify-center rounded-full border border-fb-line text-fb-pink transition hover:border-fb-pink"
+        className="flex h-12 w-12 items-center justify-center rounded-full border border-zirah-stone-light text-zirah-black transition hover:border-zirah-black"
       >
         <svg
           className="h-5 w-5"
@@ -104,12 +104,12 @@ export default function ProductShare(props: ProductShareProps) {
         </svg>
       </button>
       {open ? (
-        <div className="absolute right-0 z-30 mt-2 w-48 overflow-hidden rounded-2xl border border-fb-line bg-white py-1 shadow-lg">
+        <div className="absolute right-0 z-30 mt-2 w-48 overflow-hidden rounded-2xl border border-zirah-stone-light bg-white py-1 shadow-lg">
           <a
             href={waHref}
             target="_blank"
             rel="noreferrer"
-            className="block px-4 py-2.5 text-sm text-fb-charcoal hover:bg-fb-pink-mist hover:text-fb-pink"
+            className="block px-4 py-2.5 text-sm text-zirah-charcoal hover:bg-zirah-stone-light hover:text-zirah-black"
             onClick={() => setOpen(false)}
           >
             WhatsApp
@@ -118,7 +118,7 @@ export default function ProductShare(props: ProductShareProps) {
             href={fbHref}
             target="_blank"
             rel="noreferrer"
-            className="block px-4 py-2.5 text-sm text-fb-charcoal hover:bg-fb-pink-mist hover:text-fb-pink"
+            className="block px-4 py-2.5 text-sm text-zirah-charcoal hover:bg-zirah-stone-light hover:text-zirah-black"
             onClick={() => setOpen(false)}
           >
             Facebook
@@ -126,7 +126,7 @@ export default function ProductShare(props: ProductShareProps) {
           <button
             type="button"
             onClick={() => void copyLink()}
-            className="block w-full px-4 py-2.5 text-left text-sm text-fb-charcoal hover:bg-fb-pink-mist hover:text-fb-pink"
+            className="block w-full px-4 py-2.5 text-left text-sm text-zirah-charcoal hover:bg-zirah-stone-light hover:text-zirah-black"
           >
             {copied ? "Link copied" : "Copy link"}
           </button>

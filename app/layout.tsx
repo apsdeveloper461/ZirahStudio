@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { Outfit } from "next/font/google";
+import { Bebas_Neue, Rajdhani } from "next/font/google";
 import { Suspense } from "react";
 import AnnouncementBar from "./components/AnnouncementBar";
 import CouponAlert from "./components/CouponAlert";
@@ -20,8 +20,14 @@ import { META_PIXEL_IDS } from "./lib/meta-pixel";
 import VisitTracker from "./components/VisitTracker";
 import "./globals.css";
 
-const body = Outfit({
-  variable: "--font-body",
+const bebasNeue = Bebas_Neue({
+  variable: "--font-primary",
+  subsets: ["latin"],
+  weight: ["400"],
+});
+
+const rajdhani = Rajdhani({
+  variable: "--font-secondary",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
 });
@@ -63,17 +69,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${body.variable} h-full antialiased`}>
+    <html lang="en" className={`${bebasNeue.variable} ${rajdhani.variable} h-full antialiased`}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"
           href="https://fonts.gstatic.com"
           crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
         />
         <script
           dangerouslySetInnerHTML={{
@@ -100,7 +102,7 @@ fbq('track', 'PageView');
           }}
         />
       </head>
-      <body className="flex min-h-full flex-col bg-white text-fb-ink">
+      <body className="flex min-h-full flex-col bg-white text-zirah-black font-secondary antialiased">
         <ShopProvider>
           <Suspense fallback={null}>
             <RouteLoader />

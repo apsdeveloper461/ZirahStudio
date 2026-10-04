@@ -42,10 +42,10 @@ export default async function NewArrivals() {
     <section className="bg-white py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-0">
         <div className="text-center">
-          <p className="text-[11px] font-bold tracking-[0.22em] text-fb-pink uppercase sm:text-xs">
+          <p className="text-[11px] font-bold tracking-[0.22em] text-zirah-black uppercase sm:text-xs">
             New arrivals
           </p>
-          <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-medium text-fb-ink sm:text-4xl md:text-5xl">
+          <h2 className="mt-2 font-primary text-2xl font-medium text-zirah-ink sm:text-4xl md:text-5xl">
             New arrivals. Made to move.
           </h2>
         </div>
@@ -59,7 +59,7 @@ export default async function NewArrivals() {
         <div className="mt-8 flex justify-center sm:mt-10">
           <Link
             href="/collections?filter=new"
-            className="inline-flex h-11 w-full max-w-xs items-center justify-center rounded-md bg-fb-pink px-8 text-xs font-bold tracking-[0.16em] text-white uppercase transition hover:bg-fb-pink-deep sm:h-12 sm:w-auto"
+            className="inline-flex h-11 w-full max-w-xs items-center justify-center rounded-md bg-zirah-black px-8 text-xs font-bold tracking-[0.16em] text-white uppercase transition hover:bg-zirah-black sm:h-12 sm:w-auto"
           >
             View all products
           </Link>

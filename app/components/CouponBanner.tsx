@@ -55,27 +55,27 @@ export default function CouponBanner() {
   }
 
   return (
-    <div className="bg-fb-ink px-4 py-2 text-center text-[11px] font-semibold tracking-[0.14em] text-white uppercase sm:text-xs">
+    <div className="bg-zirah-ink px-4 py-2 text-center text-[11px] font-semibold tracking-[0.14em] text-white uppercase sm:text-xs">
       <span className="inline-flex flex-wrap items-center justify-center gap-2">
         <span
           key={coupon.id + index}
-          className="fb-coupon-bar inline-flex items-center justify-center gap-2"
+          className="zirah-coupon-bar inline-flex items-center justify-center gap-2"
         >
-          <span className="text-fb-pink-soft" aria-hidden>
+          <span className="text-zirah-charcoal" aria-hidden>
             ♥
           </span>
           <span>{coupon.eventName}</span>
           <span className="text-white/40">·</span>
-          <span className="text-fb-pink-soft">{discountText(coupon)}</span>
+          <span className="text-zirah-charcoal">{discountText(coupon)}</span>
           <span className="text-white/40">·</span>
           <span>
-            Code <span className="tracking-[0.18em] text-fb-pink-soft">{coupon.code}</span>
+            Code <span className="tracking-[0.18em] text-zirah-charcoal">{coupon.code}</span>
           </span>
         </span>
         <button
           type="button"
           onClick={() => void copyCode()}
-          className="rounded-full bg-fb-pink px-3 py-1 text-[10px] font-bold tracking-[0.12em] text-white uppercase transition hover:bg-fb-pink-soft"
+          className="rounded-full bg-zirah-black px-3 py-1 text-[10px] font-bold tracking-[0.12em] text-white uppercase transition hover:bg-zirah-charcoal"
         >
           {copied ? "Copied" : "Copy"}
         </button>

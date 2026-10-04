@@ -32,41 +32,41 @@ export default function PageHero({
     <section className="relative overflow-hidden bg-[linear-gradient(135deg,#fff7fa_0%,#ffe8f1_45%,#fff0f5_100%)]">
       <div className="mx-auto grid max-w-7xl items-center gap-6 px-4 py-8 sm:gap-10 sm:px-6 sm:py-12 lg:grid-cols-2 lg:gap-8 lg:px-8 lg:py-14">
         <div className="relative z-10 min-w-0">
-          <nav className="flex flex-wrap items-center gap-x-1 text-[11px] text-fb-mute sm:text-xs">
+          <nav className="flex flex-wrap items-center gap-x-1 text-[11px] text-zirah-graphite sm:text-xs">
             {crumbs.map((crumb, index) => (
               <span key={`${crumb.label}-${index}`} className="contents">
                 {index > 0 ? <span className="mx-1">›</span> : null}
                 {crumb.href ? (
-                  <Link href={crumb.href} className="hover:text-fb-pink">
+                  <Link href={crumb.href} className="hover:text-zirah-black">
                     {crumb.label}
                   </Link>
                 ) : (
-                  <span className="text-fb-ink">{crumb.label}</span>
+                  <span className="text-zirah-ink">{crumb.label}</span>
                 )}
               </span>
             ))}
           </nav>
           {eyebrow ? (
-            <p className="mt-3 text-[11px] font-bold tracking-[0.22em] text-fb-pink uppercase sm:text-xs">
+            <p className="mt-3 text-[11px] font-bold tracking-[0.22em] text-zirah-black uppercase sm:text-xs">
               {eyebrow}
             </p>
           ) : null}
-          <h1 className="mt-3 font-[family-name:var(--font-display)] text-[2rem] leading-[1.12] font-medium tracking-tight text-fb-ink sm:mt-4 sm:text-5xl">
+          <h1 className="mt-3 font-primary text-[2rem] leading-[1.12] font-medium tracking-tight text-zirah-ink sm:mt-4 sm:text-5xl">
             {title}{" "}
-            <span className="text-fb-pink italic" aria-hidden>
+            <span className="text-zirah-black italic" aria-hidden>
               ♥
             </span>
           </h1>
-          <div className="mt-3 max-w-md text-sm leading-relaxed text-fb-mute sm:mt-4 sm:text-base">
+          <div className="mt-3 max-w-md text-sm leading-relaxed text-zirah-graphite sm:mt-4 sm:text-base">
             {subtitle}
           </div>
           {extra}
         </div>
 
         <div className="relative mx-auto hidden w-full max-w-md lg:block lg:max-w-none">
-          <div className="absolute -inset-3 rounded-[2rem] bg-fb-pink/10 blur-2xl sm:-inset-4" />
+          <div className="absolute -inset-3 rounded-[2rem] bg-zirah-black/10 blur-2xl sm:-inset-4" />
           <div className="relative overflow-hidden rounded-2xl shadow-[0_20px_60px_rgba(234,0,102,0.18)] sm:rounded-[1.5rem]">
-            <div className="relative aspect-[5/4] w-full bg-fb-pink-mist lg:aspect-[4/3]">
+            <div className="relative aspect-[5/4] w-full bg-zirah-stone-light lg:aspect-[4/3]">
               <Image
                 src={image}
                 alt={imageAlt}
@@ -77,7 +77,7 @@ export default function PageHero({
               />
             </div>
             {imageLabel ? (
-              <span className="absolute top-3 left-3 z-10 rounded-full bg-white/95 px-3 py-1.5 text-[10px] font-bold tracking-[0.14em] text-fb-pink uppercase shadow-sm sm:top-4 sm:left-4 sm:text-xs">
+              <span className="absolute top-3 left-3 z-10 rounded-full bg-white/95 px-3 py-1.5 text-[10px] font-bold tracking-[0.14em] text-zirah-black uppercase shadow-sm sm:top-4 sm:left-4 sm:text-xs">
                 {imageLabel}
               </span>
             ) : null}
@@ -86,7 +86,7 @@ export default function PageHero({
       </div>
 
       <svg
-        className="fb-hero-wave"
+        className="zirah-hero-wave"
         viewBox="0 0 1440 80"
         preserveAspectRatio="none"
         aria-hidden

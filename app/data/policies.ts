@@ -30,7 +30,7 @@ export const policies: Record<(typeof policyLinks)[number]["id"], PolicyContent>
       "ZIRAH STUDIO only collects the information needed to deliver your order, keep your account secure, and operate the store.",
     updated: "16 August 2026",
     highlights: [
-      { title: "Discreet always", text: "Parcels do not show product names on the outside." },
+      { title: "Secure always", text: "Parcels are packed securely for transit." },
       { title: "No public sharing", text: "We do not sell your personal details to other brands." },
       { title: "You stay in control", text: "Ask us anytime to update or remove your data." },
     ],
@@ -95,7 +95,7 @@ export const policies: Record<(typeof policyLinks)[number]["id"], PolicyContent>
       {
         title: "Your choices",
         paragraphs: [
-          "Email femalebazaar06@gmail.com if you want to see, correct, or delete your personal information, or if you want to stop marketing messages. We may still keep order records required for business and law.",
+          "Email hello@zirahstudio.com if you want to see, correct, or delete your personal information, or if you want to stop marketing messages. We may still keep order records required for business and law.",
         ],
       },
     ],
@@ -110,7 +110,7 @@ export const policies: Record<(typeof policyLinks)[number]["id"], PolicyContent>
     highlights: [
       { title: "7 days", text: "Request a return or exchange within 7 days of delivery." },
       { title: "Free exchange", text: "Size or color exchange is free on unused eligible items." },
-      { title: "Private handling", text: "Returns are packed and processed with the same discreet care." },
+      { title: "Careful handling", text: "Returns are packed and processed with care." },
     ],
     sections: [
       {
@@ -133,14 +133,14 @@ export const policies: Record<(typeof policyLinks)[number]["id"], PolicyContent>
           "Worn, washed, or damaged by the customer",
           "Items without tags or hygiene sticker",
           "Sale items marked as final sale, unless they arrived damaged",
-          "Underwear that has been tried beyond a gentle fit check",
+          "Base layers that have been tried beyond a gentle fit check",
         ],
       },
       {
         title: "How to start a return",
         paragraphs: [
-          "Open your account dashboard or email femalebazaar06@gmail.com within 7 days of delivery. Share your order number, product name, and a clear photo if the item is damaged.",
-          "Our team will confirm pickup or the return address. Please pack the item in discreet packaging, just as you received it.",
+          "Open your account dashboard or email hello@zirahstudio.com within 7 days of delivery. Share your order number, product name, and a clear photo if the item is damaged.",
+          "Our team will confirm pickup or the return address. Please pack the item securely, just as you received it.",
         ],
       },
       {
@@ -168,12 +168,12 @@ export const policies: Record<(typeof policyLinks)[number]["id"], PolicyContent>
     eyebrow: "Soft parcels, careful delivery",
     title: "Shipping & Service Policy",
     intro:
-      "Every order leaves in discreet packaging. We ship across Pakistan with trusted couriers and keep you updated from packing to doorstep.",
+      "Every order leaves in premium packaging. We ship across Pakistan with trusted couriers and keep you updated from packing to doorstep.",
     updated: "16 August 2026",
     highlights: [
       { title: "Pakistan-wide", text: "We deliver to cities and most towns across Pakistan." },
       { title: "2–5 working days", text: "Most orders arrive within 2 to 5 working days after dispatch." },
-      { title: "Plain packaging", text: "The box does not mention lingerie or product names." },
+      { title: "Plain packaging", text: "The box does not mention product names." },
     ],
     sections: [
       {
@@ -213,7 +213,7 @@ export const policies: Record<(typeof policyLinks)[number]["id"], PolicyContent>
           "Our support team is here for size help, order changes, and delivery questions. We reply within 24 hours on working days. For a change of address, tell us before the order is packed.",
         ],
         bullets: [
-          "Email: femalebazaar06@gmail.com",
+          "Email: hello@zirahstudio.com",
           "Hours: Monday to Saturday, 10am to 6pm",
           "We never share photos of your order contents on social media without permission",
         ],
@@ -290,7 +290,7 @@ export const policies: Record<(typeof policyLinks)[number]["id"], PolicyContent>
       {
         title: "Contact",
         paragraphs: [
-          "Questions about these terms can be sent to femalebazaar06@gmail.com. We are based in Pakistan and these terms are governed by the laws of Pakistan.",
+          "Questions about these terms can be sent to hello@zirahstudio.com. We are based in Pakistan and these terms are governed by the laws of Pakistan.",
         ],
       },
     ],

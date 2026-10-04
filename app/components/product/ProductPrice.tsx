@@ -30,11 +30,11 @@ export default function ProductPrice({
 
   return (
     <div>
-      <p className={`${mainClass} font-bold text-fb-ink`}>
+      <p className={`${mainClass} font-bold text-zirah-ink`}>
         {item.onSale && item.salePrice ? (
           <>
-            <span className="text-fb-pink">{formatPrice(main)}</span>{" "}
-            <span className={`${strikeClass} font-medium text-fb-mute line-through`}>
+            <span className="text-zirah-black">{formatPrice(main)}</span>{" "}
+            <span className={`${strikeClass} font-medium text-zirah-graphite line-through`}>
               {formatPrice(item.price)}
             </span>
           </>
@@ -43,12 +43,12 @@ export default function ProductPrice({
         )}
       </p>
       {qty > 0 ? (
-        <p className={`mt-0.5 font-semibold text-fb-pink ${subClass}`}>
+        <p className={`mt-0.5 font-semibold text-zirah-black ${subClass}`}>
           {formatPrice(unit)} × {qty}
         </p>
       ) : null}
       {variant === "shop" && size === "lg" && item.packDisplay === "unit" ? (
-        <p className="mt-1 text-xs text-fb-mute">
+        <p className="mt-1 text-xs text-zirah-graphite">
           Pack of {qty} · {formatPrice(pay)}
         </p>
       ) : null}

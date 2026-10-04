@@ -1,31 +1,34 @@
-import ShopWorldCard from "./ShopWorldCard";
-import { fetchPublicCategories, toMenuTree } from "../lib/categories";
-import { buildShopWorlds } from "../lib/home";
+import Link from "next/link";
+import Image from "next/image";
 
-export default async function ShopWorlds() {
-  const worlds = buildShopWorlds(
-    toMenuTree(await fetchPublicCategories()).filter((item) => item),
-  );
-
+export default function ShopWorlds() {
   return (
-    <section className="bg-fb-pink-mist px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
-      <div className="mx-auto max-w-7xl">
-        <div className="text-center">
-          <p className="text-[11px] font-bold tracking-[0.22em] text-fb-pink uppercase sm:text-xs">
-            ZIRAH STUDIO
-          </p>
-          <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-medium text-fb-ink sm:text-4xl md:text-5xl">
-            Train. Move. Live.
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm text-fb-mute sm:text-base">
-            Performance-minded clothing for training and everyday movement.
-          </p>
-        </div>
+    <section className="relative h-[80vh] min-h-[500px] w-full overflow-hidden sm:h-[85vh]">
+      <div className="absolute inset-0 z-0">
+        <Image
+          src="/home/hero-home.png"
+          alt="Zirah Studio Campaign"
+          fill
+          className="object-cover object-center"
+          sizes="100vw"
+        />
+        <div className="absolute inset-0 bg-black/20" />
+      </div>
 
-        <div className="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-2 lg:grid-cols-3">
-          {worlds.map((world) => (
-            <ShopWorldCard key={world.id} world={world} />
-          ))}
+      <div className="absolute inset-0 z-10 flex flex-col items-center justify-center p-6 text-center text-white">
+        <span className="zirah-fade-up text-[10px] font-bold tracking-[0.2em] uppercase">
+          ZIRAH STUDIO / COLLECTION 01
+        </span>
+        <h2 className="zirah-fade-up zirah-fade-up-delay-1 mt-4 font-primary text-5xl font-medium tracking-tight sm:text-7xl md:text-8xl">
+          BUILT FOR MOTION.
+        </h2>
+        <div className="zirah-fade-up zirah-fade-up-delay-2 mt-8">
+          <Link
+            href="/collections"
+            className="group relative inline-flex h-12 items-center justify-center overflow-hidden border border-white px-8 text-xs font-bold tracking-[0.15em] text-white uppercase transition-all hover:bg-white hover:text-zirah-black"
+          >
+            <span>Explore Collection &rarr;</span>
+          </Link>
         </div>
       </div>
     </section>

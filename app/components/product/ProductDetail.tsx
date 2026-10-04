@@ -176,172 +176,196 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
 
   return (
     <>
-      <div className="border-b border-fb-line bg-white px-4 py-3 sm:px-6 lg:px-8">
-        <nav className="mx-auto max-w-7xl truncate text-xs text-fb-mute">
-          <Link href="/" className="hover:text-fb-pink">
+      <div className="border-b border-zirah-stone-light bg-white px-4 py-3 sm:px-6 lg:px-8">
+        <nav className="mx-auto max-w-7xl truncate text-xs text-zirah-graphite">
+          <Link href="/" className="hover:text-zirah-black">
             Home
           </Link>
           <span className="mx-2">›</span>
-          <Link href="/collections" className="hover:text-fb-pink">
+          <Link href="/collections" className="hover:text-zirah-black">
             Shop
           </Link>
           <span className="mx-2">›</span>
-          <Link href="/collections" className="hover:text-fb-pink">
+          <Link href="/collections" className="hover:text-zirah-black">
             {product.parentCategory || product.category || "Shop"}
           </Link>
           <span className="mx-2">›</span>
-          <span className="text-fb-ink">{product.name}</span>
+          <span className="text-zirah-ink">{product.name}</span>
         </nav>
       </div>
 
       <section className="bg-white px-4 pt-5 pb-5 sm:px-6 sm:pt-8 sm:pb-8 lg:px-8 lg:pb-12">
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(320px,0.92fr)] lg:items-start lg:gap-10">
           <div className="min-w-0">
-            <div className="relative overflow-hidden rounded-3xl border border-fb-line bg-[#fbf6f8] shadow-sm">
-              <div className="relative flex min-h-[340px] items-center justify-center sm:min-h-[460px] lg:min-h-[560px]">
-                {activeMedia.type === "video" ? (
-                  ytActive ? (
-                    <iframe
-                      src={`https://www.youtube.com/embed/${ytActive}`}
-                      title={product.name}
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                      className="h-full min-h-[340px] w-full sm:min-h-[460px] lg:min-h-[560px]"
+            {/* Desktop Gallery Grid */}
+            <div className="hidden lg:grid lg:grid-cols-2 lg:gap-4 lg:pb-16">
+              {media.map((item, index) => (
+                <div key={`${item.src}-${index}`} className="relative aspect-[3/4] bg-zirah-stone-light overflow-hidden group">
+                  {item.type === "video" ? (
+                    <video
+                      src={item.src}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      className="h-full w-full object-cover"
                     />
                   ) : (
-                    <video
-                      key={activeMedia.src}
-                      src={activeMedia.src}
-                      controls
-                      playsInline
-                      className="max-h-[560px] w-full object-contain"
-                    />
-                  )
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => setZoomOpen(true)}
-                    className="absolute inset-0 cursor-zoom-in"
-                    aria-label="View full image"
-                  >
-                    <Image
-                      src={activeMedia.src}
-                      alt={product.name}
-                      fill
-                      priority
-                      className="object-contain p-3 sm:p-6"
-                      sizes="(max-width: 1024px) 100vw, 52vw"
-                    />
-                  </button>
-                )}
-              </div>
-              {media.length > 1 ? (
-                <>
-                  <button
-                    type="button"
-                    aria-label="Previous image"
-                    onClick={() => showMedia(mediaIndex - 1)}
-                    className="absolute top-1/2 left-3 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-lg text-fb-ink shadow-md hover:text-fb-pink"
-                  >
-                    ‹
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Next image"
-                    onClick={() => showMedia(mediaIndex + 1)}
-                    className="absolute top-1/2 right-3 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-lg text-fb-ink shadow-md hover:text-fb-pink"
-                  >
-                    ›
-                  </button>
-                </>
-              ) : null}
-              {activeMedia.type === "image" ? (
-                <button
-                  type="button"
-                  onClick={() => setZoomOpen(true)}
-                  className="absolute right-4 bottom-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-semibold text-fb-ink shadow-md hover:text-fb-pink"
-                >
-                  ⌕ View full
-                </button>
-              ) : null}
-              {savePercent ? (
-                <span className="absolute top-4 left-4 z-10 rounded-full bg-fb-pink px-3 py-1 text-[11px] font-bold tracking-wide text-white uppercase shadow-sm">
-                  {savePercent}% off
-                </span>
-              ) : product.isNew ? (
-                <span className="absolute top-4 left-4 z-10 rounded-full bg-fb-ink px-3 py-1 text-[11px] font-bold tracking-wide text-white uppercase shadow-sm">
-                  New
-                </span>
-              ) : null}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveMedia(item);
+                        setZoomOpen(true);
+                      }}
+                      className="absolute inset-0 w-full h-full cursor-zoom-in"
+                    >
+                      <Image
+                        src={item.src}
+                        alt={`${product.name} ${index + 1}`}
+                        fill
+                        className="object-cover transition duration-700 group-hover:scale-105"
+                        sizes="50vw"
+                      />
+                    </button>
+                  )}
+                </div>
+              ))}
             </div>
 
-            {media.length > 1 ? (
-              <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
-                {media.map((item, index) => {
-                  const active =
-                    activeMedia.src === item.src && activeMedia.type === item.type;
-                  return (
+            {/* Mobile / Tablet Gallery Viewer */}
+            <div className="lg:hidden">
+              <div className="relative overflow-hidden bg-zirah-stone-light">
+                <div className="relative flex aspect-[4/5] items-center justify-center">
+                  {activeMedia.type === "video" ? (
+                    ytActive ? (
+                      <iframe
+                        src={`https://www.youtube.com/embed/${ytActive}`}
+                        title={product.name}
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                        className="h-full w-full"
+                      />
+                    ) : (
+                      <video
+                        key={activeMedia.src}
+                        src={activeMedia.src}
+                        controls
+                        playsInline
+                        className="h-full w-full object-cover"
+                      />
+                    )
+                  ) : (
                     <button
-                      key={`${item.type}-${item.src}`}
                       type="button"
-                      onClick={() => setActiveMedia(item)}
-                      className={`relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border-2 bg-[#fbf6f8] sm:h-[72px] sm:w-[72px] ${
-                        active
-                          ? "border-fb-pink ring-2 ring-fb-pink/20"
-                          : "border-transparent hover:border-fb-pink/40"
-                      }`}
+                      onClick={() => setZoomOpen(true)}
+                      className="absolute inset-0 cursor-zoom-in"
+                      aria-label="View full image"
                     >
-                      {item.type === "video" ? (
-                        <span className="flex h-full w-full items-center justify-center bg-fb-pink-mist text-fb-pink">
-                          ▶
-                        </span>
-                      ) : (
-                        <Image
-                          src={item.src}
-                          alt=""
-                          fill
-                          className="object-contain p-1"
-                          sizes="72px"
-                        />
-                      )}
-                      {item.type === "video" ? (
-                        <span className="absolute inset-0 flex items-center justify-center bg-black/20 text-xs text-white">
-                          ▶
-                        </span>
-                      ) : null}
-                      <span className="sr-only">Image {index + 1}</span>
+                      <Image
+                        src={activeMedia.src}
+                        alt={product.name}
+                        fill
+                        priority
+                        className="object-cover"
+                        sizes="(max-width: 1024px) 100vw, 52vw"
+                      />
                     </button>
-                  );
-                })}
+                  )}
+                </div>
+                {media.length > 1 ? (
+                  <>
+                    <button
+                      type="button"
+                      aria-label="Previous image"
+                      onClick={() => showMedia(mediaIndex - 1)}
+                      className="absolute top-1/2 left-3 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-lg text-zirah-ink shadow-md hover:text-zirah-black"
+                    >
+                      ‹
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Next image"
+                      onClick={() => showMedia(mediaIndex + 1)}
+                      className="absolute top-1/2 right-3 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-lg text-zirah-ink shadow-md hover:text-zirah-black"
+                    >
+                      ›
+                    </button>
+                  </>
+                ) : null}
+                {savePercent ? (
+                  <span className="absolute top-4 left-4 z-10 bg-zirah-black px-3 py-1 text-[10px] font-bold tracking-wide text-white uppercase">
+                    {savePercent}% off
+                  </span>
+                ) : product.isNew ? (
+                  <span className="absolute top-4 left-4 z-10 bg-zirah-ink px-3 py-1 text-[10px] font-bold tracking-wide text-white uppercase">
+                    New
+                  </span>
+                ) : null}
               </div>
-            ) : null}
+
+              {media.length > 1 ? (
+                <div className="mt-2 flex gap-2 overflow-x-auto pb-1">
+                  {media.map((item, index) => {
+                    const active =
+                      activeMedia.src === item.src && activeMedia.type === item.type;
+                    return (
+                      <button
+                        key={`${item.type}-${item.src}`}
+                        type="button"
+                        onClick={() => setActiveMedia(item)}
+                        className={`relative h-20 w-16 shrink-0 overflow-hidden bg-zirah-stone-light ${
+                          active
+                            ? "opacity-100 ring-1 ring-zirah-black"
+                            : "opacity-60 hover:opacity-100"
+                        }`}
+                      >
+                        {item.type === "video" ? (
+                          <span className="flex h-full w-full items-center justify-center text-zirah-black">
+                            ▶
+                          </span>
+                        ) : (
+                          <Image
+                            src={item.src}
+                            alt=""
+                            fill
+                            className="object-cover"
+                            sizes="64px"
+                          />
+                        )}
+                        <span className="sr-only">Image {index + 1}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : null}
+            </div>
           </div>
 
           <div className="lg:sticky lg:top-24">
             <div className="flex flex-wrap gap-2">
               {product.isBestSeller ? (
-                <span className="inline-flex rounded-full bg-fb-pink-wash px-2.5 py-1 text-[10px] font-bold tracking-[0.14em] text-fb-pink uppercase">
+                <span className="inline-flex rounded-full bg-zirah-stone-light px-2.5 py-1 text-[10px] font-bold tracking-[0.14em] text-zirah-black uppercase">
                   Best seller
                 </span>
               ) : null}
               {product.onSale ? (
-                <span className="inline-flex rounded-full bg-fb-ink px-2.5 py-1 text-[10px] font-bold tracking-[0.14em] text-white uppercase">
+                <span className="inline-flex rounded-full bg-zirah-ink px-2.5 py-1 text-[10px] font-bold tracking-[0.14em] text-white uppercase">
                   Sale
                 </span>
               ) : null}
               {settings.codEnabled ? (
-                <span className="inline-flex rounded-full border border-fb-line bg-white px-2.5 py-1 text-[10px] font-bold tracking-[0.12em] text-fb-charcoal uppercase">
+                <span className="inline-flex rounded-full border border-zirah-stone-light bg-white px-2.5 py-1 text-[10px] font-bold tracking-[0.12em] text-zirah-charcoal uppercase">
                   Cash on delivery
                 </span>
               ) : null}
             </div>
 
-            <h1 className="mt-3 font-[family-name:var(--font-display)] text-[1.65rem] leading-tight font-medium tracking-tight text-fb-ink sm:text-3xl">
+            <h1 className="mt-3 font-primary text-[1.65rem] leading-tight font-medium tracking-tight text-zirah-ink sm:text-3xl">
               {product.name}
             </h1>
             {product.sku ? (
-              <p className="mt-1.5 text-sm text-fb-mute">
-                SKU: <span className="font-medium text-fb-charcoal">{product.sku}</span>
+              <p className="mt-1.5 text-sm text-zirah-graphite">
+                SKU: <span className="font-medium text-zirah-charcoal">{product.sku}</span>
               </p>
             ) : null}
 
@@ -356,36 +380,36 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
               }}
               className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm"
             >
-              <span className="text-fb-pink">
+              <span className="text-zirah-black">
                 {"★".repeat(stars)}
                 {"☆".repeat(5 - stars)}
               </span>
-              <span className="font-semibold text-fb-ink">
+              <span className="font-semibold text-zirah-ink">
                 {Number(product.rating || 0).toFixed(1)}
               </span>
-              <span className="text-fb-mute underline decoration-fb-line underline-offset-2">
+              <span className="text-zirah-graphite underline decoration-zirah-stone-light underline-offset-2">
                 {reviewCount} reviews
               </span>
-              <span className="text-fb-mute">· Sold {product.sold.toLocaleString("en-PK")}+</span>
+              <span className="text-zirah-graphite">· Sold {product.sold.toLocaleString("en-PK")}+</span>
             </button>
 
-            <div className="mt-5 rounded-2xl border border-fb-pink/20 bg-fb-pink-mist/50 p-4">
+            <div className="mt-8 border-t border-zirah-stone-light pt-8">
               <ProductPrice item={product} size="lg" />
               {saveAmount ? (
-                <p className="mt-1 text-sm font-semibold text-fb-pink">
+                <p className="mt-1 text-sm font-semibold text-zirah-graphite">
                   You save Rs {saveAmount.toLocaleString("en-PK")}
                 </p>
               ) : null}
             </div>
 
             {bullets.length ? (
-              <ul className="mt-5 space-y-2">
+              <ul className="mt-8 space-y-2.5">
                 {bullets.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-2 text-sm text-fb-charcoal"
+                    className="flex items-start gap-3 text-[13px] text-zirah-charcoal"
                   >
-                    <span className="mt-0.5 text-fb-pink">✓</span>
+                    <span className="mt-0.5 block h-1.5 w-1.5 shrink-0 rounded-full bg-zirah-black" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -394,7 +418,7 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
 
             {product.colors.length ? (
             <div className="mt-6">
-              <p className="text-sm text-fb-ink">
+              <p className="text-sm text-zirah-ink">
                 Color: <span className="font-semibold">{color?.name}</span>
               </p>
               <div className="mt-2 flex gap-2">
@@ -406,8 +430,8 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
                     onClick={() => setColor(item)}
                     className={`h-9 w-9 rounded-full border-2 shadow-sm ${
                       color?.value === item.value
-                        ? "border-fb-pink ring-2 ring-fb-pink/30"
-                        : "border-white outline outline-fb-line"
+                        ? "border-zirah-black ring-2 ring-zirah-black/30"
+                        : "border-white outline outline-zirah-stone-light"
                     }`}
                     style={{ backgroundColor: item.value }}
                   />
@@ -419,12 +443,12 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
             {sizeBands.length || sizeLetters.length ? (
             <div className="mt-5">
               <div className="flex items-center justify-between gap-3">
-                <p className="text-sm text-fb-ink">
+                <p className="text-sm text-zirah-ink">
                   Size: <span className="font-semibold">{size || "Select"}</span>
                 </p>
                 <Link
                   href="/contact"
-                  className="text-xs font-semibold text-fb-pink hover:underline"
+                  className="text-xs font-semibold text-zirah-black hover:underline"
                 >
                   Need help?
                 </Link>
@@ -438,8 +462,8 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
                       onClick={() => setBand(item)}
                       className={
                         band === item
-                          ? "min-w-12 rounded-full bg-fb-pink px-3 py-2 text-xs font-semibold text-white"
-                          : "min-w-12 rounded-full border border-fb-line bg-white px-3 py-2 text-xs font-semibold text-fb-ink hover:border-fb-pink"
+                          ? "min-w-12 rounded-full bg-zirah-black px-3 py-2 text-xs font-semibold text-white"
+                          : "min-w-12 rounded-full border border-zirah-stone-light bg-white px-3 py-2 text-xs font-semibold text-zirah-ink hover:border-zirah-black"
                       }
                     >
                       {item}
@@ -456,8 +480,8 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
                       onClick={() => setLetter(item)}
                       className={
                         letter === item
-                          ? "min-w-12 rounded-full bg-fb-pink px-3 py-2 text-xs font-semibold text-white"
-                          : "min-w-12 rounded-full border border-fb-line bg-white px-3 py-2 text-xs font-semibold text-fb-ink hover:border-fb-pink"
+                          ? "min-w-12 rounded-full bg-zirah-black px-3 py-2 text-xs font-semibold text-white"
+                          : "min-w-12 rounded-full border border-zirah-stone-light bg-white px-3 py-2 text-xs font-semibold text-zirah-ink hover:border-zirah-black"
                       }
                     >
                       {item}
@@ -469,12 +493,12 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
             ) : null}
 
             <div className="mt-6 flex items-center gap-3">
-              <div className="inline-flex h-12 items-center rounded-full border border-fb-line bg-white">
+              <div className="inline-flex h-12 items-center rounded-full border border-zirah-stone-light bg-white">
                 <button
                   type="button"
                   aria-label="Decrease quantity"
                   onClick={() => setQty((q) => Math.max(1, q - 1))}
-                  className="h-full px-4 text-lg text-fb-ink"
+                  className="h-full px-4 text-lg text-zirah-ink"
                 >
                   −
                 </button>
@@ -483,7 +507,7 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
                   type="button"
                   aria-label="Increase quantity"
                   onClick={() => setQty((q) => q + 1)}
-                  className="h-full px-4 text-lg text-fb-ink"
+                  className="h-full px-4 text-lg text-zirah-ink"
                 >
                   +
                 </button>
@@ -501,8 +525,8 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
                   onClick={() => toggleWish(product)}
                   className={`flex h-12 w-12 items-center justify-center rounded-full border transition ${
                     isWished(product.uuid || product.id)
-                      ? "border-fb-pink bg-fb-pink-mist text-fb-pink"
-                      : "border-fb-line text-fb-pink hover:border-fb-pink"
+                      ? "border-zirah-black bg-zirah-stone-light text-zirah-black"
+                      : "border-zirah-stone-light text-zirah-black hover:border-zirah-black"
                   }`}
                 >
                   ♥
@@ -521,7 +545,7 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
                   });
                   pushRoute(router, "/checkout");
                 }}
-                className="flex h-12 items-center justify-center rounded-full bg-fb-pink text-xs font-bold tracking-[0.14em] text-white uppercase shadow-sm transition hover:bg-fb-pink-deep"
+                className="flex h-14 items-center justify-center bg-zirah-black text-xs font-bold tracking-[0.15em] text-white uppercase transition hover:bg-zirah-charcoal"
               >
                 Buy now
               </button>
@@ -536,24 +560,24 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
                 }
                 className={
                   isInCart(product.uuid || product.id)
-                    ? "flex h-12 items-center justify-center rounded-full border border-fb-pink bg-fb-pink-mist text-xs font-bold tracking-[0.12em] text-fb-pink uppercase"
-                    : "flex h-12 items-center justify-center rounded-full border-2 border-fb-pink text-xs font-bold tracking-[0.12em] text-fb-pink uppercase transition hover:bg-fb-pink hover:text-white"
+                    ? "flex h-14 items-center justify-center border border-zirah-black bg-white text-xs font-bold tracking-[0.15em] text-zirah-black uppercase"
+                    : "flex h-14 items-center justify-center border border-zirah-black text-xs font-bold tracking-[0.15em] text-zirah-black uppercase transition hover:bg-zirah-black hover:text-white"
                 }
               >
                 {isInCart(product.uuid || product.id) ? "Added ✓" : "Add to cart"}
               </button>
             </div>
 
-            <div className="mt-5 grid grid-cols-2 gap-2 text-xs text-fb-charcoal sm:grid-cols-4">
+            <div className="mt-5 grid grid-cols-2 gap-2 text-xs text-zirah-charcoal sm:grid-cols-4">
               {[
                 ["🔒", "Secure pay"],
-                ["📦", "Discreet box"],
+                ["📦", "Premium box"],
                 ["↩", "Easy returns"],
                 ["🚚", `Free over ${settings.freeShipMin.toLocaleString("en-PK")}`],
               ].map(([icon, label]) => (
                 <div
                   key={label}
-                  className="rounded-2xl border border-fb-line bg-white px-2 py-2.5 text-center"
+                  className="rounded-2xl border border-zirah-stone-light bg-white px-2 py-2.5 text-center"
                 >
                   <p className="text-sm">{icon}</p>
                   <p className="mt-1 font-medium">{label}</p>
@@ -561,10 +585,10 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
               ))}
             </div>
 
-            <div className="mt-4 flex items-center gap-2 rounded-2xl bg-fb-pink-wash px-3 py-2.5 text-xs text-fb-charcoal">
+            <div className="mt-4 flex items-center gap-2 rounded-2xl bg-zirah-stone-light px-3 py-2.5 text-xs text-zirah-charcoal">
               <span aria-hidden>👁</span>
               <span>
-                <strong className="text-fb-pink">{viewing} people</strong> are looking
+                <strong className="text-zirah-black">{viewing} people</strong> are looking
                 at this right now
               </span>
             </div>
@@ -581,7 +605,7 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
             type="button"
             aria-label="Close"
             onClick={() => setZoomOpen(false)}
-            className="absolute top-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-white text-lg text-fb-ink"
+            className="absolute top-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-white text-lg text-zirah-ink"
           >
             ×
           </button>
@@ -600,7 +624,7 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
         </div>
       ) : null}
 
-      <div className="fixed inset-x-0 bottom-[4.75rem] z-[60] border-t border-fb-line bg-white/95 p-3 shadow-[0_-8px_24px_rgba(0,0,0,0.08)] backdrop-blur lg:hidden">
+      <div className="fixed inset-x-0 bottom-[4.75rem] z-[60] border-t border-zirah-stone-light bg-white/95 p-3 shadow-[0_-8px_24px_rgba(0,0,0,0.08)] backdrop-blur lg:hidden">
         <div className="flex items-center gap-2">
           <div className="min-w-0 shrink">
             <ProductPrice item={product} size="sm" />
@@ -610,7 +634,7 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
             onClick={() =>
               toggleCart(product, { qty, size, color: color?.name || "" })
             }
-            className="h-12 shrink-0 rounded-full border border-fb-pink px-3 text-[11px] font-bold tracking-wide text-fb-pink uppercase"
+            className="h-12 shrink-0 rounded-full border border-zirah-black px-3 text-[11px] font-bold tracking-wide text-zirah-black uppercase"
           >
             Cart
           </button>
@@ -620,16 +644,16 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
               buyNowItem(product, { qty, size, color: color?.name || "" });
               pushRoute(router, "/checkout");
             }}
-            className="fb-buy-now-pulse flex h-14 min-w-0 flex-1 items-center justify-center rounded-full bg-fb-pink px-5 text-[13px] font-bold tracking-[0.14em] text-white uppercase"
+            className="zirah-buy-now-pulse flex h-12 min-w-0 flex-1 items-center justify-center bg-zirah-black px-5 text-[11px] font-bold tracking-[0.14em] text-white uppercase"
           >
             Buy now
           </button>
         </div>
       </div>
 
-      <section id="product-tabs" className="border-y border-fb-line bg-white px-4 py-10 sm:px-6 lg:px-8">
+      <section id="product-tabs" className="border-y border-zirah-stone-light bg-white px-4 py-10 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
-          <div className="flex gap-5 overflow-x-auto border-b border-fb-line">
+          <div className="flex gap-5 overflow-x-auto border-b border-zirah-stone-light">
             {tabs.map((item) => (
               <button
                 key={item}
@@ -637,8 +661,8 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
                 onClick={() => setTab(item)}
                 className={
                   tab === item
-                    ? "shrink-0 border-b-2 border-fb-pink pb-3 text-xs font-bold tracking-[0.12em] text-fb-pink uppercase"
-                    : "shrink-0 pb-3 text-xs font-bold tracking-[0.12em] text-fb-mute uppercase hover:text-fb-pink"
+                    ? "shrink-0 border-b-2 border-zirah-black pb-3 text-xs font-bold tracking-[0.12em] text-zirah-black uppercase"
+                    : "shrink-0 pb-3 text-xs font-bold tracking-[0.12em] text-zirah-graphite uppercase hover:text-zirah-black"
                 }
               >
                 {item === "Reviews" ? `Reviews (${reviewCount})` : item}
@@ -650,16 +674,16 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
             <div>
               {tab === "Description" && (
                 <>
-                  <p className="text-sm leading-relaxed text-fb-mute">
+                  <p className="text-sm leading-relaxed text-zirah-graphite">
                     {product.description}
                   </p>
                   <ul className="mt-4 space-y-2">
                     {product.details.map((item) => (
                       <li
                         key={item}
-                        className="flex items-start gap-2 text-sm text-fb-charcoal"
+                        className="flex items-start gap-2 text-sm text-zirah-charcoal"
                       >
-                        <span className="mt-0.5 text-fb-pink">✓</span>
+                        <span className="mt-0.5 text-zirah-black">✓</span>
                         {item}
                       </li>
                     ))}
@@ -672,9 +696,9 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
                   {product.details.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-2 text-sm text-fb-charcoal"
+                      className="flex items-start gap-2 text-sm text-zirah-charcoal"
                     >
-                      <span className="mt-0.5 text-fb-pink">✓</span>
+                      <span className="mt-0.5 text-zirah-black">✓</span>
                       {item}
                     </li>
                   ))}
@@ -686,9 +710,9 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
                   {product.fabricCare.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-2 text-sm text-fb-charcoal"
+                      className="flex items-start gap-2 text-sm text-zirah-charcoal"
                     >
-                      <span className="mt-0.5 text-fb-pink">✓</span>
+                      <span className="mt-0.5 text-zirah-black">✓</span>
                       {item}
                     </li>
                   ))}
@@ -696,9 +720,9 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
               )}
 
               {tab === "Shipping & Returns" && (
-                <ul className="space-y-2 text-sm text-fb-charcoal">
+                <ul className="space-y-2 text-sm text-zirah-charcoal">
                   <li>✓ Free shipping on orders over {settings.currency} {settings.freeShipMin.toLocaleString("en-PK")}</li>
-                  <li>✓ Discreet packaging on every order</li>
+                  <li>✓ Premium packaging on every order</li>
                   <li>✓ Free return & exchange within 7 days</li>
                   <li>✓ Easy support via WhatsApp / email</li>
                 </ul>
@@ -707,14 +731,14 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
               {tab === "Reviews" && (
                 <div className="space-y-4">
                   {!settings.productReviews ? (
-                    <p className="rounded-xl border border-fb-line bg-white p-4 text-sm text-fb-mute">
+                    <p className="rounded-xl border border-zirah-stone-light bg-white p-4 text-sm text-zirah-graphite">
                       Reviews are turned off right now.
                     </p>
                   ) : !reviewGateReady ? (
-                    <p className="text-sm text-fb-mute">Checking review access...</p>
+                    <p className="text-sm text-zirah-graphite">Checking review access...</p>
                   ) : canReview ? (
                     <form
-                    className="rounded-xl border border-fb-line bg-white p-4"
+                    className="rounded-xl border border-zirah-stone-light bg-white p-4"
                     onSubmit={async (e) => {
                       e.preventDefault();
                       try {
@@ -748,13 +772,13 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
                       }
                     }}
                   >
-                    <p className="text-sm font-semibold text-fb-ink">Write a review</p>
+                    <p className="text-sm font-semibold text-zirah-ink">Write a review</p>
                     <input
                       value={reviewerName}
                       onChange={(e) => setReviewerName(e.target.value)}
                       placeholder="Your name"
                       readOnly={Boolean(customer)}
-                      className="mt-3 h-11 w-full rounded-md border border-fb-line px-3 text-sm outline-none focus:border-fb-pink"
+                      className="mt-3 h-11 w-full rounded-md border border-zirah-stone-light px-3 text-sm outline-none focus:border-zirah-black"
                     />
                     <div className="mt-3 flex items-center gap-1">
                       {[1, 2, 3, 4, 5].map((star) => (
@@ -764,7 +788,7 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
                           aria-label={`${star} star`}
                           onClick={() => setReviewerRating(star)}
                           className={`text-2xl leading-none ${
-                            star <= reviewerRating ? "text-fb-pink" : "text-[#d1d5db]"
+                            star <= reviewerRating ? "text-zirah-black" : "text-[#d1d5db]"
                           }`}
                         >
                           ★
@@ -776,9 +800,9 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
                       onChange={(e) => setReviewerComment(e.target.value)}
                       placeholder="Share your experience"
                       rows={3}
-                      className="mt-2 w-full rounded-md border border-fb-line px-3 py-2 text-sm outline-none focus:border-fb-pink"
+                      className="mt-2 w-full rounded-md border border-zirah-stone-light px-3 py-2 text-sm outline-none focus:border-zirah-black"
                     />
-                    <label className="mt-2 inline-flex h-10 cursor-pointer items-center rounded-md border border-dashed border-fb-pink/40 px-3 text-xs font-semibold text-fb-pink">
+                    <label className="mt-2 inline-flex h-10 cursor-pointer items-center rounded-md border border-dashed border-zirah-black/40 px-3 text-xs font-semibold text-zirah-black">
                       + Add pictures
                       <input
                         type="file"
@@ -792,7 +816,7 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
                       />
                     </label>
                     {reviewerFiles.length ? (
-                      <p className="mt-1 text-xs text-fb-mute">
+                      <p className="mt-1 text-xs text-zirah-graphite">
                         {reviewerFiles.length} picture selected
                       </p>
                     ) : null}
@@ -802,13 +826,13 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
                     <button
                       type="submit"
                       disabled={reviewSaving}
-                      className="mt-3 inline-flex h-10 items-center rounded-md bg-fb-pink px-4 text-xs font-bold tracking-wide text-white uppercase disabled:opacity-60"
+                      className="mt-3 inline-flex h-10 items-center rounded-md bg-zirah-black px-4 text-xs font-bold tracking-wide text-white uppercase disabled:opacity-60"
                     >
                       {reviewSaving ? "Saving..." : "Submit review"}
                     </button>
                   </form>
                   ) : (
-                    <p className="rounded-xl border border-fb-line bg-white p-4 text-sm text-fb-mute">
+                    <p className="rounded-xl border border-zirah-stone-light bg-white p-4 text-sm text-zirah-graphite">
                       {hasReviewed ? (
                         "You already reviewed this product."
                       ) : customer ? (
@@ -816,7 +840,7 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
                       ) : (
                         <>
                           Login after buying to leave a review.{" "}
-                          <Link href="/login?next=/account" className="font-semibold text-fb-pink">
+                          <Link href="/login?next=/account" className="font-semibold text-zirah-black">
                             Login
                           </Link>
                         </>
@@ -828,64 +852,64 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
                     reviewList.map((review, i) => (
                       <article
                         key={`${review.name}-${i}`}
-                        className="rounded-xl border border-fb-line bg-fb-pink-mist/40 p-4"
+                        className="rounded-xl border border-zirah-stone-light bg-zirah-stone-light/40 p-4"
                       >
-                        <p className="text-xs text-fb-pink">
+                        <p className="text-xs text-zirah-black">
                           {"★".repeat(review.rating)}
                           {"☆".repeat(5 - review.rating)}
                         </p>
-                        <p className="mt-2 text-sm text-fb-charcoal">{review.comment}</p>
+                        <p className="mt-2 text-sm text-zirah-charcoal">{review.comment}</p>
                         {review.images?.length ? (
                           <div className="mt-3 flex flex-wrap gap-2">
                             {review.images.map((src) => (
                               <span
                                 key={src}
-                                className="relative h-20 w-20 overflow-hidden rounded-lg border border-fb-line"
+                                className="relative h-20 w-20 overflow-hidden rounded-lg border border-zirah-stone-light"
                               >
                                 <Image src={src} alt="" fill className="object-cover" sizes="80px" />
                               </span>
                             ))}
                           </div>
                         ) : null}
-                        <p className="mt-2 text-xs text-fb-mute">{review.name}</p>
+                        <p className="mt-2 text-xs text-zirah-graphite">{review.name}</p>
                       </article>
                     ))
                   ) : (
-                    <p className="text-sm text-fb-mute">No reviews yet.</p>
+                    <p className="text-sm text-zirah-graphite">No reviews yet.</p>
                   )}
                 </div>
               )}
             </div>
 
             <aside className="space-y-3 lg:sticky lg:top-24">
-              <div className="rounded-2xl border border-fb-line bg-white p-4 shadow-sm">
-                <p className="text-[10px] font-bold tracking-[0.16em] text-fb-pink uppercase">
+              <div className="rounded-2xl border border-zirah-stone-light bg-white p-4 shadow-sm">
+                <p className="text-[10px] font-bold tracking-[0.16em] text-zirah-black uppercase">
                   Customer love
                 </p>
-                <p className="mt-2 font-[family-name:var(--font-display)] text-3xl text-fb-ink">
+                <p className="mt-2 font-primary text-3xl text-zirah-ink">
                   {Number(product.rating || 0).toFixed(1)}
                 </p>
-                <p className="text-sm text-fb-pink">
+                <p className="text-sm text-zirah-black">
                   {"★".repeat(stars)}
                   {"☆".repeat(5 - stars)}
                 </p>
-                <p className="mt-1 text-xs text-fb-mute">{reviewCount} reviews</p>
+                <p className="mt-1 text-xs text-zirah-graphite">{reviewCount} reviews</p>
                 <div className="mt-4 grid grid-cols-2 gap-2 text-center">
-                  <div className="rounded-xl bg-fb-pink-mist px-2 py-3">
-                    <p className="text-sm font-bold text-fb-ink">
+                  <div className="rounded-xl bg-zirah-stone-light px-2 py-3">
+                    <p className="text-sm font-bold text-zirah-ink">
                       {product.sold.toLocaleString("en-PK")}+
                     </p>
-                    <p className="text-[10px] text-fb-mute">Sold</p>
+                    <p className="text-[10px] text-zirah-graphite">Sold</p>
                   </div>
-                  <div className="rounded-xl bg-fb-pink-mist px-2 py-3">
-                    <p className="text-sm font-bold text-fb-ink">{viewing}</p>
-                    <p className="text-[10px] text-fb-mute">Viewing now</p>
+                  <div className="rounded-xl bg-zirah-stone-light px-2 py-3">
+                    <p className="text-sm font-bold text-zirah-ink">{viewing}</p>
+                    <p className="text-[10px] text-zirah-graphite">Viewing now</p>
                   </div>
                 </div>
               </div>
 
-              <div className="rounded-2xl bg-fb-pink-mist p-4">
-                <p className="text-[10px] font-bold tracking-[0.16em] text-fb-pink uppercase">
+              <div className="rounded-2xl bg-zirah-stone-light p-4">
+                <p className="text-[10px] font-bold tracking-[0.16em] text-zirah-black uppercase">
                   Why girls love it
                 </p>
                 <ul className="mt-3 space-y-2">
@@ -894,24 +918,24 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
                     : [
                         "Soft everyday comfort",
                         "Pretty lace finish",
-                        "Discreet packaging",
+                        "Premium packaging",
                       ]
                   ).slice(0, 6).map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-sm text-fb-charcoal">
-                      <span className="mt-0.5 text-fb-pink">♥</span>
+                    <li key={item} className="flex items-start gap-2 text-sm text-zirah-charcoal">
+                      <span className="mt-0.5 text-zirah-black">♥</span>
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="rounded-2xl border border-fb-line bg-white p-4">
-                <p className="text-[10px] font-bold tracking-[0.16em] text-fb-pink uppercase">
+              <div className="rounded-2xl border border-zirah-stone-light bg-white p-4">
+                <p className="text-[10px] font-bold tracking-[0.16em] text-zirah-black uppercase">
                   Shop with trust
                 </p>
-                <ul className="mt-3 space-y-2 text-sm text-fb-charcoal">
+                <ul className="mt-3 space-y-2 text-sm text-zirah-charcoal">
                   <li>✓ Secure checkout</li>
-                  <li>✓ Discreet packaging</li>
+                  <li>✓ Premium packaging</li>
                   <li>✓ Easy returns</li>
                   <li>✓ Free shipping over {settings.currency} {settings.freeShipMin.toLocaleString("en-PK")}</li>
                 </ul>
@@ -924,12 +948,12 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
       <section className="bg-white px-4 pt-12 pb-24 sm:px-6 lg:px-8 lg:pb-12">
         <div className="mx-auto max-w-7xl">
           <div className="mb-6 flex items-end justify-between gap-3">
-            <h2 className="font-[family-name:var(--font-display)] text-3xl text-fb-ink">
+            <h2 className="font-primary text-3xl text-zirah-ink">
               You May Also Like
             </h2>
             <Link
               href="/collections"
-              className="text-xs font-bold tracking-[0.12em] text-fb-pink uppercase hover:underline"
+              className="text-xs font-bold tracking-[0.12em] text-zirah-black uppercase hover:underline"
             >
               View all
             </Link>
@@ -940,7 +964,7 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
               <Link
                 key={item.id}
                 href={`/products/${item.id}`}
-                className="group overflow-hidden rounded-2xl border border-fb-line bg-white shadow-sm transition hover:shadow-md"
+                className="group overflow-hidden rounded-2xl border border-zirah-stone-light bg-white shadow-sm transition hover:shadow-md"
               >
                 <div className="relative aspect-[3/4] bg-[#fbf6f8]">
                   <Image
@@ -950,16 +974,16 @@ export default function ProductDetail({ product, related }: ProductDetailProps) 
                     className="object-contain p-2 transition duration-500 group-hover:scale-105"
                     sizes="25vw"
                   />
-                  <span className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-white text-fb-pink">
+                  <span className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-white text-zirah-black">
                     ♥
                   </span>
                 </div>
                 <div className="p-3.5">
-                  <h3 className="line-clamp-2 text-sm font-semibold text-fb-ink">{item.name}</h3>
-                  <p className="mt-1 text-xs text-fb-pink">
+                  <h3 className="line-clamp-2 text-sm font-semibold text-zirah-ink">{item.name}</h3>
+                  <p className="mt-1 text-xs text-zirah-black">
                     {"★".repeat(Math.max(0, Math.min(5, Math.round(item.rating || 0))))}
                     {"☆".repeat(5 - Math.max(0, Math.min(5, Math.round(item.rating || 0))))}
-                    <span className="text-fb-mute"> ({item.reviews})</span>
+                    <span className="text-zirah-graphite"> ({item.reviews})</span>
                   </p>
                   <div className="mt-2">
                     <ProductPrice item={item} size="sm" />

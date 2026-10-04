@@ -87,46 +87,27 @@ function IconMenu() {
 
 function DesktopNav() {
   const pathname = usePathname();
-  const shopActive =
-    pathname === "/collections" || pathname.startsWith("/products");
-  const categoriesActive = pathname === "/categories";
+
+  const links = [
+    { label: "Shop All", href: "/collections" },
+    { label: "Tops", href: "/collections?category=tops" },
+    { label: "Bottoms", href: "/collections?category=bottoms" },
+    { label: "Sets", href: "/collections?category=sets" },
+    { label: "Accessories", href: "/collections?category=accessories" },
+    { label: "About", href: "/about" },
+  ];
 
   return (
-    <nav className="hidden items-center gap-6 lg:flex xl:gap-7">
-      <Link
-        href="/"
-        className={
-          pathname === "/"
-            ? "border-b-2 border-fb-pink pb-0.5 text-[12px] font-semibold text-fb-pink"
-            : "text-[12px] font-medium text-fb-charcoal transition hover:text-fb-pink"
-        }
-      >
-        Home
-      </Link>
-
-      <ShopMegaMenu active={shopActive} />
-      <CategoriesMegaMenu active={categoriesActive} />
-
-      <Link
-        href="/about"
-        className={
-          pathname === "/about"
-            ? "border-b-2 border-fb-pink pb-0.5 text-[12px] font-semibold text-fb-pink"
-            : "text-[12px] font-medium text-fb-charcoal transition hover:text-fb-pink"
-        }
-      >
-        About Us
-      </Link>
-      <Link
-        href="/contact"
-        className={
-          pathname === "/contact"
-            ? "border-b-2 border-fb-pink pb-0.5 text-[12px] font-semibold text-fb-pink"
-            : "text-[12px] font-medium text-fb-charcoal transition hover:text-fb-pink"
-        }
-      >
-        Contact Us
-      </Link>
+    <nav className="hidden items-center gap-7 lg:flex xl:gap-9">
+      {links.map((link) => (
+        <Link
+          key={link.label}
+          href={link.href}
+          className="text-[13px] font-bold tracking-[0.08em] text-zirah-charcoal uppercase transition-colors hover:text-zirah-black"
+        >
+          {link.label}
+        </Link>
+      ))}
     </nav>
   );
 }
@@ -187,7 +168,7 @@ export default function SiteHeader() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-fb-line bg-white/95 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-zirah-stone-light bg-white/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:gap-4 sm:px-6 sm:py-3.5 lg:px-8">
         <div className="flex items-center gap-2">
           <button
@@ -195,19 +176,19 @@ export default function SiteHeader() {
             aria-label="Open menu"
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((open) => !open)}
-            className="flex h-10 w-10 items-center justify-center rounded-full text-fb-ink transition hover:bg-fb-pink-wash hover:text-fb-pink lg:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-full text-zirah-ink transition hover:bg-zirah-stone-light hover:text-zirah-black lg:hidden"
           >
             <IconMenu />
           </button>
 
           <Link
             href="/"
-            className="shrink-0 text-[13px] font-bold leading-none tracking-[0.12em] text-fb-ink sm:text-sm"
+            className="shrink-0 text-[13px] font-bold leading-none tracking-[0.12em] text-zirah-ink sm:text-sm"
             aria-label="ZIRAH STUDIO home"
             onClick={() => setMenuOpen(false)}
           >
             <span className="block">ZIRAH</span>
-            <span className="mt-1 block text-[9px] font-medium tracking-[0.28em] text-fb-mute sm:text-[10px]">
+            <span className="mt-1 block text-[9px] font-medium tracking-[0.28em] text-zirah-graphite sm:text-[10px]">
               STUDIO
             </span>
           </Link>
@@ -215,7 +196,7 @@ export default function SiteHeader() {
 
         <Suspense
           fallback={
-            <nav className="hidden text-[12px] text-fb-charcoal lg:block">
+            <nav className="hidden text-[12px] text-zirah-charcoal lg:block">
               Loading menu...
             </nav>
           }
@@ -223,7 +204,7 @@ export default function SiteHeader() {
           <DesktopNav />
         </Suspense>
 
-        <div className="flex items-center gap-2.5 text-fb-ink sm:gap-3.5">
+        <div className="flex items-center gap-2.5 text-zirah-ink sm:gap-3.5">
           <button
             type="button"
             aria-label="Search"
@@ -232,34 +213,34 @@ export default function SiteHeader() {
               setMenuOpen(false);
               setSearchOpen((open) => !open);
             }}
-            className={`transition hover:text-fb-pink ${searchOpen ? "text-fb-pink" : ""}`}
+            className={`transition hover:text-zirah-black ${searchOpen ? "text-zirah-black" : ""}`}
           >
             <IconSearch />
           </button>
           <Link
             href={customer ? "/account" : "/login"}
             aria-label="Account"
-            className="transition hover:text-fb-pink"
+            className="transition hover:text-zirah-black"
           >
             <IconUser />
           </Link>
           <Link
             href="/wishlist"
             aria-label="Wishlist"
-            className="relative transition hover:text-fb-pink"
+            className="relative transition hover:text-zirah-black"
           >
             <IconHeart />
-            <span className="absolute -top-1.5 -right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-fb-pink px-1 text-[10px] font-semibold text-white">
+            <span className="absolute -top-1.5 -right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-zirah-black px-1 text-[10px] font-semibold text-white">
               {wishCount}
             </span>
           </Link>
           <Link
             href="/cart"
             aria-label="Cart"
-            className="relative transition hover:text-fb-pink"
+            className="relative transition hover:text-zirah-black"
           >
             <IconBag />
-            <span className="absolute -top-1.5 -right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-fb-pink px-1 text-[10px] font-semibold text-white">
+            <span className="absolute -top-1.5 -right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-zirah-black px-1 text-[10px] font-semibold text-white">
               {cartCount}
             </span>
           </Link>
@@ -267,61 +248,71 @@ export default function SiteHeader() {
       </div>
 
       {searchOpen ? (
-        <div className="border-t border-fb-line bg-white">
+        <div className="fixed inset-0 z-50 flex flex-col bg-white/95 p-6 backdrop-blur-md sm:p-10">
+          <button
+            type="button"
+            aria-label="Close search"
+            onClick={closeSearch}
+            className="absolute top-6 right-6 text-3xl font-light text-zirah-graphite transition-colors hover:text-zirah-black sm:top-10 sm:right-10"
+          >
+            ✕
+          </button>
+          
           <form
-            className="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8"
+            className="mx-auto mt-20 w-full max-w-4xl flex-1"
             onSubmit={(event) => {
               event.preventDefault();
               goSearch();
             }}
           >
-            <div className="flex items-center gap-2 rounded-xl border border-fb-line bg-fb-cream px-3 py-2 focus-within:border-fb-pink">
-              <span className="text-fb-mute">
-                <IconSearch />
-              </span>
+            <div className="border-b-2 border-zirah-black pb-4">
               <input
                 ref={inputRef}
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search products and collections..."
-                className="h-9 w-full bg-transparent text-sm text-fb-ink outline-none placeholder:text-fb-mute"
+                placeholder="What are you looking for?"
+                className="w-full bg-transparent font-primary text-4xl text-zirah-ink outline-none placeholder:text-zirah-stone-light sm:text-6xl"
               />
-              <button
-                type="button"
-                aria-label="Close search"
-                onClick={closeSearch}
-                className="text-sm text-fb-mute hover:text-fb-pink"
-              >
-                ✕
-              </button>
             </div>
+            
+            {!query.trim() && (
+              <div className="mt-10">
+                <p className="text-xs font-bold tracking-[0.2em] text-zirah-graphite uppercase">Quick Links</p>
+                <div className="mt-6 flex flex-col gap-4">
+                  <Link href="/collections?category=tops" onClick={closeSearch} className="font-primary text-3xl text-zirah-ink transition-colors hover:text-zirah-graphite">Tops</Link>
+                  <Link href="/collections?category=bottoms" onClick={closeSearch} className="font-primary text-3xl text-zirah-ink transition-colors hover:text-zirah-graphite">Bottoms</Link>
+                  <Link href="/collections?category=sets" onClick={closeSearch} className="font-primary text-3xl text-zirah-ink transition-colors hover:text-zirah-graphite">Sets</Link>
+                  <Link href="/collections?filter=new" onClick={closeSearch} className="font-primary text-3xl text-zirah-ink transition-colors hover:text-zirah-graphite">New Arrivals</Link>
+                </div>
+              </div>
+            )}
 
             {query.trim() ? (
-              <div className="mt-2 overflow-hidden rounded-xl border border-fb-line bg-white shadow-sm">
+              <div className="mt-10 h-full overflow-auto pb-20">
                 {matches.length ? (
-                  <ul>
+                  <ul className="grid grid-cols-2 gap-6 sm:grid-cols-4 lg:grid-cols-5">
                     {matches.map((item) => (
                       <li key={item.id}>
                         <Link
                           href={`/products/${item.id}`}
                           onClick={closeSearch}
-                          className="flex items-center gap-3 px-3 py-2.5 hover:bg-fb-pink-mist"
+                          className="group block"
                         >
-                          <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-fb-cream">
+                          <span className="relative block aspect-[3/4] overflow-hidden bg-zirah-stone-light">
                             <Image
                               src={item.image}
                               alt=""
                               fill
-                              className="object-cover"
-                              sizes="48px"
+                              className="object-cover transition-transform duration-700 group-hover:scale-105"
+                              sizes="(max-width: 640px) 50vw, 25vw"
                             />
                           </span>
-                          <span className="min-w-0">
-                            <span className="block truncate text-sm font-semibold text-fb-ink">
+                          <span className="mt-4 block">
+                            <span className="block truncate text-sm font-semibold tracking-wide text-zirah-ink">
                               {item.name}
                             </span>
-                            <span className="block text-xs text-fb-mute">
-                              {item.category} · {formatPrice(shopShowPrice(item))}
+                            <span className="mt-1 block text-xs text-zirah-graphite">
+                              {formatPrice(shopShowPrice(item))}
                             </span>
                           </span>
                         </Link>
@@ -329,14 +320,8 @@ export default function SiteHeader() {
                     ))}
                   </ul>
                 ) : (
-                  <p className="px-3 py-3 text-sm text-fb-mute">No products found.</p>
+                  <p className="text-sm text-zirah-graphite">No products found for &quot;{query}&quot;.</p>
                 )}
-                <button
-                  type="submit"
-                  className="block w-full border-t border-fb-line px-3 py-2.5 text-left text-xs font-bold tracking-wide text-fb-pink uppercase hover:bg-fb-pink-mist"
-                >
-                  View all results
-                </button>
               </div>
             ) : null}
           </form>
@@ -344,19 +329,19 @@ export default function SiteHeader() {
       ) : null}
 
       {menuOpen ? (
-        <div className="border-t border-fb-line bg-white px-4 py-3 lg:hidden">
+        <div className="border-t border-zirah-stone-light bg-white px-4 py-3 lg:hidden">
           <nav className="flex flex-col gap-1">
             <Link
               href="/about"
               onClick={() => setMenuOpen(false)}
-              className="rounded-lg px-3 py-2.5 text-sm font-semibold text-fb-charcoal transition hover:bg-fb-pink-wash hover:text-fb-pink"
+              className="rounded-lg px-3 py-2.5 text-sm font-semibold text-zirah-charcoal transition hover:bg-zirah-stone-light hover:text-zirah-black"
             >
               About Us
             </Link>
             <Link
               href="/collections?filter=sale"
               onClick={() => setMenuOpen(false)}
-              className="rounded-lg px-3 py-2.5 text-sm font-semibold text-fb-pink transition hover:bg-fb-pink-wash"
+              className="rounded-lg px-3 py-2.5 text-sm font-semibold text-zirah-black transition hover:bg-zirah-stone-light"
             >
               Sale
             </Link>

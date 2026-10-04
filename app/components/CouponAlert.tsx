@@ -13,7 +13,7 @@ type PublicCoupon = {
 }
 
 const API_URL = getApiUrl();
-const DISMISS_KEY = "fb-coupon-popup-closed";
+const DISMISS_KEY = "zirah-coupon-popup-closed";
 
 function discountText(coupon: PublicCoupon) {
   if (coupon.type === "Free Shipping") return "Free Shipping";
@@ -74,13 +74,13 @@ export default function CouponAlert() {
   }
 
   return (
-    <div className="fb-coupon-backdrop fixed inset-0 z-[90] flex items-center justify-center bg-[radial-gradient(circle_at_center,rgba(234,0,102,0.28),rgba(0,0,0,0.55))] px-4">
-      <div className="fb-coupon-card relative w-full max-w-[360px] overflow-hidden rounded-[28px] bg-white p-6 text-center">
+    <div className="zirah-coupon-backdrop fixed inset-0 z-[90] flex items-center justify-center bg-[radial-gradient(circle_at_center,rgba(234,0,102,0.28),rgba(0,0,0,0.55))] px-4">
+      <div className="zirah-coupon-card relative w-full max-w-[360px] overflow-hidden rounded-[28px] bg-white p-6 text-center">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,77,141,0.18),transparent_58%)]" />
         {sparks.map((spark, i) => (
           <span
             key={i}
-            className="fb-coupon-spark pointer-events-none absolute rounded-full bg-fb-pink"
+            className="zirah-coupon-spark pointer-events-none absolute rounded-full bg-zirah-black"
             style={{
               top: spark.top,
               left: spark.left,
@@ -96,45 +96,45 @@ export default function CouponAlert() {
           type="button"
           aria-label="Close"
           onClick={closePopup}
-          className="absolute top-3 right-3 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white/80 text-fb-mute shadow-sm hover:bg-fb-pink-wash hover:text-fb-pink"
+          className="absolute top-3 right-3 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white/80 text-zirah-graphite shadow-sm hover:bg-zirah-stone-light hover:text-zirah-black"
         >
           ✕
         </button>
 
-        <div className="fb-coupon-float relative mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-fb-pink text-3xl text-white shadow-[0_10px_24px_rgba(234,0,102,0.35)]">
+        <div className="zirah-coupon-float relative mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-zirah-black text-3xl text-white shadow-[0_10px_24px_rgba(234,0,102,0.35)]">
           ♥
         </div>
 
-        <p className="relative mt-4 text-[11px] font-bold tracking-[0.22em] text-fb-pink uppercase">
+        <p className="relative mt-4 text-[11px] font-bold tracking-[0.22em] text-zirah-black uppercase">
           Special offer
         </p>
-        <h2 className="relative mt-2 font-[family-name:var(--font-display)] text-4xl font-medium text-fb-ink">
+        <h2 className="relative mt-2 font-primary text-4xl font-medium text-zirah-ink">
           {eventName}
         </h2>
-        <p className="fb-coupon-pulse relative mt-2 text-xl font-bold text-fb-pink">
+        <p className="zirah-coupon-pulse relative mt-2 text-xl font-bold text-zirah-black">
           {discountText(coupon)}
         </p>
         {description ? (
-          <p className="relative mt-2 text-sm text-fb-mute">{description}</p>
+          <p className="relative mt-2 text-sm text-zirah-graphite">{description}</p>
         ) : null}
 
         <button
           type="button"
           onClick={() => void copyCode()}
-          className="relative mt-6 w-full overflow-hidden rounded-2xl border-2 border-dashed border-fb-pink bg-fb-pink-mist px-4 py-4 transition hover:bg-white"
+          className="relative mt-6 w-full overflow-hidden rounded-2xl border-2 border-dashed border-zirah-black bg-zirah-stone-light px-4 py-4 transition hover:bg-white"
         >
-          <span className="fb-coupon-shimmer pointer-events-none absolute inset-0" />
-          <span className="relative block text-[11px] tracking-[0.16em] text-fb-mute uppercase">
+          <span className="zirah-coupon-shimmer pointer-events-none absolute inset-0" />
+          <span className="relative block text-[11px] tracking-[0.16em] text-zirah-graphite uppercase">
             Coupon code
           </span>
-          <span className="relative mt-1 block text-2xl font-bold tracking-[0.14em] text-fb-pink">
+          <span className="relative mt-1 block text-2xl font-bold tracking-[0.14em] text-zirah-black">
             {code}
           </span>
-          <span className="relative mt-1 block text-xs font-semibold text-fb-ink">
+          <span className="relative mt-1 block text-xs font-semibold text-zirah-ink">
             {copied ? "Copied 💕" : "Tap to copy"}
           </span>
         </button>
-        <p className="relative mt-3 text-[11px] text-fb-mute">
+        <p className="relative mt-3 text-[11px] text-zirah-graphite">
           Use this code at checkout
         </p>
       </div>

@@ -7,7 +7,7 @@ import { useShop } from "../lib/ShopProvider";
 import { pushRoute } from "../lib/route-progress";
 
 const inputClass =
-  "mt-1.5 h-11 w-full rounded-md border border-fb-line px-3 text-sm outline-none focus:border-fb-pink";
+  "mt-1.5 h-11 w-full rounded-md border border-zirah-stone-light px-3 text-sm outline-none focus:border-zirah-black";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -36,18 +36,18 @@ export default function RegisterPage() {
   return (
     <main className="flex-1 bg-white px-4 py-12 sm:px-6">
       <div className="mx-auto max-w-md">
-        <h1 className="text-center font-[family-name:var(--font-display)] text-4xl font-medium text-fb-ink">
+        <h1 className="text-center font-primary text-4xl font-medium text-zirah-ink">
           Create account
         </h1>
         {ready && !settings.allowRegister ? (
-          <div className="mt-8 rounded-2xl border border-fb-line p-6 text-center">
-            <p className="text-sm text-fb-mute">New account signup is turned off right now.</p>
-            <Link href="/login" className="mt-4 inline-block text-sm font-semibold text-fb-pink">
+          <div className="mt-8 rounded-2xl border border-zirah-stone-light p-6 text-center">
+            <p className="text-sm text-zirah-graphite">New account signup is turned off right now.</p>
+            <Link href="/login" className="mt-4 inline-block text-sm font-semibold text-zirah-black">
               Login
             </Link>
           </div>
         ) : (
-        <form onSubmit={onSubmit} className="mt-8 rounded-2xl border border-fb-line p-6">
+        <form onSubmit={onSubmit} className="mt-8 rounded-2xl border border-zirah-stone-light p-6">
           <label className="block text-sm font-semibold">
             Name
             <input className={inputClass} value={name} onChange={(e) => setName(e.target.value)} required />
@@ -68,13 +68,13 @@ export default function RegisterPage() {
           <button
             type="submit"
             disabled={saving}
-            className="mt-5 flex h-11 w-full items-center justify-center rounded-md bg-fb-pink text-xs font-bold tracking-[0.14em] text-white uppercase disabled:opacity-60"
+            className="mt-5 flex h-11 w-full items-center justify-center rounded-md bg-zirah-black text-xs font-bold tracking-[0.14em] text-white uppercase disabled:opacity-60"
           >
             {saving ? "Please wait..." : "Create account"}
           </button>
-          <p className="mt-4 text-center text-sm text-fb-mute">
+          <p className="mt-4 text-center text-sm text-zirah-graphite">
             Already have an account?{" "}
-            <Link href="/login" className="font-semibold text-fb-pink">
+            <Link href="/login" className="font-semibold text-zirah-black">
               Login
             </Link>
           </p>

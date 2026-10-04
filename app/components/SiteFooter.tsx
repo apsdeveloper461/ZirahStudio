@@ -151,7 +151,7 @@ export default function SiteFooter() {
       label: "Facebook",
     },
     {
-      href: settings.instagram || "https://www.instagram.com/femalebazaar06/",
+      href: settings.instagram || "https://www.instagram.com/zirahstudio/",
       label: "Instagram",
     },
     { href: settings.tiktok, label: "TikTok" },
@@ -162,7 +162,7 @@ export default function SiteFooter() {
   }
 
   return (
-    <footer className="mt-auto bg-fb-footer">
+    <footer className="mt-auto bg-[#FAFAFA] border-t border-zirah-stone-light">
       <div className="mx-auto max-w-7xl px-4 pt-7 pb-5 sm:px-6 sm:pt-12 sm:pb-10 lg:px-8 lg:py-14">
         {/* Brand */}
         <div className="text-center md:text-left">
@@ -170,14 +170,14 @@ export default function SiteFooter() {
             href="/"
             className="inline-flex items-center justify-center gap-2 md:justify-start"
           >
-            <span className="text-left text-sm font-bold leading-none tracking-[0.12em] text-fb-ink sm:text-base">
+            <span className="text-left text-sm font-bold leading-none tracking-[0.12em] text-zirah-ink sm:text-base">
               <span className="block">ZIRAH</span>
-              <span className="mt-1 block text-[9px] font-medium tracking-[0.28em] text-fb-mute sm:text-[10px]">
+              <span className="mt-1 block text-[9px] font-medium tracking-[0.28em] text-zirah-graphite sm:text-[10px]">
                 STUDIO
               </span>
             </span>
           </Link>
-          <p className="mx-auto mt-2.5 max-w-xs text-xs leading-relaxed text-fb-mute sm:mt-3 sm:max-w-md sm:text-sm md:mx-0">
+          <p className="mx-auto mt-2.5 max-w-xs text-xs leading-relaxed text-zirah-graphite sm:mt-3 sm:max-w-md sm:text-sm md:mx-0">
             {BRAND_TAGLINE}
           </p>
           <a
@@ -197,9 +197,9 @@ export default function SiteFooter() {
         <div className="mt-5 grid grid-cols-3 gap-2 md:hidden">
           <a
             href={phoneHref}
-            className="inline-flex h-11 items-center justify-center gap-1 rounded-xl bg-white px-1 text-[11px] font-semibold text-fb-ink shadow-sm ring-1 ring-fb-line"
+            className="inline-flex h-11 items-center justify-center gap-1 rounded-xl bg-white px-1 text-[11px] font-semibold text-zirah-ink shadow-sm ring-1 ring-zirah-stone-light"
           >
-            <span className="text-fb-ink">
+            <span className="text-zirah-ink">
               <IconPhone />
             </span>
             Call
@@ -215,9 +215,9 @@ export default function SiteFooter() {
           </a>
           <a
             href={mailHref}
-            className="inline-flex h-11 items-center justify-center gap-1 rounded-xl bg-white px-1 text-[11px] font-semibold text-fb-ink shadow-sm ring-1 ring-fb-line"
+            className="inline-flex h-11 items-center justify-center gap-1 rounded-xl bg-white px-1 text-[11px] font-semibold text-zirah-ink shadow-sm ring-1 ring-zirah-stone-light"
           >
-            <span className="text-fb-ink">
+            <span className="text-zirah-ink">
               <IconMail />
             </span>
             Email
@@ -225,7 +225,7 @@ export default function SiteFooter() {
         </div>
 
         {/* Mobile accordion */}
-        <div className="mt-5 divide-y divide-fb-line rounded-2xl border border-fb-line bg-white/70 md:hidden">
+        <div className="mt-5 divide-y divide-zirah-stone-light rounded-2xl border border-zirah-stone-light bg-white/70 md:hidden">
           {sections.map((section) => {
             const open = openId === section.id;
             return (
@@ -236,10 +236,10 @@ export default function SiteFooter() {
                   aria-expanded={open}
                   className="flex w-full items-center justify-between px-4 py-3.5 text-left"
                 >
-                  <span className="text-[11px] font-bold tracking-[0.16em] text-fb-ink uppercase">
+                  <span className="text-[11px] font-bold tracking-[0.16em] text-zirah-ink uppercase">
                     {section.title}
                   </span>
-                  <span className="text-fb-mute">
+                  <span className="text-zirah-graphite">
                     <Chevron open={open} />
                   </span>
                 </button>
@@ -249,7 +249,7 @@ export default function SiteFooter() {
                       <li key={item.href}>
                         <Link
                           href={item.href}
-                          className="block rounded-lg px-1 py-2 text-sm text-fb-mute transition hover:bg-fb-pink-wash hover:text-fb-pink"
+                          className="block rounded-lg px-1 py-2 text-sm text-zirah-graphite transition hover:bg-zirah-stone-light hover:text-zirah-black"
                         >
                           {item.label}
                         </Link>
@@ -268,19 +268,19 @@ export default function SiteFooter() {
               aria-expanded={openId === "contact"}
               className="flex w-full items-center justify-between px-4 py-3.5 text-left"
             >
-              <span className="text-[11px] font-bold tracking-[0.16em] text-fb-ink uppercase">
+              <span className="text-[11px] font-bold tracking-[0.16em] text-zirah-ink uppercase">
                 Contact Us
               </span>
-              <span className="text-fb-mute">
+              <span className="text-zirah-graphite">
                 <Chevron open={openId === "contact"} />
               </span>
             </button>
             {openId === "contact" ? (
-              <ul className="space-y-1 px-4 pb-3.5 text-sm text-fb-mute">
+              <ul className="space-y-1 px-4 pb-3.5 text-sm text-zirah-graphite">
                 <li>
                   <a
                     href={mailHref}
-                    className="flex items-center gap-2 rounded-lg px-1 py-2 transition hover:bg-fb-pink-wash hover:text-fb-pink"
+                    className="flex items-center gap-2 rounded-lg px-1 py-2 transition hover:bg-zirah-stone-light hover:text-zirah-black"
                   >
                     <IconMail />
                     {settings.email}
@@ -289,7 +289,7 @@ export default function SiteFooter() {
                 <li>
                   <a
                     href={phoneHref}
-                    className="flex items-center gap-2 rounded-lg px-1 py-2 transition hover:bg-fb-pink-wash hover:text-fb-pink"
+                    className="flex items-center gap-2 rounded-lg px-1 py-2 transition hover:bg-zirah-stone-light hover:text-zirah-black"
                   >
                     <IconPhone />
                     {settings.phone}
@@ -300,7 +300,7 @@ export default function SiteFooter() {
                     href={waHref}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center gap-2 rounded-lg px-1 py-2 font-semibold text-[#128C7E] transition hover:bg-fb-pink-wash"
+                    className="flex items-center gap-2 rounded-lg px-1 py-2 font-semibold text-[#128C7E] transition hover:bg-zirah-stone-light"
                   >
                     <span className="text-[#25D366]">
                       <IconWhatsApp />
@@ -314,7 +314,7 @@ export default function SiteFooter() {
                       href={item.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-center gap-2 rounded-lg px-1 py-2 transition hover:bg-fb-pink-wash hover:text-fb-pink"
+                      className="flex items-center gap-2 rounded-lg px-1 py-2 transition hover:bg-zirah-stone-light hover:text-zirah-black"
                     >
                       {socialIcon(item.label)}
                       {item.label}
@@ -331,15 +331,15 @@ export default function SiteFooter() {
         <div className="mt-10 hidden gap-8 md:grid md:grid-cols-4">
           {sections.map((section) => (
             <div key={section.id}>
-              <h3 className="text-xs font-bold tracking-[0.16em] text-fb-ink uppercase">
+              <h3 className="text-xs font-bold tracking-[0.16em] text-zirah-ink uppercase">
                 {section.title}
               </h3>
-              <ul className="mt-3 space-y-2.5 text-sm text-fb-mute">
+              <ul className="mt-3 space-y-2.5 text-sm text-zirah-graphite">
                 {section.links.map((item) => (
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="inline-block py-0.5 transition hover:text-fb-pink"
+                      className="inline-block py-0.5 transition hover:text-zirah-black"
                     >
                       {item.label}
                     </Link>
@@ -350,14 +350,14 @@ export default function SiteFooter() {
           ))}
 
           <div>
-            <h3 className="text-xs font-bold tracking-[0.16em] text-fb-ink uppercase">
+            <h3 className="text-xs font-bold tracking-[0.16em] text-zirah-ink uppercase">
               Contact Us
             </h3>
-            <ul className="mt-3 space-y-2.5 text-sm text-fb-mute">
+            <ul className="mt-3 space-y-2.5 text-sm text-zirah-graphite">
               <li>
                 <a
                   href={mailHref}
-                  className="inline-flex items-center gap-2 break-all transition hover:text-fb-pink"
+                  className="inline-flex items-center gap-2 break-all transition hover:text-zirah-black"
                 >
                   <IconMail />
                   {settings.email}
@@ -366,7 +366,7 @@ export default function SiteFooter() {
               <li>
                 <a
                   href={phoneHref}
-                  className="inline-flex items-center gap-2 transition hover:text-fb-pink"
+                  className="inline-flex items-center gap-2 transition hover:text-zirah-black"
                 >
                   <IconPhone />
                   {settings.phone}
@@ -391,7 +391,7 @@ export default function SiteFooter() {
                     href={item.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 transition hover:text-fb-pink"
+                    className="inline-flex items-center gap-2 transition hover:text-zirah-black"
                   >
                     {socialIcon(item.label)}
                     {item.label}
@@ -404,7 +404,7 @@ export default function SiteFooter() {
         </div>
       </div>
 
-      <div className="border-t border-white/10 bg-fb-footer-dark px-4 py-3.5 text-center text-[10px] leading-relaxed text-white/70 sm:px-6 sm:py-4 sm:text-xs lg:px-8">
+      <div className="border-t border-white/10 bg-zirah-black px-4 py-3.5 text-center text-[10px] leading-relaxed text-white/70 sm:px-6 sm:py-4 sm:text-xs lg:px-8">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-1.5 sm:flex-row sm:gap-3">
           <p>© {new Date().getFullYear()} {BRAND_NAME}. All rights reserved.</p>
           <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 tracking-wide">

@@ -4,7 +4,7 @@ import { useState } from "react";
 
 const testimonials = [
   {
-    text: "The softest bras I have owned. Fit is honest and packaging was discreet.",
+    text: "The softest activewear I have owned. Fit is honest and packaging was premium.",
     name: "Ayesha Khan",
     place: "Lahore, Pakistan",
     initials: "A",
@@ -43,18 +43,18 @@ export default function AboutTestimonials() {
         {visible.map((item) => (
           <article
             key={`${item.name}-${index}`}
-            className="rounded-2xl border border-fb-line bg-white p-6 shadow-sm"
+            className="rounded-2xl border border-zirah-stone-light bg-white p-6 shadow-sm"
           >
-            <p className="text-3xl leading-none text-fb-pink">&ldquo;</p>
-            <p className="mt-2 text-sm leading-relaxed text-fb-mute">{item.text}</p>
-            <p className="mt-4 text-xs text-fb-pink">★★★★★</p>
+            <p className="text-3xl leading-none text-zirah-black">&ldquo;</p>
+            <p className="mt-2 text-sm leading-relaxed text-zirah-graphite">{item.text}</p>
+            <p className="mt-4 text-xs text-zirah-black">★★★★★</p>
             <div className="mt-4 flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-fb-pink text-sm font-semibold text-white">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-zirah-black text-sm font-semibold text-white">
                 {item.initials}
               </span>
               <div>
-                <p className="text-sm font-semibold text-fb-ink">{item.name}</p>
-                <p className="text-xs text-fb-mute">{item.place}</p>
+                <p className="text-sm font-semibold text-zirah-ink">{item.name}</p>
+                <p className="text-xs text-zirah-graphite">{item.place}</p>
               </div>
             </div>
           </article>
@@ -68,7 +68,7 @@ export default function AboutTestimonials() {
           onClick={() =>
             setIndex((v) => (v - 1 + testimonials.length) % testimonials.length)
           }
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-fb-line bg-white text-fb-ink hover:border-fb-pink hover:text-fb-pink"
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-zirah-stone-light bg-white text-zirah-ink hover:border-zirah-black hover:text-zirah-black"
         >
           ‹
         </button>
@@ -81,8 +81,8 @@ export default function AboutTestimonials() {
               onClick={() => setIndex(i)}
               className={`h-2 rounded-full transition-all ${
                 i === index % testimonials.length
-                  ? "w-6 bg-fb-pink"
-                  : "w-2 bg-fb-line"
+                  ? "w-6 bg-zirah-black"
+                  : "w-2 bg-zirah-stone-light"
               }`}
             />
           ))}
@@ -91,7 +91,7 @@ export default function AboutTestimonials() {
           type="button"
           aria-label="Next"
           onClick={() => setIndex((v) => (v + 1) % testimonials.length)}
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-fb-line bg-white text-fb-ink hover:border-fb-pink hover:text-fb-pink"
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-zirah-stone-light bg-white text-zirah-ink hover:border-zirah-black hover:text-zirah-black"
         >
           ›
         </button>

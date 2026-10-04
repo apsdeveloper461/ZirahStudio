@@ -10,7 +10,7 @@ const collage = [
 export default function SpecialOffer() {
   return (
     <section className="bg-white px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-      <div className="relative mx-auto grid max-w-7xl overflow-hidden rounded-2xl bg-fb-pink-wash lg:grid-cols-[0.95fr_1.05fr]">
+      <div className="relative mx-auto grid max-w-7xl overflow-hidden rounded-2xl bg-zirah-stone-light lg:grid-cols-[0.95fr_1.05fr]">
         <div className="grid min-h-[220px] grid-cols-2 grid-rows-2 gap-1 sm:min-h-[260px] lg:min-h-[340px]">
           <div className="relative row-span-2">
             <Image
@@ -42,24 +42,24 @@ export default function SpecialOffer() {
         </div>
 
         <div className="relative flex flex-col justify-center px-5 py-8 sm:px-10 sm:py-10 lg:px-14">
-          <p className="text-[11px] font-bold tracking-[0.2em] text-fb-pink uppercase sm:text-xs">
+          <p className="text-[11px] font-bold tracking-[0.2em] text-zirah-black uppercase sm:text-xs">
             Special offer
           </p>
-          <h2 className="mt-2 pr-16 font-[family-name:var(--font-display)] text-2xl font-medium text-fb-ink sm:mt-3 sm:pr-24 sm:text-4xl">
+          <h2 className="mt-2 pr-16 font-primary text-2xl font-medium text-zirah-ink sm:mt-3 sm:pr-24 sm:text-4xl">
             Flat 20% Off On Your First Order
           </h2>
-          <p className="mt-3 text-sm text-fb-mute sm:text-base">
+          <p className="mt-3 text-sm text-zirah-graphite sm:text-base">
             Your first-order welcome. Use code:{" "}
-            <span className="font-bold text-fb-ink">WELCOME20</span>
+            <span className="font-bold text-zirah-ink">WELCOME20</span>
           </p>
           <Link
             href="/collections"
-            className="mt-5 inline-flex h-11 w-full items-center justify-center rounded-md bg-fb-ink px-6 text-xs font-bold tracking-[0.14em] text-white uppercase transition hover:bg-fb-pink sm:mt-6 sm:w-fit"
+            className="mt-5 inline-flex h-11 w-full items-center justify-center rounded-md bg-zirah-ink px-6 text-xs font-bold tracking-[0.14em] text-white uppercase transition hover:bg-zirah-black sm:mt-6 sm:w-fit"
           >
             Shop the collection →
           </Link>
 
-          <div className="absolute top-4 right-4 flex h-14 w-14 flex-col items-center justify-center rounded-full bg-fb-pink text-center text-[8px] font-bold tracking-wide text-white uppercase shadow-lg sm:top-5 sm:right-5 sm:h-24 sm:w-24 sm:text-xs">
+          <div className="absolute top-4 right-4 flex h-14 w-14 flex-col items-center justify-center rounded-full bg-zirah-black text-center text-[8px] font-bold tracking-wide text-white uppercase shadow-lg sm:top-5 sm:right-5 sm:h-24 sm:w-24 sm:text-xs">
             <span>Limited</span>
             <span>Time</span>
             <span>Offer</span>

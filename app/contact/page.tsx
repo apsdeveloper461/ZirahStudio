@@ -16,11 +16,11 @@ const contactItems = [
   },
   {
     title: "Email",
-    lines: ["femalebazaar06@gmail.com", "We reply within 24 hours"],
+    lines: ["hello@zirahstudio.com", "We reply within 24 hours"],
   },
   {
     title: "Address",
-    lines: ["123, Fashion Street", "Karachi, Pakistan"],
+    lines: ["Zirah Studio", "Lahore, Pakistan"],
   },
   {
     title: "Working Hours",
@@ -29,7 +29,7 @@ const contactItems = [
   {
     title: "Instagram",
     lines: ["Visit our Instagram profile"],
-    href: "https://www.instagram.com/femalebazaar06/",
+    href: "https://www.instagram.com/zirahstudio/",
   },
   {
     title: "Facebook",
@@ -56,33 +56,33 @@ export default function ContactPage() {
 
       <section className="px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1.15fr_0.85fr]">
-          <div className="rounded-3xl border border-fb-line bg-white p-6 shadow-[0_12px_40px_rgba(234,0,102,0.06)] sm:p-8">
-            <h2 className="font-[family-name:var(--font-display)] text-3xl text-fb-ink">
+          <div className="rounded-3xl border border-zirah-stone-light bg-white p-6 shadow-[0_12px_40px_rgba(234,0,102,0.06)] sm:p-8">
+            <h2 className="font-primary text-3xl text-zirah-ink">
               Send Us a Message
             </h2>
-            <div className="mt-2 h-1 w-14 rounded-full bg-fb-pink" />
+            <div className="mt-2 h-1 w-14 rounded-full bg-zirah-black" />
             <div className="mt-6">
               <ContactForm />
             </div>
           </div>
 
-          <aside className="rounded-3xl border border-fb-line bg-fb-pink-mist/50 p-6 sm:p-8">
-            <h2 className="font-[family-name:var(--font-display)] text-3xl text-fb-ink">
+          <aside className="rounded-3xl border border-zirah-stone-light bg-zirah-stone-light/50 p-6 sm:p-8">
+            <h2 className="font-primary text-3xl text-zirah-ink">
               Get in Touch
             </h2>
-            <div className="mt-2 h-1 w-14 rounded-full bg-fb-pink" />
+            <div className="mt-2 h-1 w-14 rounded-full bg-zirah-black" />
 
             <ul className="mt-6 space-y-0">
               {contactItems.map((item) => (
                 <li
                   key={item.title}
-                  className="flex gap-3 border-b border-fb-line py-4 last:border-b-0"
+                  className="flex gap-3 border-b border-zirah-stone-light py-4 last:border-b-0"
                 >
-                  <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-fb-pink text-sm text-white">
+                  <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-zirah-black text-sm text-white">
                     ✦
                   </span>
                   <div>
-                    <p className="text-sm font-semibold text-fb-ink">
+                    <p className="text-sm font-semibold text-zirah-ink">
                       {item.title}
                     </p>
                     {item.lines.map((line) =>
@@ -92,12 +92,12 @@ export default function ContactPage() {
                           href={item.href}
                           target="_blank"
                           rel="noreferrer"
-                          className="mt-0.5 block text-sm text-fb-pink hover:underline"
+                          className="mt-0.5 block text-sm text-zirah-black hover:underline"
                         >
                           {line}
                         </a>
                       ) : (
-                        <p key={line} className="mt-0.5 text-sm text-fb-mute">
+                        <p key={line} className="mt-0.5 text-sm text-zirah-graphite">
                           {line}
                         </p>
                       ),
@@ -113,25 +113,25 @@ export default function ContactPage() {
       <section className="px-4 pb-12 sm:px-6 lg:px-8">
         <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl bg-[linear-gradient(135deg,#f7f2f4,#efe8ec_40%,#fdf2f5)] px-6 py-14 sm:px-10">
           <div className="pointer-events-none absolute inset-0 opacity-40">
-            <div className="absolute top-8 left-10 h-24 w-24 rounded-full border border-fb-pink/20" />
-            <div className="absolute top-24 left-40 h-16 w-16 rounded-full border border-fb-pink/15" />
-            <div className="absolute right-20 bottom-10 h-28 w-28 rounded-full border border-fb-pink/20" />
-            <div className="absolute top-1/2 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-fb-pink shadow-[0_0_0_10px_rgba(234,0,102,0.15)]" />
+            <div className="absolute top-8 left-10 h-24 w-24 rounded-full border border-zirah-black/20" />
+            <div className="absolute top-24 left-40 h-16 w-16 rounded-full border border-zirah-black/15" />
+            <div className="absolute right-20 bottom-10 h-28 w-28 rounded-full border border-zirah-black/20" />
+            <div className="absolute top-1/2 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-zirah-black shadow-[0_0_0_10px_rgba(234,0,102,0.15)]" />
           </div>
 
           <div className="relative max-w-sm rounded-2xl bg-white/95 p-6 shadow-lg">
-            <h3 className="font-[family-name:var(--font-display)] text-2xl text-fb-ink">
+            <h3 className="font-primary text-2xl text-zirah-ink">
               Visit Our Store
             </h3>
-            <p className="mt-2 text-sm text-fb-mute">
-              Come see our soft collection in person — discreet help, friendly
+            <p className="mt-2 text-sm text-zirah-graphite">
+              Come see our premium collection in person — expert help, friendly
               fitting tips, and easy shopping.
             </p>
             <a
               href="https://maps.google.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 inline-flex h-11 items-center rounded-md bg-fb-pink px-5 text-xs font-bold tracking-[0.12em] text-white uppercase transition hover:bg-fb-pink-deep"
+              className="mt-5 inline-flex h-11 items-center rounded-md bg-zirah-black px-5 text-xs font-bold tracking-[0.12em] text-white uppercase transition hover:bg-zirah-black"
             >
               Get directions →
             </a>
@@ -142,18 +142,18 @@ export default function ContactPage() {
       <section className="px-4 pb-14 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="mb-8 text-center">
-            <p className="text-xs font-bold tracking-[0.22em] text-fb-pink uppercase">
+            <p className="text-xs font-bold tracking-[0.22em] text-zirah-black uppercase">
               Popular questions
             </p>
-            <h2 className="mt-2 font-[family-name:var(--font-display)] text-3xl text-fb-ink sm:text-4xl">
+            <h2 className="mt-2 font-primary text-3xl text-zirah-ink sm:text-4xl">
               Frequently Asked Questions
             </h2>
           </div>
           <ContactFaq />
           <div className="mt-6 text-center">
             <a
-              href="mailto:femalebazaar06@gmail.com"
-              className="text-sm font-semibold text-fb-pink hover:underline"
+              href="mailto:hello@zirahstudio.com"
+              className="text-sm font-semibold text-zirah-black hover:underline"
             >
               Need size help? Email us →
             </a>
@@ -162,16 +162,16 @@ export default function ContactPage() {
       </section>
 
       <section className="px-4 pb-12 sm:px-6 lg:px-8">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 rounded-3xl bg-fb-pink-wash px-6 py-8 sm:flex-row sm:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 rounded-3xl bg-zirah-stone-light px-6 py-8 sm:flex-row sm:px-8">
           <div className="flex items-center gap-3 text-center sm:text-left">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-xl text-fb-pink shadow-sm">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-xl text-zirah-black shadow-sm">
               ✉
             </span>
             <div>
-              <h2 className="font-[family-name:var(--font-display)] text-2xl text-fb-ink">
+              <h2 className="font-primary text-2xl text-zirah-ink">
                 Stay in the Loop
               </h2>
-              <p className="text-sm text-fb-mute">
+              <p className="text-sm text-zirah-graphite">
                 Subscribe for new arrivals, exclusive offers and more.
               </p>
             </div>
@@ -181,11 +181,11 @@ export default function ContactPage() {
               type="email"
               required
               placeholder="Enter your email address"
-              className="h-12 flex-1 rounded-md border border-fb-line bg-white px-4 text-sm outline-none focus:border-fb-pink"
+              className="h-12 flex-1 rounded-md border border-zirah-stone-light bg-white px-4 text-sm outline-none focus:border-zirah-black"
             />
             <button
               type="submit"
-              className="h-12 rounded-md bg-fb-pink px-6 text-xs font-bold tracking-[0.14em] text-white uppercase transition hover:bg-fb-pink-deep"
+              className="h-12 rounded-md bg-zirah-black px-6 text-xs font-bold tracking-[0.14em] text-white uppercase transition hover:bg-zirah-black"
             >
               Subscribe
             </button>

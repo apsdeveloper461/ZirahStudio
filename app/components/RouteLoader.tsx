@@ -85,13 +85,13 @@ export default function RouteLoader() {
 
   return (
     <div className="pointer-events-none fixed inset-0 z-[80]" aria-live="polite" aria-busy="true">
-      <div className="absolute inset-x-0 top-0 h-[3px] overflow-hidden bg-fb-pink-wash">
-        <span className="fb-route-bar block h-full w-1/3 bg-fb-pink" />
+      <div className="absolute inset-x-0 top-0 h-[3px] overflow-hidden bg-zirah-stone-light">
+        <span className="zirah-route-bar block h-full w-1/3 bg-zirah-black" />
       </div>
       {showOverlay ? (
         <div className="flex h-full items-center justify-center bg-white/50 backdrop-blur-[2px]">
           <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white shadow-lg">
-            <span className="h-8 w-8 animate-spin rounded-full border-[3px] border-fb-pink-wash border-t-fb-pink" />
+            <span className="h-8 w-8 animate-spin rounded-full border-[3px] border-zirah-stone-light border-t-zirah-black" />
           </div>
         </div>
       ) : null}

@@ -71,8 +71,8 @@ export default function ShopMegaMenu({ active = false }: ShopMegaMenuProps) {
           href="/collections"
           className={
             active || open
-              ? "border-b-2 border-fb-pink pb-0.5 text-[12px] font-semibold text-fb-pink"
-              : "text-[12px] font-medium text-fb-charcoal transition hover:text-fb-pink"
+              ? "border-b-2 border-zirah-black pb-0.5 text-[12px] font-semibold text-zirah-black"
+              : "text-[12px] font-medium text-zirah-charcoal transition hover:text-zirah-black"
           }
         >
           Shop
@@ -85,8 +85,8 @@ export default function ShopMegaMenu({ active = false }: ShopMegaMenuProps) {
           onClick={() => setOpen((v) => !v)}
           className={
             active || open
-              ? "text-[10px] text-fb-pink transition-transform duration-300"
-              : "text-[10px] text-fb-mute transition-transform duration-300 hover:text-fb-pink"
+              ? "text-[10px] text-zirah-black transition-transform duration-300"
+              : "text-[10px] text-zirah-graphite transition-transform duration-300 hover:text-zirah-black"
           }
         >
           <span className={`inline-block ${open ? "rotate-180" : ""}`}>▾</span>
@@ -100,14 +100,14 @@ export default function ShopMegaMenu({ active = false }: ShopMegaMenuProps) {
             : "pointer-events-none -translate-y-2"
         }`}
       >
-        <div className="fb-mega-panel overflow-hidden rounded-3xl border border-fb-line/80 bg-white shadow-[0_24px_80px_rgba(234,0,102,0.16)]">
+        <div className="zirah-mega-panel overflow-hidden rounded-3xl border border-zirah-stone-light/80 bg-white shadow-[0_24px_80px_rgba(234,0,102,0.16)]">
           <div className="h-1 w-full bg-[linear-gradient(90deg,#ea0066,#ff4d8d,#c40055)]" />
 
           <div className="bg-[radial-gradient(ellipse_at_top,rgba(234,0,102,0.08),transparent_55%),linear-gradient(180deg,#fff,#fff7fa)] p-4">
-            <p className="px-1 text-[10px] font-bold tracking-[0.22em] text-fb-pink uppercase">
+            <p className="px-1 text-[10px] font-bold tracking-[0.22em] text-zirah-black uppercase">
               Shop filters
             </p>
-            <h3 className="mt-1 px-1 font-[family-name:var(--font-display)] text-xl text-fb-ink">
+            <h3 className="mt-1 px-1 font-primary text-xl text-zirah-ink">
               Find your edit
             </h3>
 
@@ -117,33 +117,33 @@ export default function ShopMegaMenu({ active = false }: ShopMegaMenuProps) {
                   <Link
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className="group flex items-center gap-3 rounded-2xl border border-transparent bg-white/80 px-3 py-3 shadow-sm transition hover:-translate-y-0.5 hover:border-fb-pink/25 hover:shadow-md"
+                    className="group flex items-center gap-3 rounded-2xl border border-transparent bg-white/80 px-3 py-3 shadow-sm transition hover:-translate-y-0.5 hover:border-zirah-black/25 hover:shadow-md"
                   >
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-fb-pink-wash text-sm font-bold text-fb-pink transition group-hover:bg-fb-pink group-hover:text-white">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-zirah-stone-light text-sm font-bold text-zirah-black transition group-hover:bg-zirah-black group-hover:text-white">
                       {icons[item.slug]}
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="flex items-center gap-2">
-                        <span className="text-sm font-semibold text-fb-ink group-hover:text-fb-pink">
+                        <span className="text-sm font-semibold text-zirah-ink group-hover:text-zirah-black">
                           {item.name}
                         </span>
                         {item.badge && (
                           <span
                             className={
                               item.slug === "sale"
-                                ? "rounded-full bg-fb-pink px-2 py-0.5 text-[9px] font-bold tracking-wide text-white"
-                                : "rounded-full bg-fb-pink-wash px-2 py-0.5 text-[9px] font-bold tracking-wide text-fb-pink"
+                                ? "rounded-full bg-zirah-black px-2 py-0.5 text-[9px] font-bold tracking-wide text-white"
+                                : "rounded-full bg-zirah-stone-light px-2 py-0.5 text-[9px] font-bold tracking-wide text-zirah-black"
                             }
                           >
                             {item.badge}
                           </span>
                         )}
                       </span>
-                      <span className="mt-0.5 block text-[11px] text-fb-mute">
+                      <span className="mt-0.5 block text-[11px] text-zirah-graphite">
                         {item.blurb}
                       </span>
                     </span>
-                    <span className="text-fb-pink opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100">
+                    <span className="text-zirah-black opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100">
                       →
                     </span>
                   </Link>

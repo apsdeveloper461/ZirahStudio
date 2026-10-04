@@ -32,19 +32,19 @@ function LoginForm() {
 
   if (customer) {
     return (
-      <div className="rounded-2xl border border-fb-line p-6 text-center">
-        <p className="text-sm text-fb-mute">Logged in as</p>
-        <p className="mt-1 font-semibold text-fb-ink">{customer.email}</p>
+      <div className="rounded-2xl border border-zirah-stone-light p-6 text-center">
+        <p className="text-sm text-zirah-graphite">Logged in as</p>
+        <p className="mt-1 font-semibold text-zirah-ink">{customer.email}</p>
         <Link
           href="/account"
-          className="mt-4 inline-flex h-11 items-center justify-center rounded-md bg-fb-pink px-5 text-xs font-bold tracking-[0.14em] text-white uppercase"
+          className="mt-4 inline-flex h-11 items-center justify-center rounded-md bg-zirah-black px-5 text-xs font-bold tracking-[0.14em] text-white uppercase"
         >
           Open my dashboard
         </Link>
         <button
           type="button"
           onClick={logout}
-          className="mt-4 block w-full text-sm font-semibold text-fb-pink"
+          className="mt-4 block w-full text-sm font-semibold text-zirah-black"
         >
           Logout
         </button>
@@ -53,14 +53,14 @@ function LoginForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="rounded-2xl border border-fb-line p-6">
+    <form onSubmit={onSubmit} className="rounded-2xl border border-zirah-stone-light p-6">
       <label className="block text-sm font-semibold">
         Email
         <input
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="mt-1.5 h-11 w-full rounded-md border border-fb-line px-3 text-sm outline-none focus:border-fb-pink"
+          className="mt-1.5 h-11 w-full rounded-md border border-zirah-stone-light px-3 text-sm outline-none focus:border-zirah-black"
           required
         />
       </label>
@@ -70,7 +70,7 @@ function LoginForm() {
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="mt-1.5 h-11 w-full rounded-md border border-fb-line px-3 text-sm outline-none focus:border-fb-pink"
+          className="mt-1.5 h-11 w-full rounded-md border border-zirah-stone-light px-3 text-sm outline-none focus:border-zirah-black"
           required
         />
       </label>
@@ -78,14 +78,14 @@ function LoginForm() {
       <button
         type="submit"
         disabled={saving}
-        className="mt-5 flex h-11 w-full items-center justify-center rounded-md bg-fb-pink text-xs font-bold tracking-[0.14em] text-white uppercase disabled:opacity-60"
+        className="mt-5 flex h-11 w-full items-center justify-center rounded-md bg-zirah-black text-xs font-bold tracking-[0.14em] text-white uppercase disabled:opacity-60"
       >
         {saving ? "Please wait..." : "Login"}
       </button>
       {settings.allowRegister ? (
-        <p className="mt-4 text-center text-sm text-fb-mute">
+        <p className="mt-4 text-center text-sm text-zirah-graphite">
           New here?{" "}
-          <Link href="/register" className="font-semibold text-fb-pink">
+          <Link href="/register" className="font-semibold text-zirah-black">
             Create account
           </Link>
         </p>
@@ -98,10 +98,10 @@ export default function LoginPage() {
   return (
     <main className="flex-1 bg-white px-4 py-12 sm:px-6">
       <div className="mx-auto max-w-md">
-        <h1 className="text-center font-[family-name:var(--font-display)] text-4xl font-medium text-fb-ink">
+        <h1 className="text-center font-primary text-4xl font-medium text-zirah-ink">
           Login
         </h1>
-        <p className="mt-2 text-center text-sm text-fb-mute">
+        <p className="mt-2 text-center text-sm text-zirah-graphite">
           Guest orders use your email and the last 6 digits of your mobile number as password.
         </p>
         <div className="mt-8">

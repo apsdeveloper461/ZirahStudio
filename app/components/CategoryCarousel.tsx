@@ -79,7 +79,7 @@ export default function CategoryCarousel({ items }: { items: CategorySlide[] }) 
                 className="group flex shrink-0 flex-col items-center px-2 text-center sm:px-3"
                 style={{ width: `${100 / perView}%` }}
               >
-                <div className="relative flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border-4 border-fb-pink-wash bg-fb-pink-wash text-2xl font-bold text-fb-pink shadow-[0_10px_24px_rgba(234,0,102,0.12)] transition duration-500 group-hover:border-fb-pink group-hover:shadow-[0_14px_28px_rgba(234,0,102,0.22)] sm:h-28 sm:w-28 sm:text-3xl lg:h-32 lg:w-32">
+                <div className="relative flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border-4 border-zirah-stone-light bg-zirah-stone-light text-2xl font-bold text-zirah-black shadow-[0_10px_24px_rgba(234,0,102,0.12)] transition duration-500 group-hover:border-zirah-black group-hover:shadow-[0_14px_28px_rgba(234,0,102,0.22)] sm:h-28 sm:w-28 sm:text-3xl lg:h-32 lg:w-32">
                   {category.image ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -91,10 +91,10 @@ export default function CategoryCarousel({ items }: { items: CategorySlide[] }) 
                     category.name.slice(0, 1)
                   )}
                 </div>
-                <h3 className="mt-3 text-sm font-semibold text-fb-ink">
+                <h3 className="mt-3 text-sm font-semibold text-zirah-ink">
                   {category.name}
                 </h3>
-                <span className="mt-1 text-[10px] font-semibold tracking-wide text-fb-pink uppercase sm:text-xs">
+                <span className="mt-1 text-[10px] font-semibold tracking-wide text-zirah-black uppercase sm:text-xs">
                   Shop now →
                 </span>
               </Link>
@@ -108,7 +108,7 @@ export default function CategoryCarousel({ items }: { items: CategorySlide[] }) 
               type="button"
               aria-label="Previous categories"
               onClick={() => goTo(index - 1)}
-              className="absolute top-12 left-0 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-base text-fb-ink shadow-md transition hover:bg-fb-pink hover:text-white sm:top-14 sm:h-10 sm:w-10 sm:text-lg lg:top-16"
+              className="absolute top-12 left-0 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-base text-zirah-ink shadow-md transition hover:bg-zirah-black hover:text-white sm:top-14 sm:h-10 sm:w-10 sm:text-lg lg:top-16"
             >
               ‹
             </button>
@@ -116,7 +116,7 @@ export default function CategoryCarousel({ items }: { items: CategorySlide[] }) 
               type="button"
               aria-label="Next categories"
               onClick={() => goTo(index + 1)}
-              className="absolute top-12 right-0 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-base text-fb-ink shadow-md transition hover:bg-fb-pink hover:text-white sm:top-14 sm:h-10 sm:w-10 sm:text-lg lg:top-16"
+              className="absolute top-12 right-0 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-base text-zirah-ink shadow-md transition hover:bg-zirah-black hover:text-white sm:top-14 sm:h-10 sm:w-10 sm:text-lg lg:top-16"
             >
               ›
             </button>
@@ -134,8 +134,8 @@ export default function CategoryCarousel({ items }: { items: CategorySlide[] }) 
               onClick={() => goTo(dot)}
               className={`h-1.5 rounded-full transition-all duration-300 sm:h-2 ${
                 dot === index
-                  ? "w-6 bg-fb-pink sm:w-7"
-                  : "w-1.5 bg-fb-pink/25 hover:bg-fb-pink/70 sm:w-2"
+                  ? "w-6 bg-zirah-black sm:w-7"
+                  : "w-1.5 bg-zirah-black/25 hover:bg-zirah-black/70 sm:w-2"
               }`}
             />
           ))}

@@ -18,116 +18,121 @@ export default function CartPage() {
   const total = subtotal + shipping + tax;
 
   return (
-    <main className="flex-1 bg-white px-4 py-8 sm:px-6 lg:px-8">
+    <main className="flex-1 bg-white px-4 py-12 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-5xl">
-        <p className="text-[11px] font-bold tracking-[0.2em] text-fb-pink uppercase">
+        <p className="zirah-fade-up text-[10px] font-bold tracking-[0.2em] text-zirah-graphite uppercase">
           Your bag
         </p>
-        <h1 className="mt-2 font-[family-name:var(--font-display)] text-3xl font-medium text-fb-ink sm:text-4xl">
-          Shopping Cart
+        <h1 className="zirah-fade-up zirah-fade-up-delay-1 mt-2 font-primary text-5xl font-medium tracking-tight text-zirah-ink sm:text-6xl">
+          SHOPPING CART
         </h1>
 
         {!ready ? (
-          <p className="mt-10 text-sm text-fb-mute">Loading cart...</p>
+          <p className="mt-10 text-sm text-zirah-graphite">Loading cart...</p>
         ) : !cart.length ? (
-          <div className="mt-10 rounded-2xl border border-fb-line bg-fb-pink-mist px-6 py-12 text-center">
-            <p className="text-sm text-fb-mute">Your cart is empty.</p>
+          <div className="mt-10 border border-zirah-stone-light bg-[#FAFAFA] px-6 py-20 text-center">
+            <p className="text-sm text-zirah-graphite">Your cart is empty.</p>
             <Link
               href="/collections"
-              className="mt-5 inline-flex h-11 items-center rounded-md bg-fb-pink px-6 text-xs font-bold tracking-[0.14em] text-white uppercase"
+              className="mt-6 inline-flex h-12 items-center bg-zirah-black px-8 text-xs font-bold tracking-[0.15em] text-white uppercase transition hover:bg-zirah-charcoal"
             >
-              Continue shopping
+              Continue shopping &rarr;
             </Link>
           </div>
         ) : (
-          <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_280px]">
-            <ul className="space-y-4">
+          <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_320px]">
+            <ul className="space-y-6">
               {cart.map((item) => (
                 <li
                   key={`${item.productId}|${item.size}|${item.color}`}
-                  className="flex gap-4 rounded-2xl border border-fb-line p-3 sm:p-4"
+                  className="flex gap-6 border-b border-zirah-stone-light pb-6 last:border-0 last:pb-0"
                 >
                   <Link
                     href={`/products/${item.slug}`}
-                    className="relative h-24 w-20 shrink-0 overflow-hidden rounded-xl bg-fb-cream sm:h-28 sm:w-24"
+                    className="relative h-32 w-24 shrink-0 overflow-hidden bg-zirah-stone-light sm:h-40 sm:w-32 group"
                   >
-                    <Image src={item.image} alt={item.name} fill className="object-cover" sizes="96px" />
+                    <Image src={item.image} alt={item.name} fill className="object-cover transition duration-700 group-hover:scale-105" sizes="128px" />
                   </Link>
-                  <div className="min-w-0 flex-1">
-                    <Link href={`/products/${item.slug}`} className="text-sm font-semibold text-fb-ink">
-                      {item.name}
-                    </Link>
-                    <p className="mt-1 text-xs text-fb-mute">
-                      {item.size ? `Size ${item.size}` : "Size not selected"}
-                      {item.color ? ` · ${item.color}` : ""}
-                    </p>
-                    <div className="mt-2">
-                      <ProductPrice
-                        item={{
-                          price: item.price,
-                          packQty: item.packQty,
-                          packDisplay: item.packDisplay,
-                        }}
-                        size="sm"
-                        variant="cart"
-                      />
+                  <div className="min-w-0 flex-1 flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-start justify-between gap-4">
+                        <Link href={`/products/${item.slug}`} className="text-sm font-semibold tracking-wide text-zirah-ink hover:underline">
+                          {item.name}
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() => removeFromCart(item)}
+                          className="text-xs font-semibold text-zirah-graphite hover:text-zirah-black"
+                          aria-label="Remove item"
+                        >
+                          ✕
+                        </button>
+                      </div>
+                      <p className="mt-1.5 text-xs text-zirah-graphite">
+                        {item.size ? `Size ${item.size}` : "Size not selected"}
+                        {item.color ? ` · ${item.color}` : ""}
+                      </p>
+                      <div className="mt-2 text-sm text-zirah-ink">
+                        <ProductPrice
+                          item={{
+                            price: item.price,
+                            packQty: item.packQty,
+                            packDisplay: item.packDisplay,
+                          }}
+                          size="sm"
+                          variant="cart"
+                        />
+                      </div>
                     </div>
-                    <div className="mt-3 flex items-center justify-between">
-                      <div className="inline-flex h-9 items-center rounded-md border border-fb-line">
+                    <div className="mt-4 flex items-center gap-4">
+                      <div className="inline-flex h-10 items-center border border-zirah-stone-light">
                         <button
                           type="button"
                           onClick={() => updateQty(item, item.qty - 1)}
-                          className="px-3 text-lg"
+                          className="px-4 text-lg text-zirah-graphite hover:text-zirah-black transition-colors"
                         >
                           −
                         </button>
-                        <span className="min-w-6 text-center text-sm">{item.qty}</span>
+                        <span className="min-w-6 text-center text-sm font-medium text-zirah-ink">{item.qty}</span>
                         <button
                           type="button"
                           onClick={() => updateQty(item, item.qty + 1)}
-                          className="px-3 text-lg"
+                          className="px-4 text-lg text-zirah-graphite hover:text-zirah-black transition-colors"
                         >
                           +
                         </button>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => removeFromCart(item)}
-                        className="text-xs font-semibold text-fb-pink hover:underline"
-                      >
-                        Remove
-                      </button>
                     </div>
                   </div>
                 </li>
               ))}
             </ul>
 
-            <aside className="h-fit rounded-2xl border border-fb-line p-5">
-              <h2 className="text-sm font-bold text-fb-ink">Order summary</h2>
+            <aside className="h-fit bg-[#FAFAFA] border border-zirah-stone-light p-6">
+              <h2 className="text-xs font-bold tracking-[0.15em] text-zirah-ink uppercase mb-6">Order summary</h2>
               <div className="mt-4 flex justify-between text-sm">
-                <span className="text-fb-mute">{cartCount} items</span>
-                <span>{formatPrice(subtotal)}</span>
+                <span className="text-zirah-graphite">{cartCount} items</span>
+                <span className="font-medium text-zirah-ink">{formatPrice(subtotal)}</span>
               </div>
-              <div className="mt-2 flex justify-between text-sm">
-                <span className="text-fb-mute">Shipping</span>
-                <span>{shipping ? formatPrice(shipping) : "Free"}</span>
+              <div className="mt-3 flex justify-between text-sm">
+                <span className="text-zirah-graphite">Shipping</span>
+                <span className="font-medium text-zirah-ink">{shipping ? formatPrice(shipping) : "Free"}</span>
               </div>
               {tax ? (
-                <div className="mt-2 flex justify-between text-sm">
-                  <span className="text-fb-mute">Tax</span>
-                  <span>{formatPrice(tax)}</span>
+                <div className="mt-3 flex justify-between text-sm">
+                  <span className="text-zirah-graphite">Tax</span>
+                  <span className="font-medium text-zirah-ink">{formatPrice(tax)}</span>
                 </div>
               ) : null}
-              <div className="mt-3 flex justify-between border-t border-fb-line pt-3 text-sm font-bold">
+              <div className="mt-6 flex justify-between border-t border-zirah-stone-light pt-6 text-base font-bold text-zirah-ink">
                 <span>Total</span>
                 <span>{formatPrice(total)}</span>
               </div>
               <Link
                 href="/checkout"
-                className="mt-5 flex h-11 items-center justify-center rounded-md bg-fb-pink text-xs font-bold tracking-[0.14em] text-white uppercase"
+                className="mt-8 flex h-14 items-center justify-center bg-zirah-black text-xs font-bold tracking-[0.15em] text-white uppercase transition hover:bg-zirah-charcoal"
               >
-                Checkout
+                Checkout &rarr;
               </Link>
             </aside>
           </div>

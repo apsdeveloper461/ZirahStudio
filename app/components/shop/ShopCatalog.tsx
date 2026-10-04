@@ -85,13 +85,13 @@ function FilterPanel({
   return (
     <div>
       <div className="mb-5 flex items-center justify-between">
-        <h2 className="text-sm font-bold tracking-[0.14em] text-fb-ink uppercase">
+        <h2 className="text-sm font-bold tracking-[0.14em] text-zirah-ink uppercase">
           Filter by
         </h2>
         <button
           type="button"
           onClick={clearFilters}
-          className="text-xs font-medium text-fb-pink hover:underline"
+          className="text-xs font-medium text-zirah-black hover:underline"
         >
           Clear
         </button>
@@ -99,13 +99,13 @@ function FilterPanel({
 
       <div className="space-y-6">
         <div>
-          <h3 className="mb-3 text-xs font-bold tracking-[0.12em] text-fb-ink uppercase">
+          <h3 className="mb-3 text-xs font-bold tracking-[0.12em] text-zirah-ink uppercase">
             Category
           </h3>
           <ul className="space-y-2">
             {categoryCounts.map((cat) => (
               <li key={cat.name}>
-                <label className="flex cursor-pointer items-center justify-between gap-2 text-sm text-fb-charcoal">
+                <label className="flex cursor-pointer items-center justify-between gap-2 text-sm text-zirah-charcoal">
                   <span className="inline-flex items-center gap-2">
                     <input
                       type="checkbox"
@@ -117,11 +117,11 @@ function FilterPanel({
                           setSelectedCategories,
                         )
                       }
-                      className="accent-fb-pink"
+                      className="accent-zirah-black"
                     />
                     {cat.name}
                   </span>
-                  <span className="text-xs text-fb-mute">({cat.count})</span>
+                  <span className="text-xs text-zirah-graphite">({cat.count})</span>
                 </label>
               </li>
             ))}
@@ -130,7 +130,7 @@ function FilterPanel({
 
         {selectedCategories.length && allSizes.length ? (
           <div>
-            <h3 className="mb-3 text-xs font-bold tracking-[0.12em] text-fb-ink uppercase">
+            <h3 className="mb-3 text-xs font-bold tracking-[0.12em] text-zirah-ink uppercase">
               Size
             </h3>
             <div className="flex flex-wrap gap-2">
@@ -143,8 +143,8 @@ function FilterPanel({
                     onClick={() => toggle(selectedSizes, size, setSelectedSizes)}
                     className={
                       active
-                        ? "min-w-10 rounded-md bg-fb-pink px-2 py-1.5 text-xs font-semibold text-white"
-                        : "min-w-10 rounded-md border border-fb-line bg-white px-2 py-1.5 text-xs font-semibold text-fb-ink hover:border-fb-pink"
+                        ? "min-w-10 rounded-md bg-zirah-black px-2 py-1.5 text-xs font-semibold text-white"
+                        : "min-w-10 rounded-md border border-zirah-stone-light bg-white px-2 py-1.5 text-xs font-semibold text-zirah-ink hover:border-zirah-black"
                     }
                   >
                     {size}
@@ -157,7 +157,7 @@ function FilterPanel({
 
         {selectedCategories.length && allColors.length ? (
           <div>
-            <h3 className="mb-3 text-xs font-bold tracking-[0.12em] text-fb-ink uppercase">
+            <h3 className="mb-3 text-xs font-bold tracking-[0.12em] text-zirah-ink uppercase">
               Color
             </h3>
             <div className="flex flex-wrap gap-2">
@@ -172,7 +172,7 @@ function FilterPanel({
                       toggle(selectedColors, color.value, setSelectedColors)
                     }
                     className={`h-7 w-7 rounded-full border ${
-                      active ? "border-fb-pink ring-2 ring-fb-pink/40" : "border-fb-line"
+                      active ? "border-zirah-black ring-2 ring-zirah-black/40" : "border-zirah-stone-light"
                     }`}
                     style={{ backgroundColor: color.value }}
                   />
@@ -183,7 +183,7 @@ function FilterPanel({
         ) : null}
 
         <div>
-          <h3 className="mb-3 text-xs font-bold tracking-[0.12em] text-fb-ink uppercase">
+          <h3 className="mb-3 text-xs font-bold tracking-[0.12em] text-zirah-ink uppercase">
             Price
           </h3>
           <input
@@ -196,29 +196,29 @@ function FilterPanel({
               setMaxPrice(Number(e.target.value));
               setPage(1);
             }}
-            className="w-full accent-fb-pink"
+            className="w-full accent-zirah-black"
           />
-          <div className="mt-2 flex justify-between text-xs text-fb-mute">
+          <div className="mt-2 flex justify-between text-xs text-zirah-graphite">
             <span>PKR 500</span>
             <span>Up to {formatPrice(maxPrice)}</span>
           </div>
         </div>
 
         <div>
-          <h3 className="mb-3 text-xs font-bold tracking-[0.12em] text-fb-ink uppercase">
+          <h3 className="mb-3 text-xs font-bold tracking-[0.12em] text-zirah-ink uppercase">
             Features
           </h3>
           <ul className="space-y-2">
             {allFeatures.map((feature) => (
               <li key={feature}>
-                <label className="flex cursor-pointer items-center gap-2 text-sm text-fb-charcoal">
+                <label className="flex cursor-pointer items-center gap-2 text-sm text-zirah-charcoal">
                   <input
                     type="checkbox"
                     checked={selectedFeatures.includes(feature)}
                     onChange={() =>
                       toggle(selectedFeatures, feature, setSelectedFeatures)
                     }
-                    className="accent-fb-pink"
+                    className="accent-zirah-black"
                   />
                   {feature}
                 </label>
@@ -230,7 +230,7 @@ function FilterPanel({
         <button
           type="button"
           onClick={onApply}
-          className="flex w-full items-center justify-center gap-2 rounded-md bg-fb-pink py-3 text-xs font-bold tracking-[0.14em] text-white uppercase transition hover:bg-fb-pink-deep"
+          className="flex w-full items-center justify-center gap-2 rounded-md bg-zirah-black py-3 text-xs font-bold tracking-[0.14em] text-white uppercase transition hover:bg-zirah-black"
         >
           {onApply ? "Show results" : "Filter products"}
         </button>
@@ -491,24 +491,24 @@ export default function ShopCatalog() {
   return (
     <section className="bg-white px-3 py-3 sm:px-6 sm:py-10 lg:px-8">
       <div className="mx-auto grid max-w-7xl gap-5 lg:grid-cols-[260px_1fr] lg:gap-8">
-        <aside className="hidden h-fit rounded-2xl border border-fb-line bg-fb-pink-mist/40 p-5 lg:block">
+        <aside className="hidden h-fit rounded-2xl border border-zirah-stone-light bg-zirah-stone-light/40 p-5 lg:block">
           <FilterPanel {...filterProps} />
         </aside>
 
         <div>
-          <div className="mb-2 flex flex-col gap-1.5 rounded-lg border border-fb-line bg-fb-pink-mist/30 p-2 sm:mb-5 sm:gap-3 sm:rounded-xl sm:px-4 sm:py-3">
+          <div className="mb-2 flex flex-col gap-1.5 rounded-lg border border-zirah-stone-light bg-zirah-stone-light/30 p-2 sm:mb-5 sm:gap-3 sm:rounded-xl sm:px-4 sm:py-3">
             <div className="flex items-center justify-between gap-1.5">
-              <p className="min-w-0 truncate text-[10px] text-fb-mute sm:text-sm">
+              <p className="min-w-0 truncate text-[10px] text-zirah-graphite sm:text-sm">
                 {loading ? (
                   "Loading products..."
                 ) : (
                   <>
                     Showing{" "}
-                    <span className="font-semibold text-fb-ink">
+                    <span className="font-semibold text-zirah-ink">
                       {filtered.length === 0 ? 0 : 1}–{visibleItems.length}
                     </span>{" "}
                     of{" "}
-                    <span className="font-semibold text-fb-ink">
+                    <span className="font-semibold text-zirah-ink">
                       {filtered.length}
                     </span>
                   </>
@@ -518,7 +518,7 @@ export default function ShopCatalog() {
               <button
                 type="button"
                 onClick={() => setFiltersOpen(true)}
-                className="inline-flex h-7 items-center gap-1 rounded border border-fb-line bg-white px-2 text-[10px] font-semibold text-fb-ink lg:hidden sm:h-9 sm:gap-1.5 sm:rounded-md sm:px-3 sm:text-xs"
+                className="inline-flex h-7 items-center gap-1 rounded border border-zirah-stone-light bg-white px-2 text-[10px] font-semibold text-zirah-ink lg:hidden sm:h-9 sm:gap-1.5 sm:rounded-md sm:px-3 sm:text-xs"
               >
                 <svg className="h-3 w-3 sm:h-4 sm:w-4" viewBox="0 0 24 24" fill="none" aria-hidden>
                   <path
@@ -530,7 +530,7 @@ export default function ShopCatalog() {
                 </svg>
                 Filters
                 {activeFilterCount > 0 ? (
-                  <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-fb-pink px-1 text-[9px] text-white sm:h-5 sm:min-w-5 sm:text-[10px]">
+                  <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-zirah-black px-1 text-[9px] text-white sm:h-5 sm:min-w-5 sm:text-[10px]">
                     {activeFilterCount}
                   </span>
                 ) : null}
@@ -538,7 +538,7 @@ export default function ShopCatalog() {
             </div>
 
             <div className="flex items-center justify-between gap-1.5 sm:gap-2">
-              <label className="flex min-w-0 flex-1 items-center gap-1.5 text-[10px] text-fb-mute sm:gap-2 sm:text-sm">
+              <label className="flex min-w-0 flex-1 items-center gap-1.5 text-[10px] text-zirah-graphite sm:gap-2 sm:text-sm">
                 <span className="shrink-0">Sort</span>
                 <select
                   value={sortBy}
@@ -546,7 +546,7 @@ export default function ShopCatalog() {
                     setSortBy(e.target.value);
                     setVisibleCount(PAGE_SIZE);
                   }}
-                  className="h-7 w-full min-w-0 rounded border border-fb-line bg-white px-1.5 text-[10px] text-fb-ink outline-none sm:h-9 sm:rounded-md sm:px-2 sm:text-sm"
+                  className="h-7 w-full min-w-0 rounded border border-zirah-stone-light bg-white px-1.5 text-[10px] text-zirah-ink outline-none sm:h-9 sm:rounded-md sm:px-2 sm:text-sm"
                 >
                   <option value="newest">Newest First</option>
                   <option value="price-low">Price: Low to High</option>
@@ -554,15 +554,15 @@ export default function ShopCatalog() {
                 </select>
               </label>
 
-              <div className="hidden shrink-0 overflow-hidden rounded-md border border-fb-line sm:flex">
+              <div className="hidden shrink-0 overflow-hidden rounded-md border border-zirah-stone-light sm:flex">
                 <button
                   type="button"
                   aria-label="Grid view"
                   onClick={() => setView("grid")}
                   className={`px-2.5 py-2 text-xs ${
                     view === "grid"
-                      ? "bg-fb-pink text-white"
-                      : "bg-white text-fb-ink"
+                      ? "bg-zirah-black text-white"
+                      : "bg-white text-zirah-ink"
                   }`}
                 >
                   ▦
@@ -573,8 +573,8 @@ export default function ShopCatalog() {
                   onClick={() => setView("list")}
                   className={`px-2.5 py-2 text-xs ${
                     view === "list"
-                      ? "bg-fb-pink text-white"
-                      : "bg-white text-fb-ink"
+                      ? "bg-zirah-black text-white"
+                      : "bg-white text-zirah-ink"
                   }`}
                 >
                   ☰
@@ -585,27 +585,27 @@ export default function ShopCatalog() {
 
           {loading ? (
             <div>
-              <div className="mb-4 flex items-center justify-center gap-2 py-2 text-sm text-fb-pink">
-                <span className="h-4 w-4 animate-spin rounded-full border-2 border-fb-pink border-t-transparent" />
+              <div className="mb-4 flex items-center justify-center gap-2 py-2 text-sm text-zirah-black">
+                <span className="h-4 w-4 animate-spin rounded-full border-2 border-zirah-black border-t-transparent" />
                 Loading products...
               </div>
               <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-3 sm:gap-3 xl:grid-cols-4">
                 {Array.from({ length: 8 }).map((_, index) => (
                   <div
                     key={index}
-                    className="overflow-hidden rounded-lg border border-fb-line bg-white sm:rounded-xl"
+                    className="overflow-hidden rounded-lg border border-zirah-stone-light bg-white sm:rounded-xl"
                   >
-                    <div className="aspect-[3/4] animate-pulse bg-fb-cream" />
+                    <div className="aspect-[3/4] animate-pulse bg-zirah-stone-light" />
                     <div className="space-y-2 p-2 sm:p-2.5">
-                      <div className="h-3 w-4/5 animate-pulse rounded bg-fb-line" />
-                      <div className="h-3 w-2/5 animate-pulse rounded bg-fb-line" />
+                      <div className="h-3 w-4/5 animate-pulse rounded bg-zirah-stone-light" />
+                      <div className="h-3 w-2/5 animate-pulse rounded bg-zirah-stone-light" />
                     </div>
                   </div>
                 ))}
               </div>
             </div>
           ) : visibleItems.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-fb-line px-4 py-16 text-center text-sm text-fb-mute sm:py-20">
+            <div className="rounded-2xl border border-dashed border-zirah-stone-light px-4 py-16 text-center text-sm text-zirah-graphite sm:py-20">
               No products match your filters.
             </div>
           ) : (
@@ -621,15 +621,15 @@ export default function ShopCatalog() {
                   key={product.id}
                   className={
                     view === "grid"
-                      ? "group overflow-hidden rounded-md border border-fb-line bg-white shadow-sm transition hover:shadow-md sm:rounded-xl"
-                      : "group grid overflow-hidden rounded-xl border border-fb-line bg-white shadow-sm transition hover:shadow-md sm:grid-cols-[140px_1fr] sm:rounded-2xl"
+                      ? "group flex flex-col min-w-0"
+                      : "group grid overflow-hidden rounded-xl border border-zirah-stone-light bg-white shadow-sm transition hover:shadow-md sm:grid-cols-[140px_1fr] sm:rounded-2xl"
                   }
                 >
                   <div
                     className={
                       view === "grid"
-                        ? "relative aspect-[3/4] bg-fb-cream"
-                        : "relative aspect-[3/4] bg-fb-cream sm:aspect-auto sm:min-h-[140px]"
+                        ? "relative aspect-[3/4] overflow-hidden bg-zirah-stone-light sm:aspect-[4/5]"
+                        : "relative aspect-[3/4] overflow-hidden bg-zirah-stone-light sm:aspect-auto sm:min-h-[140px]"
                     }
                   >
                     <Link
@@ -640,71 +640,104 @@ export default function ShopCatalog() {
                         src={product.image}
                         alt={product.name}
                         fill
-                        className="object-cover transition duration-500 group-hover:scale-105"
+                        className={
+                          view === "grid" 
+                            ? "object-cover transition-all duration-700 ease-out group-hover:scale-105 group-hover:opacity-0"
+                            : "object-cover transition duration-500 group-hover:scale-105"
+                        }
                         sizes="(max-width: 640px) 33vw, (max-width: 1280px) 25vw, 18vw"
                       />
+                      {view === "grid" && (
+                        <Image
+                          src={product.gallery?.[1] || product.image}
+                          alt={product.name}
+                          fill
+                          className="absolute inset-0 object-cover opacity-0 transition-all duration-700 ease-out group-hover:scale-105 group-hover:opacity-100"
+                          sizes="(max-width: 640px) 33vw, (max-width: 1280px) 25vw, 18vw"
+                        />
+                      )}
                     </Link>
                     {(product.onSale || product.isNew) && (
-                      <span className="pointer-events-none absolute top-1.5 left-1.5 rounded bg-fb-pink px-1.5 py-0.5 text-[8px] font-bold tracking-wide text-white uppercase sm:top-2 sm:left-2 sm:text-[9px]">
+                      <span className="pointer-events-none absolute top-3 left-3 bg-zirah-black px-2 py-1 text-[9px] font-bold tracking-[0.15em] text-white uppercase">
                         {product.onSale ? "Sale" : "New"}
                       </span>
                     )}
                     <WishlistHeart
                       product={product}
-                      className="absolute top-1 right-1 z-10 h-5 w-5 sm:top-2 sm:right-2 sm:h-9 sm:w-9"
+                      className="absolute top-2 right-2 z-10 h-8 w-8 sm:top-3 sm:right-3"
                     />
+
+                    {view === "grid" && (
+                      <div className="absolute inset-x-0 bottom-0 translate-y-full p-3 transition-transform duration-300 ease-out group-hover:translate-y-0 sm:p-4">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            toggleCart(product, defaultBuyOptions(product));
+                          }}
+                          className={
+                            isInCart(product.uuid || product.id)
+                              ? "flex h-9 w-full items-center justify-center bg-white text-[9px] font-bold tracking-[0.15em] text-zirah-black uppercase sm:h-10 sm:text-[10px]"
+                              : "flex h-9 w-full items-center justify-center bg-zirah-black text-[9px] font-bold tracking-[0.15em] text-white uppercase transition-colors hover:bg-white hover:text-zirah-black sm:h-10 sm:text-[10px]"
+                          }
+                        >
+                          {isInCart(product.uuid || product.id) ? "Added To Cart ✓" : "Quick Add +"}
+                        </button>
+                      </div>
+                    )}
                   </div>
 
-                  <div className="p-1.5 sm:p-2.5">
+                  <div className={view === "grid" ? "mt-3 flex flex-col sm:mt-4" : "p-1.5 sm:p-2.5"}>
                     <Link href={`/products/${product.id}`} className="block">
-                      <h3 className="line-clamp-2 text-[10px] font-semibold leading-snug text-fb-ink sm:text-xs">
-                        {product.name}
-                      </h3>
-                      <p className="mt-0.5 text-[8px] text-fb-pink sm:text-[10px]">
-                        {"★".repeat(starCount(product.rating))}
-                        {"☆".repeat(5 - starCount(product.rating))}{" "}
-                        <span className="text-fb-mute">({product.reviews})</span>
-                        <span className="text-fb-mute">
-                          {" "}
-                          · Sold {(product.sold || 0).toLocaleString("en-PK")}+
-                        </span>
-                      </p>
-                      <div className="mt-1">
-                        <ProductPrice item={product} size="sm" />
-                      </div>
-                      <div className="mt-1 flex gap-1">
-                        {product.colors.map((color) => (
-                          <span
-                            key={`${product.id}-${color.value}`}
-                            className="h-2.5 w-2.5 rounded-full border border-fb-line sm:h-3 sm:w-3"
-                            style={{ backgroundColor: color.value }}
-                          />
-                        ))}
-                      </div>
+                      {view === "grid" ? (
+                        <>
+                          <p className="text-[9px] font-bold tracking-[0.15em] text-zirah-graphite uppercase sm:text-[10px]">
+                            {product.parentCategory || product.category}
+                          </p>
+                          <div className="mt-1 flex items-start justify-between gap-2">
+                            <h3 className="line-clamp-2 text-xs font-semibold tracking-wide text-zirah-ink sm:text-sm">
+                              {product.name}
+                            </h3>
+                            <div className="shrink-0 text-right">
+                              <ProductPrice item={product} size="sm" />
+                            </div>
+                          </div>
+                          {product.colors?.length > 0 && (
+                            <p className="mt-1.5 text-[10px] text-zirah-graphite sm:text-[11px]">
+                              {product.colors.length} {product.colors.length === 1 ? "Color" : "Colors"}
+                            </p>
+                          )}
+                        </>
+                      ) : (
+                        <>
+                          <h3 className="line-clamp-2 text-[10px] font-semibold leading-snug text-zirah-ink sm:text-xs">
+                            {product.name}
+                          </h3>
+                          <div className="mt-1">
+                            <ProductPrice item={product} size="sm" />
+                          </div>
+                          <div className="mt-1.5 grid grid-cols-2 gap-0.5 sm:mt-2 sm:gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => toggleCart(product, defaultBuyOptions(product))}
+                              className="inline-flex h-6 items-center justify-center rounded border border-zirah-black bg-zirah-stone-light px-0.5 text-[7px] font-bold tracking-wide text-zirah-black uppercase sm:h-8 sm:rounded-md sm:px-1 sm:text-[9px]"
+                            >
+                              {isInCart(product.uuid || product.id) ? "Added ✓" : "Add to cart"}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                buyNowItem(product, defaultBuyOptions(product));
+                                pushRoute(router, "/checkout");
+                              }}
+                              className="inline-flex h-6 items-center justify-center rounded border border-zirah-black px-0.5 text-[7px] font-bold tracking-wide text-zirah-black uppercase transition hover:bg-zirah-black hover:text-white sm:h-8 sm:rounded-md sm:px-1 sm:text-[9px]"
+                            >
+                              Buy now
+                            </button>
+                          </div>
+                        </>
+                      )}
                     </Link>
-                    <div className="mt-1.5 grid grid-cols-2 gap-0.5 sm:mt-2 sm:gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => toggleCart(product, defaultBuyOptions(product))}
-                        className={
-                          isInCart(product.uuid || product.id)
-                            ? "inline-flex h-6 items-center justify-center rounded px-0.5 text-[7px] font-bold tracking-wide text-fb-pink uppercase sm:h-8 sm:rounded-md sm:px-1 sm:text-[9px] border border-fb-pink bg-fb-pink-mist"
-                            : "inline-flex h-6 items-center justify-center rounded bg-fb-pink px-0.5 text-[7px] font-bold tracking-wide text-white uppercase transition hover:bg-fb-pink-deep sm:h-8 sm:rounded-md sm:px-1 sm:text-[9px]"
-                        }
-                      >
-                        {isInCart(product.uuid || product.id) ? "Added ✓" : "Add to cart"}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          buyNowItem(product, defaultBuyOptions(product));
-                          pushRoute(router, "/checkout");
-                        }}
-                        className="inline-flex h-6 items-center justify-center rounded border border-fb-pink px-0.5 text-[7px] font-bold tracking-wide text-fb-pink uppercase transition hover:bg-fb-pink hover:text-white sm:h-8 sm:rounded-md sm:px-1 sm:text-[9px]"
-                      >
-                        Buy now
-                      </button>
-                    </div>
                   </div>
                 </article>
               ))}
@@ -727,14 +760,14 @@ export default function ShopCatalog() {
           />
           <div className="absolute inset-x-0 bottom-0 max-h-[85vh] overflow-y-auto rounded-t-2xl bg-white p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] shadow-xl">
             <div className="mb-3 flex items-center justify-between">
-              <div className="mx-auto h-1 w-10 rounded-full bg-fb-line" />
+              <div className="mx-auto h-1 w-10 rounded-full bg-zirah-stone-light" />
             </div>
             <div className="mb-2 flex items-center justify-between">
-              <p className="text-sm font-semibold text-fb-ink">Filters</p>
+              <p className="text-sm font-semibold text-zirah-ink">Filters</p>
               <button
                 type="button"
                 onClick={() => setFiltersOpen(false)}
-                className="rounded-full px-2 py-1 text-sm text-fb-mute hover:text-fb-pink"
+                className="rounded-full px-2 py-1 text-sm text-zirah-graphite hover:text-zirah-black"
               >
                 Close
               </button>

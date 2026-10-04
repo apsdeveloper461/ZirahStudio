@@ -8,157 +8,75 @@ import type { HeroSlide } from "../lib/home";
 export default function HomeHero({ slides }: { slides?: HeroSlide[] }) {
   const list = slides || [];
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
-    if (paused || list.length < 2) return;
+    if (list.length < 2) return;
     const id = window.setInterval(() => {
       setIndex((current) => (current + 1) % list.length);
-    }, 1000);
+    }, 5000);
     return () => window.clearInterval(id);
-  }, [paused, list.length]);
-
-  function goTo(next: number) {
-    setIndex((next + list.length) % list.length);
-  }
+  }, [list.length]);
 
   const current = list[index] || list[0];
 
   return (
-    <section className="relative overflow-hidden bg-[linear-gradient(135deg,#fff7fa_0%,#ffe8f1_45%,#fff0f5_100%)]">
-      <div className={`mx-auto grid max-w-7xl items-center gap-6 px-4 py-8 sm:gap-10 sm:px-6 sm:py-12 lg:gap-8 lg:px-8 lg:py-16 ${list.length ? "lg:grid-cols-2" : "lg:grid-cols-1"}`}>
-        <div className="relative z-10 max-w-xl order-2 lg:order-1">
-          <p className="fb-fade-up text-[11px] font-bold tracking-[0.22em] text-fb-pink uppercase sm:text-xs">
-            ZIRAH STUDIO
-          </p>
-          <h1 className="fb-fade-up fb-fade-up-delay-1 mt-3 font-[family-name:var(--font-display)] text-[2rem] leading-[1.12] font-medium tracking-tight text-fb-ink sm:mt-4 sm:text-5xl lg:text-6xl">
-            Built for{" "}
-            <span className="text-fb-pink italic">motion.</span>
-          </h1>
-          <p className="fb-fade-up fb-fade-up-delay-2 mt-3 max-w-md text-sm leading-relaxed text-fb-mute sm:mt-4 sm:text-base">
-            A modern activewear and lifestyle clothing brand built for movement,
-            training and everyday confidence.
-          </p>
-
-          <div className="fb-fade-up fb-fade-up-delay-2 mt-5 flex flex-col gap-2.5 sm:mt-7 sm:flex-row sm:flex-wrap sm:gap-3">
-            <Link
-              href="/collections"
-              className="inline-flex h-11 items-center justify-center rounded-md bg-fb-pink px-6 text-xs font-bold tracking-[0.14em] text-white uppercase transition hover:bg-fb-pink-deep sm:h-12"
-            >
-              Shop collection →
-            </Link>
-            <Link
-              href="/categories"
-              className="inline-flex h-11 items-center justify-center rounded-md border border-fb-ink/20 bg-white px-6 text-xs font-bold tracking-[0.14em] text-fb-ink uppercase transition hover:border-fb-pink hover:text-fb-pink sm:h-12"
-            >
-              Explore categories
-            </Link>
-          </div>
-
-          <div className="mt-6 flex flex-wrap gap-2 sm:mt-8">
-            {["TRAIN", "MOVE", "PERFORM", "LIVE"].map((tag) => (
-              <span
-                key={tag}
-                className="rounded-full border border-fb-pink/20 bg-white/80 px-3 py-1 text-[11px] font-semibold tracking-wide text-fb-ink"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {list.length ? <div
-          className="relative mx-auto w-full max-w-md order-1 lg:order-2 lg:max-w-none"
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
+    <section className="relative h-[85vh] min-h-[600px] w-full overflow-hidden bg-zirah-black sm:h-[90vh]">
+      {list.map((slide, i) => (
+        <div
+          key={slide.src}
+          className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+            i === index ? "opacity-100 z-0" : "opacity-0 -z-10"
+          }`}
         >
-          <div className="absolute -inset-3 rounded-[2rem] bg-fb-pink/10 blur-2xl sm:-inset-4" />
+          <div className="absolute inset-0 bg-black/40 z-10" />
+          <Image
+            src={slide.src}
+            alt={slide.alt || "Zirah Studio Campaign"}
+            fill
+            priority={i === 0}
+            className={`object-cover object-center transition-transform duration-[10s] ease-out ${
+              i === index ? "scale-105" : "scale-100"
+            }`}
+            sizes="100vw"
+          />
+        </div>
+      ))}
 
-          <div className="relative overflow-hidden rounded-2xl shadow-[0_20px_60px_rgba(234,0,102,0.18)] sm:rounded-[1.5rem]">
-            <div className="relative aspect-[5/4] w-full bg-fb-pink-mist sm:aspect-[5/4] lg:aspect-[4/3]">
-              {list.map((slide, i) => (
-                <div
-                  key={`${slide.src}-${slide.label}`}
-                  className={`absolute inset-0 transition-all duration-700 ease-out ${
-                    i === index
-                      ? "translate-x-0 scale-100 opacity-100"
-                      : i < index
-                        ? "-translate-x-8 scale-[1.02] opacity-0"
-                        : "translate-x-8 scale-[1.02] opacity-0"
-                  }`}
-                >
-                  <Image
-                    src={slide.src}
-                    alt={slide.alt}
-                    fill
-                    priority={i === 0}
-                    className="object-cover"
-                    sizes="(max-width: 1024px) 100vw, 45vw"
-                  />
-                </div>
-              ))}
-            </div>
-
-            {current ? (
-              <Link
-                href={current.href}
-                className="absolute top-3 left-3 z-10 rounded-full bg-white/95 px-3 py-1.5 text-[10px] font-bold tracking-[0.14em] text-fb-pink uppercase shadow-sm sm:top-4 sm:left-4 sm:text-xs"
-              >
-                {current.label}
-              </Link>
-            ) : null}
-
-            {list.length > 1 ? (
-              <>
-                <button
-                  type="button"
-                  aria-label="Previous image"
-                  onClick={() => goTo(index - 1)}
-                  className="absolute top-1/2 left-2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-base text-fb-ink shadow-md transition hover:bg-fb-pink hover:text-white sm:left-3 sm:h-10 sm:w-10 sm:text-lg"
-                >
-                  ‹
-                </button>
-                <button
-                  type="button"
-                  aria-label="Next image"
-                  onClick={() => goTo(index + 1)}
-                  className="absolute top-1/2 right-2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-base text-fb-ink shadow-md transition hover:bg-fb-pink hover:text-white sm:right-3 sm:h-10 sm:w-10 sm:text-lg"
-                >
-                  ›
-                </button>
-
-                <div className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 gap-1.5 sm:bottom-4 sm:gap-2">
-                  {list.map((slide, i) => (
-                    <button
-                      key={`${slide.src}-${slide.label}-dot`}
-                      type="button"
-                      aria-label={`Go to ${slide.label}`}
-                      onClick={() => goTo(i)}
-                      className={`h-1.5 rounded-full transition-all duration-300 sm:h-2 ${
-                        i === index
-                          ? "w-6 bg-fb-pink sm:w-7"
-                          : "w-1.5 bg-white/80 hover:bg-fb-pink/70 sm:w-2"
-                      }`}
-                    />
-                  ))}
-                </div>
-              </>
-            ) : null}
-          </div>
-        </div> : null}
+      <div className="absolute inset-0 z-20 flex flex-col items-center justify-center px-4 text-center">
+        <p className="zirah-fade-up text-[12px] font-bold tracking-[0.3em] text-white/90 uppercase sm:text-sm">
+          ZIRAH STUDIO
+        </p>
+        <h1 className="zirah-fade-up zirah-fade-up-delay-1 mt-4 font-primary text-[3.5rem] leading-[0.9] font-medium tracking-tight text-white sm:text-7xl md:text-8xl lg:text-[140px]">
+          BUILT FOR <br />
+          <span className="text-white italic">MOTION.</span>
+        </h1>
+        
+        <div className="zirah-fade-up zirah-fade-up-delay-2 mt-10">
+          <Link
+            href="/collections"
+            className="group relative inline-flex h-12 sm:h-14 items-center justify-center overflow-hidden bg-white px-8 text-[13px] font-bold tracking-[0.15em] text-zirah-black uppercase transition-all hover:scale-105"
+          >
+            <span className="relative z-10 transition-colors group-hover:text-white">Shop Collection</span>
+            <div className="absolute inset-0 -translate-x-full bg-zirah-black transition-transform duration-300 ease-out group-hover:translate-x-0" />
+          </Link>
+        </div>
       </div>
 
-      <svg
-        className="fb-hero-wave"
-        viewBox="0 0 1440 80"
-        preserveAspectRatio="none"
-        aria-hidden
-      >
-        <path
-          fill="currentColor"
-          d="M0,40 C240,80 480,0 720,30 C960,60 1200,80 1440,30 L1440,80 L0,80 Z"
-        />
-      </svg>
+      {list.length > 1 && (
+        <div className="absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 gap-3 sm:bottom-10">
+          {list.map((slide, i) => (
+            <button
+              key={`${slide.src}-dot`}
+              type="button"
+              aria-label={`Go to slide ${i + 1}`}
+              onClick={() => setIndex(i)}
+              className={`h-1 transition-all duration-500 ${
+                i === index ? "w-12 bg-white" : "w-6 bg-white/40 hover:bg-white/70"
+              }`}
+            />
+          ))}
+        </div>
+      )}
     </section>
   );
 }

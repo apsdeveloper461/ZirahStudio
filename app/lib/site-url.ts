@@ -1,4 +1,4 @@
-const LIVE_SHOP = "https://femalebazaar.com";
+const LIVE_SHOP = "https://zirahstudio.com";
 
 export function getSiteUrl() {
   const raw = (
@@ -8,6 +8,6 @@ export function getSiteUrl() {
   ).replace(/\/$/, "");
 
   if (raw.includes("localhost") || raw.includes("127.0.0.1")) return raw;
-  if (!raw || /dashboard\.femalebazaar\.com/i.test(raw)) return LIVE_SHOP;
+  if (!raw || /dashboard\.zirahstudio\.com/i.test(raw)) return LIVE_SHOP;
   return raw;
 }

@@ -1,41 +1,31 @@
 @import "tailwindcss";
 
 :root {
-  --fb-pink: #ea0066;
-  --fb-pink-deep: #c40055;
-  --fb-pink-soft: #ff4d8d;
-  --fb-pink-wash: #fff0f5;
-  --fb-pink-mist: #fdf2f5;
-  --fb-ink: #1a1a1a;
-  --fb-charcoal: #2f2f2f;
-  --fb-mute: #6f6f6f;
-  --fb-line: #eee4e8;
-  --fb-cream: #faf7f8;
-  --fb-white: #ffffff;
-  --fb-footer: #f5f5f5;
-  --fb-footer-dark: #2a2a2a;
-  --background: var(--fb-white);
-  --foreground: var(--fb-ink);
-  --font-display: "Cormorant Garamond", Georgia, serif;
+  --zirah-black: #000000;
+  --zirah-ink: #0A0A0A;
+  --zirah-white: #FFFFFF;
+  --zirah-charcoal: #1D1D1D;
+  --zirah-charcoal-dark: #1A1A1A;
+  --zirah-graphite: #404040;
+  --zirah-stone: #808080;
+  --zirah-stone-light: #E6E6E6;
+  --background: var(--zirah-white);
+  --foreground: var(--zirah-ink);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-fb-pink: var(--fb-pink);
-  --color-fb-pink-deep: var(--fb-pink-deep);
-  --color-fb-pink-soft: var(--fb-pink-soft);
-  --color-fb-pink-wash: var(--fb-pink-wash);
-  --color-fb-pink-mist: var(--fb-pink-mist);
-  --color-fb-ink: var(--fb-ink);
-  --color-fb-charcoal: var(--fb-charcoal);
-  --color-fb-mute: var(--fb-mute);
-  --color-fb-line: var(--fb-line);
-  --color-fb-cream: var(--fb-cream);
-  --color-fb-footer: var(--fb-footer);
-  --color-fb-footer-dark: var(--fb-footer-dark);
-  --font-sans: var(--font-body);
-  --font-display: var(--font-display);
+  --color-zirah-black: var(--zirah-black);
+  --color-zirah-ink: var(--zirah-ink);
+  --color-zirah-white: var(--zirah-white);
+  --color-zirah-charcoal: var(--zirah-charcoal);
+  --color-zirah-charcoal-dark: var(--zirah-charcoal-dark);
+  --color-zirah-graphite: var(--zirah-graphite);
+  --color-zirah-stone: var(--zirah-stone);
+  --color-zirah-stone-light: var(--zirah-stone-light);
+  --font-primary: var(--font-primary);
+  --font-secondary: var(--font-secondary);
 }
 
 html {
@@ -45,15 +35,15 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-body), sans-serif;
+  font-family: var(--font-secondary), sans-serif;
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--fb-pink) 35%, transparent);
-  color: white;
+  background: var(--zirah-charcoal);
+  color: var(--zirah-white);
 }
 
-@keyframes fb-fade-up {
+@keyframes zirah-fade-up {
   from {
     opacity: 0;
     transform: translateY(16px);
@@ -64,19 +54,19 @@ body {
   }
 }
 
-.fb-fade-up {
-  animation: fb-fade-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+.zirah-fade-up {
+  animation: zirah-fade-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.fb-fade-up-delay-1 {
+.zirah-fade-up-delay-1 {
   animation-delay: 0.1s;
 }
 
-.fb-fade-up-delay-2 {
+.zirah-fade-up-delay-2 {
   animation-delay: 0.2s;
 }
 
-@keyframes fb-menu-in {
+@keyframes zirah-menu-in {
   from {
     opacity: 0;
     transform: translateY(10px) scale(0.985);
@@ -87,31 +77,31 @@ body {
   }
 }
 
-.fb-mega-panel {
-  animation: fb-menu-in 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+.zirah-mega-panel {
+  animation: zirah-menu-in 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.fb-mega-scroll {
+.zirah-mega-scroll {
   overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: #ea0066 #fff0f5;
 }
 
-.fb-mega-scroll::-webkit-scrollbar {
+.zirah-mega-scroll::-webkit-scrollbar {
   width: 8px;
 }
 
-.fb-mega-scroll::-webkit-scrollbar-track {
+.zirah-mega-scroll::-webkit-scrollbar-track {
   background: #fff0f5;
   border-radius: 999px;
 }
 
-.fb-mega-scroll::-webkit-scrollbar-thumb {
+.zirah-mega-scroll::-webkit-scrollbar-thumb {
   background: #ea0066;
   border-radius: 999px;
 }
 
-@keyframes fb-heart-pop {
+@keyframes zirah-heart-pop {
   0% {
     transform: scale(1);
   }
@@ -129,11 +119,11 @@ body {
   }
 }
 
-.fb-heart-pop {
-  animation: fb-heart-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+.zirah-heart-pop {
+  animation: zirah-heart-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@keyframes fb-buy-pulse {
+@keyframes zirah-buy-pulse {
   0%,
   100% {
     transform: scale(1);
@@ -145,17 +135,17 @@ body {
   }
 }
 
-.fb-buy-now-pulse {
-  animation: fb-buy-pulse 1.5s ease-in-out infinite;
+.zirah-buy-now-pulse {
+  animation: zirah-buy-pulse 1.5s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fb-buy-now-pulse {
+  .zirah-buy-now-pulse {
     animation: none;
   }
 }
 
-.fb-hero-wave {
+.zirah-hero-wave {
   position: absolute;
   right: 0;
   bottom: -1px;
@@ -164,7 +154,7 @@ body {
   color: white;
 }
 
-@keyframes fb-coupon-backdrop {
+@keyframes zirah-coupon-backdrop {
   from {
     opacity: 0;
   }
@@ -173,7 +163,7 @@ body {
   }
 }
 
-@keyframes fb-coupon-pop {
+@keyframes zirah-coupon-pop {
   0% {
     opacity: 0;
     transform: translateY(28px) scale(0.82);
@@ -188,7 +178,7 @@ body {
   }
 }
 
-@keyframes fb-coupon-float {
+@keyframes zirah-coupon-float {
   0%,
   100% {
     transform: translateY(0) rotate(0deg);
@@ -198,7 +188,7 @@ body {
   }
 }
 
-@keyframes fb-coupon-spark {
+@keyframes zirah-coupon-spark {
   0%,
   100% {
     opacity: 0.25;
@@ -210,7 +200,7 @@ body {
   }
 }
 
-@keyframes fb-coupon-shimmer {
+@keyframes zirah-coupon-shimmer {
   0% {
     background-position: -120% 0;
   }
@@ -219,7 +209,7 @@ body {
   }
 }
 
-@keyframes fb-coupon-glow {
+@keyframes zirah-coupon-glow {
   0%,
   100% {
     box-shadow: 0 18px 50px rgba(234, 0, 102, 0.22);
@@ -229,7 +219,7 @@ body {
   }
 }
 
-@keyframes fb-coupon-pulse {
+@keyframes zirah-coupon-pulse {
   0%,
   100% {
     transform: scale(1);
@@ -239,24 +229,24 @@ body {
   }
 }
 
-.fb-coupon-backdrop {
-  animation: fb-coupon-backdrop 0.35s ease both;
+.zirah-coupon-backdrop {
+  animation: zirah-coupon-backdrop 0.35s ease both;
 }
 
-.fb-coupon-card {
-  animation: fb-coupon-pop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both,
-    fb-coupon-glow 2.4s ease-in-out 0.7s infinite;
+.zirah-coupon-card {
+  animation: zirah-coupon-pop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both,
+    zirah-coupon-glow 2.4s ease-in-out 0.7s infinite;
 }
 
-.fb-coupon-float {
-  animation: fb-coupon-float 2.8s ease-in-out infinite;
+.zirah-coupon-float {
+  animation: zirah-coupon-float 2.8s ease-in-out infinite;
 }
 
-.fb-coupon-spark {
-  animation: fb-coupon-spark 1.6s ease-in-out infinite;
+.zirah-coupon-spark {
+  animation: zirah-coupon-spark 1.6s ease-in-out infinite;
 }
 
-.fb-coupon-shimmer {
+.zirah-coupon-shimmer {
   background-image: linear-gradient(
     110deg,
     transparent 0%,
@@ -264,10 +254,10 @@ body {
     transparent 70%
   );
   background-size: 200% 100%;
-  animation: fb-coupon-shimmer 2.2s linear infinite;
+  animation: zirah-coupon-shimmer 2.2s linear infinite;
 }
 
-@keyframes fb-coupon-bar {
+@keyframes zirah-coupon-bar {
   from {
     opacity: 0;
     transform: translateY(6px);
@@ -278,11 +268,11 @@ body {
   }
 }
 
-.fb-coupon-bar {
-  animation: fb-coupon-bar 0.45s ease both;
+.zirah-coupon-bar {
+  animation: zirah-coupon-bar 0.45s ease both;
 }
 
-@keyframes fb-route-bar {
+@keyframes zirah-route-bar {
   0% {
     transform: translateX(-120%);
   }
@@ -291,8 +281,8 @@ body {
   }
 }
 
-.fb-route-bar {
-  animation: fb-route-bar 1s ease-in-out infinite;
+.zirah-route-bar {
+  animation: zirah-route-bar 1s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -300,15 +290,15 @@ body {
     scroll-behavior: auto;
   }
 
-  .fb-fade-up,
-  .fb-coupon-backdrop,
-  .fb-coupon-card,
-  .fb-coupon-float,
-  .fb-coupon-spark,
-  .fb-coupon-shimmer,
-  .fb-coupon-pulse,
-  .fb-coupon-bar,
-  .fb-route-bar {
+  .zirah-fade-up,
+  .zirah-coupon-backdrop,
+  .zirah-coupon-card,
+  .zirah-coupon-float,
+  .zirah-coupon-spark,
+  .zirah-coupon-shimmer,
+  .zirah-coupon-pulse,
+  .zirah-coupon-bar,
+  .zirah-route-bar {
     animation: none;
   }
 }

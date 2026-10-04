@@ -34,18 +34,18 @@ export default function ContactForm() {
     <form onSubmit={(event) => void onSubmit(event)} className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block">
-          <span className="mb-1.5 block text-xs font-semibold tracking-wide text-fb-ink uppercase">
+          <span className="mb-1.5 block text-xs font-semibold tracking-wide text-zirah-ink uppercase">
             Name
           </span>
           <input
             required
             name="name"
             placeholder="Your name"
-            className="h-12 w-full rounded-xl border border-fb-line bg-white px-4 text-sm outline-none transition focus:border-fb-pink"
+            className="h-12 w-full rounded-xl border border-zirah-stone-light bg-white px-4 text-sm outline-none transition focus:border-zirah-black"
           />
         </label>
         <label className="block">
-          <span className="mb-1.5 block text-xs font-semibold tracking-wide text-fb-ink uppercase">
+          <span className="mb-1.5 block text-xs font-semibold tracking-wide text-zirah-ink uppercase">
             Email
           </span>
           <input
@@ -53,20 +53,20 @@ export default function ContactForm() {
             type="email"
             name="email"
             placeholder="you@email.com"
-            className="h-12 w-full rounded-xl border border-fb-line bg-white px-4 text-sm outline-none transition focus:border-fb-pink"
+            className="h-12 w-full rounded-xl border border-zirah-stone-light bg-white px-4 text-sm outline-none transition focus:border-zirah-black"
           />
         </label>
       </div>
 
       <label className="block">
-        <span className="mb-1.5 block text-xs font-semibold tracking-wide text-fb-ink uppercase">
+        <span className="mb-1.5 block text-xs font-semibold tracking-wide text-zirah-ink uppercase">
           Subject
         </span>
         <select
           required
           name="subject"
           defaultValue=""
-          className="h-12 w-full rounded-xl border border-fb-line bg-white px-4 text-sm outline-none transition focus:border-fb-pink"
+          className="h-12 w-full rounded-xl border border-zirah-stone-light bg-white px-4 text-sm outline-none transition focus:border-zirah-black"
         >
           <option value="" disabled>
             Select a subject
@@ -81,7 +81,7 @@ export default function ContactForm() {
       </label>
 
       <label className="block">
-        <span className="mb-1.5 block text-xs font-semibold tracking-wide text-fb-ink uppercase">
+        <span className="mb-1.5 block text-xs font-semibold tracking-wide text-zirah-ink uppercase">
           Your Message
         </span>
         <textarea
@@ -90,14 +90,14 @@ export default function ContactForm() {
           rows={5}
           minLength={8}
           placeholder="Write your message..."
-          className="w-full resize-y rounded-xl border border-fb-line bg-white px-4 py-3 text-sm outline-none transition focus:border-fb-pink"
+          className="w-full resize-y rounded-xl border border-zirah-stone-light bg-white px-4 py-3 text-sm outline-none transition focus:border-zirah-black"
         />
       </label>
 
       <button
         type="submit"
         disabled={saving}
-        className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-fb-pink text-xs font-bold tracking-[0.14em] text-white uppercase transition hover:bg-fb-pink-deep disabled:opacity-60"
+        className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-zirah-black text-xs font-bold tracking-[0.14em] text-white uppercase transition hover:bg-zirah-black disabled:opacity-60"
       >
         {saving ? "Sending..." : "Send message →"}
       </button>
@@ -105,7 +105,7 @@ export default function ContactForm() {
       {error ? <p className="text-sm text-rose-600">{error}</p> : null}
 
       {sent && (
-        <p className="rounded-xl bg-fb-pink-wash px-4 py-3 text-sm text-fb-pink">
+        <p className="rounded-xl bg-zirah-stone-light px-4 py-3 text-sm text-zirah-black">
           Thank you! We received your message. Admin will reply within 24 hours.
           Please check your email.
         </p>

@@ -33,10 +33,10 @@ export default function WishlistHeart({
         toggleWish(product);
       }}
       className={`flex items-center justify-center rounded-full shadow-md transition ${
-        active ? "bg-fb-pink-mist" : "bg-white"
+        active ? "bg-zirah-stone-light" : "bg-white"
       } ${className}`}
     >
-      <span className={`inline-flex ${pop ? "fb-heart-pop" : ""}`}>
+      <span className={`inline-flex ${pop ? "zirah-heart-pop" : ""}`}>
         <svg className="h-3 w-3 sm:h-[18px] sm:w-[18px]" viewBox="0 0 24 24" aria-hidden>
           {active ? (
             <path d={HEART_PATH} fill="#ea0066" />

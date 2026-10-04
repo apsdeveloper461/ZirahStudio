@@ -114,7 +114,7 @@ function BottomNavInner() {
 
   return (
     <nav
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-fb-line bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-zirah-stone-light bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden"
       aria-label="Mobile bottom navigation"
     >
       <ul className="mx-auto grid max-w-lg grid-cols-5 px-1 pt-1.5 pb-1">
@@ -126,12 +126,12 @@ function BottomNavInner() {
               <Link
                 href={tab.href}
                 className={`flex flex-col items-center gap-0.5 rounded-xl px-1 py-1.5 text-[10px] font-semibold transition ${
-                  active ? "text-fb-pink" : "text-fb-mute hover:text-fb-pink"
+                  active ? "text-zirah-black" : "text-zirah-graphite hover:text-zirah-black"
                 }`}
               >
                 <span
                   className={`flex h-8 w-8 items-center justify-center rounded-full transition ${
-                    active ? "bg-fb-pink-wash" : ""
+                    active ? "bg-zirah-stone-light" : ""
                   }`}
                 >
                   {tab.icon}

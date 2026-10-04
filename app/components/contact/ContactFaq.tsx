@@ -39,20 +39,20 @@ export default function ContactFaq() {
         return (
           <div
             key={item.q}
-            className="rounded-2xl border border-fb-line bg-fb-pink-mist/40"
+            className="rounded-2xl border border-zirah-stone-light bg-zirah-stone-light/40"
           >
             <button
               type="button"
               onClick={() => setOpen(isOpen ? null : index)}
               className="flex w-full items-center justify-between gap-3 px-4 py-4 text-left"
             >
-              <span className="text-sm font-semibold text-fb-ink">{item.q}</span>
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-fb-pink">
+              <span className="text-sm font-semibold text-zirah-ink">{item.q}</span>
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-zirah-black">
                 {isOpen ? "−" : "+"}
               </span>
             </button>
             {isOpen && (
-              <p className="border-t border-fb-line px-4 py-3 text-sm leading-relaxed text-fb-mute">
+              <p className="border-t border-zirah-stone-light px-4 py-3 text-sm leading-relaxed text-zirah-graphite">
                 {item.a}
               </p>
             )}

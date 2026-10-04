@@ -76,7 +76,7 @@ export type PublicStoreSettings = PaymentSettings & {
 export const defaultPublicSettings: PublicStoreSettings = {
   siteName: BRAND_NAME,
   tagline: BRAND_TAGLINE,
-  email: 'femalebazaar06@gmail.com',
+  email: 'hello@zirahstudio.com',
   phone: '0300-0000000',
   currency: 'PKR',
   live: true,
@@ -101,7 +101,7 @@ export const defaultPublicSettings: PublicStoreSettings = {
   taxOn: false,
   taxRate: 0,
   facebook: 'https://www.facebook.com/profile.php?id=61593338739253',
-  instagram: 'https://www.instagram.com/femalebazaar06/',
+  instagram: 'https://www.instagram.com/zirahstudio/',
   tiktok: '',
   metaTitle: `${BRAND_NAME} | Activewear & Lifestyle Clothing`,
   metaDesc: BRAND_META_DESCRIPTION,

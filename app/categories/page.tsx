@@ -13,16 +13,16 @@ export const metadata: Metadata = {
 const values = [
   { title: "Premium Quality", text: "Finest fabric for you." },
   { title: "Secure Shopping", text: "100% safe & secure." },
-  { title: "Discreet Packaging", text: "Private & safe delivery." },
+  { title: "Premium Packaging", text: "Quality & safe delivery." },
   { title: "Easy Returns", text: "Hassle-free returns." },
   { title: "Support 24/7", text: "We're here to help." },
 ];
 
 const categoryIcons: Record<string, string> = {
-  bras: "♡",
-  panties: "✿",
-  "lingerie-sets": "✦",
-  shapewear: "◎",
+  tops: "♡",
+  bottoms: "✿",
+  sets: "✦",
+  accessories: "◎",
 };
 
 const collectionIcons: Record<string, string> = {
@@ -39,28 +39,28 @@ export default async function CategoriesPage() {
       <section className="relative overflow-hidden bg-[linear-gradient(135deg,#fff7fa_0%,#ffe8f1_45%,#fff0f5_100%)]">
         <div className="mx-auto grid max-w-7xl items-center gap-6 px-4 py-8 sm:gap-10 sm:px-6 sm:py-12 lg:grid-cols-2 lg:gap-8 lg:px-8 lg:py-14">
           <div className="relative z-10 min-w-0">
-            <nav className="flex flex-wrap items-center gap-x-1 text-[11px] text-fb-mute sm:text-xs">
-              <Link href="/" className="hover:text-fb-pink">
+            <nav className="flex flex-wrap items-center gap-x-1 text-[11px] text-zirah-graphite sm:text-xs">
+              <Link href="/" className="hover:text-zirah-black">
                 Home
               </Link>
               <span className="mx-1">›</span>
-              <span className="text-fb-ink">Categories</span>
+              <span className="text-zirah-ink">Categories</span>
             </nav>
-            <h1 className="mt-3 font-[family-name:var(--font-display)] text-[2rem] leading-[1.12] font-medium tracking-tight text-fb-ink sm:mt-4 sm:text-5xl">
+            <h1 className="mt-3 font-primary text-[2rem] leading-[1.12] font-medium tracking-tight text-zirah-ink sm:mt-4 sm:text-5xl">
               Categories{" "}
-              <span className="text-fb-pink italic" aria-hidden>
+              <span className="text-zirah-black italic" aria-hidden>
                 ♥
               </span>
             </h1>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-fb-mute sm:mt-4 sm:text-base">
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-zirah-graphite sm:mt-4 sm:text-base">
               Browse the collections currently available from ZIRAH STUDIO.
             </p>
           </div>
 
           <div className="relative mx-auto hidden w-full max-w-md lg:block lg:max-w-none">
-            <div className="absolute -inset-3 rounded-[2rem] bg-fb-pink/10 blur-2xl sm:-inset-4" />
+            <div className="absolute -inset-3 rounded-[2rem] bg-zirah-black/10 blur-2xl sm:-inset-4" />
             <div className="relative overflow-hidden rounded-2xl shadow-[0_20px_60px_rgba(234,0,102,0.18)] sm:rounded-[1.5rem]">
-              <div className="relative aspect-[5/4] w-full bg-fb-pink-mist lg:aspect-[4/3]">
+              <div className="relative aspect-[5/4] w-full bg-zirah-stone-light lg:aspect-[4/3]">
                 <Image
                   src="/home/hero-slide-2.png"
                   alt="ZIRAH STUDIO collection"
@@ -70,7 +70,7 @@ export default async function CategoriesPage() {
                   sizes="(max-width: 1024px) 90vw, 45vw"
                 />
               </div>
-              <span className="absolute top-3 left-3 z-10 rounded-full bg-white/95 px-3 py-1.5 text-[10px] font-bold tracking-[0.14em] text-fb-pink uppercase shadow-sm sm:top-4 sm:left-4 sm:text-xs">
+              <span className="absolute top-3 left-3 z-10 rounded-full bg-white/95 px-3 py-1.5 text-[10px] font-bold tracking-[0.14em] text-zirah-black uppercase shadow-sm sm:top-4 sm:left-4 sm:text-xs">
                 Categories
               </span>
             </div>
@@ -78,7 +78,7 @@ export default async function CategoriesPage() {
         </div>
 
         <svg
-          className="fb-hero-wave"
+          className="zirah-hero-wave"
           viewBox="0 0 1440 80"
           preserveAspectRatio="none"
           aria-hidden
@@ -93,16 +93,16 @@ export default async function CategoriesPage() {
       <section className="px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-4">
           {categoryMenu.length === 0 ? (
-            <p className="col-span-full text-center text-sm text-fb-mute">
+            <p className="col-span-full text-center text-sm text-zirah-graphite">
               No categories yet. They will appear here after admin adds them.
             </p>
           ) : (
             categoryMenu.map((category) => (
             <article
               key={category.slug}
-              className="flex flex-col rounded-2xl border border-fb-pink/15 bg-white p-3 text-center shadow-[0_10px_30px_rgba(234,0,102,0.06)] transition hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(234,0,102,0.12)] sm:rounded-3xl sm:p-5"
+              className="flex flex-col rounded-2xl border border-zirah-black/15 bg-white p-3 text-center shadow-[0_10px_30px_rgba(234,0,102,0.06)] transition hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(234,0,102,0.12)] sm:rounded-3xl sm:p-5"
             >
-              <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-full bg-fb-pink-wash text-base text-fb-pink sm:h-11 sm:w-11 sm:text-lg">
+              <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-full bg-zirah-stone-light text-base text-zirah-black sm:h-11 sm:w-11 sm:text-lg">
                 {categoryIcons[category.slug] || "♡"}
               </div>
 
@@ -116,22 +116,22 @@ export default async function CategoriesPage() {
                     sizes="(max-width: 640px) 140px, 180px"
                   />
                 ) : (
-                  <span className="flex h-24 w-24 items-center justify-center rounded-full bg-fb-pink-wash text-3xl font-bold text-fb-pink">
+                  <span className="flex h-24 w-24 items-center justify-center rounded-full bg-zirah-stone-light text-3xl font-bold text-zirah-black">
                     {category.name.slice(0, 1)}
                   </span>
                 )}
               </div>
 
-              <h2 className="mt-3 font-[family-name:var(--font-display)] text-lg text-fb-ink sm:mt-5 sm:text-2xl">
+              <h2 className="mt-3 font-primary text-lg text-zirah-ink sm:mt-5 sm:text-2xl">
                 {category.name}
               </h2>
-              <p className="mt-1.5 line-clamp-2 min-h-[2.5rem] text-xs text-fb-mute sm:mt-2 sm:min-h-[40px] sm:text-sm">
+              <p className="mt-1.5 line-clamp-2 min-h-[2.5rem] text-xs text-zirah-graphite sm:mt-2 sm:min-h-[40px] sm:text-sm">
                 {category.description}
               </p>
 
               <Link
                 href={categoryHref(category.slug)}
-                className="mt-3 inline-flex h-10 items-center justify-center rounded-md bg-fb-pink px-3 text-[10px] font-bold tracking-[0.1em] text-white uppercase transition hover:bg-fb-pink-deep sm:mt-5 sm:h-11 sm:px-4 sm:text-xs sm:tracking-[0.12em]"
+                className="mt-3 inline-flex h-10 items-center justify-center rounded-md bg-zirah-black px-3 text-[10px] font-bold tracking-[0.1em] text-white uppercase transition hover:bg-zirah-black sm:mt-5 sm:h-11 sm:px-4 sm:text-xs sm:tracking-[0.12em]"
               >
                 {category.cta} →
               </Link>
@@ -143,10 +143,10 @@ export default async function CategoriesPage() {
 
       <section className="px-4 pb-8 sm:px-6 sm:pb-12 lg:px-8 lg:pb-16">
         <div className="mx-auto mb-4 text-center sm:mb-6">
-          <p className="text-[11px] font-bold tracking-[0.22em] text-fb-pink uppercase sm:text-xs">
+          <p className="text-[11px] font-bold tracking-[0.22em] text-zirah-black uppercase sm:text-xs">
             Special collections
           </p>
-          <h2 className="mt-1 font-[family-name:var(--font-display)] text-2xl text-fb-ink sm:text-3xl">
+          <h2 className="mt-1 font-primary text-2xl text-zirah-ink sm:text-3xl">
             Shop by vibe
           </h2>
         </div>
@@ -155,26 +155,26 @@ export default async function CategoriesPage() {
           {shopFilters.map((item) => (
             <article
               key={item.slug}
-              className="relative rounded-xl border border-fb-line bg-fb-pink-mist/50 px-3 py-5 text-center transition hover:border-fb-pink/30 hover:bg-fb-pink-wash sm:rounded-2xl sm:px-5 sm:py-7"
+              className="relative rounded-xl border border-zirah-stone-light bg-zirah-stone-light/50 px-3 py-5 text-center transition hover:border-zirah-black/30 hover:bg-zirah-stone-light sm:rounded-2xl sm:px-5 sm:py-7"
             >
               {item.badge === "NEW" && (
-                <span className="absolute top-2 left-0 rounded-r-full bg-fb-pink px-2 py-0.5 text-[9px] font-bold tracking-wide text-white uppercase shadow-sm sm:top-3 sm:px-3 sm:py-1 sm:text-[10px]">
+                <span className="absolute top-2 left-0 rounded-r-full bg-zirah-black px-2 py-0.5 text-[9px] font-bold tracking-wide text-white uppercase shadow-sm sm:top-3 sm:px-3 sm:py-1 sm:text-[10px]">
                   New
                 </span>
               )}
 
-              <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full border border-fb-pink/25 bg-white text-fb-pink sm:h-12 sm:w-12">
+              <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full border border-zirah-black/25 bg-white text-zirah-black sm:h-12 sm:w-12">
                 {collectionIcons[item.slug]}
               </div>
-              <h3 className="mt-3 font-[family-name:var(--font-display)] text-base text-fb-ink sm:mt-4 sm:text-xl">
+              <h3 className="mt-3 font-primary text-base text-zirah-ink sm:mt-4 sm:text-xl">
                 {item.name}
               </h3>
-              <p className="mt-1.5 line-clamp-2 text-xs text-fb-mute sm:mt-2 sm:text-sm">
+              <p className="mt-1.5 line-clamp-2 text-xs text-zirah-graphite sm:mt-2 sm:text-sm">
                 {item.blurb}
               </p>
               <Link
                 href={item.href}
-                className="mt-3 inline-flex text-[10px] font-bold tracking-[0.12em] text-fb-pink uppercase hover:underline sm:mt-4 sm:text-xs sm:tracking-[0.14em]"
+                className="mt-3 inline-flex text-[10px] font-bold tracking-[0.12em] text-zirah-black uppercase hover:underline sm:mt-4 sm:text-xs sm:tracking-[0.14em]"
               >
                 Explore now →
               </Link>
@@ -184,19 +184,19 @@ export default async function CategoriesPage() {
       </section>
 
       <section className="px-4 pb-8 sm:px-6 sm:pb-10 lg:px-8">
-        <div className="mx-auto max-w-7xl overflow-hidden rounded-2xl bg-fb-pink-wash px-4 py-6 sm:rounded-3xl sm:px-8 sm:py-8">
+        <div className="mx-auto max-w-7xl overflow-hidden rounded-2xl bg-zirah-stone-light px-4 py-6 sm:rounded-3xl sm:px-8 sm:py-8">
           <div className="flex flex-col items-center gap-5 lg:flex-row lg:justify-between lg:gap-6">
             <div className="flex flex-col items-center gap-3 text-center sm:flex-row sm:gap-4 lg:text-left">
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-fb-pink text-center text-[10px] font-bold leading-tight tracking-wide text-white uppercase shadow-md sm:h-16 sm:w-16 sm:text-[11px]">
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-zirah-black text-center text-[10px] font-bold leading-tight tracking-wide text-white uppercase shadow-md sm:h-16 sm:w-16 sm:text-[11px]">
                 10%
                 <br />
                 Off
               </span>
               <div>
-                <h2 className="font-[family-name:var(--font-display)] text-xl text-fb-ink sm:text-3xl">
+                <h2 className="font-primary text-xl text-zirah-ink sm:text-3xl">
                   Get 10% Off Your First Order
                 </h2>
-                <p className="mt-1 max-w-md text-sm text-fb-mute">
+                <p className="mt-1 max-w-md text-sm text-zirah-graphite">
                   Join our newsletter and never miss deals, new arrivals and
                   style updates.
                 </p>
@@ -208,11 +208,11 @@ export default async function CategoriesPage() {
                 type="email"
                 required
                 placeholder="Enter your email"
-                className="h-11 flex-1 rounded-md border border-fb-line bg-white px-4 text-sm text-fb-ink outline-none focus:border-fb-pink sm:h-12"
+                className="h-11 flex-1 rounded-md border border-zirah-stone-light bg-white px-4 text-sm text-zirah-ink outline-none focus:border-zirah-black sm:h-12"
               />
               <button
                 type="submit"
-                className="h-11 rounded-md bg-fb-pink px-6 text-xs font-bold tracking-[0.14em] text-white uppercase transition hover:bg-fb-pink-deep sm:h-12"
+                className="h-11 rounded-md bg-zirah-black px-6 text-xs font-bold tracking-[0.14em] text-white uppercase transition hover:bg-zirah-black sm:h-12"
               >
                 Subscribe
               </button>
@@ -221,7 +221,7 @@ export default async function CategoriesPage() {
         </div>
       </section>
 
-      <section className="border-y border-fb-line bg-white py-6 sm:px-6 sm:py-8 lg:px-8">
+      <section className="border-y border-zirah-stone-light bg-white py-6 sm:px-6 sm:py-8 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="flex gap-3 overflow-x-auto px-4 pb-1 [-ms-overflow-style:none] [scrollbar-width:none] sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-5 [&::-webkit-scrollbar]:hidden">
             {values.map((item) => (
@@ -229,13 +229,13 @@ export default async function CategoriesPage() {
                 key={item.title}
                 className="w-[42%] shrink-0 text-center sm:w-auto sm:shrink"
               >
-                <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-fb-pink-wash text-fb-pink">
+                <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-zirah-stone-light text-zirah-black">
                   ✦
                 </div>
-                <h3 className="text-[11px] font-bold tracking-[0.12em] text-fb-ink uppercase sm:text-xs">
+                <h3 className="text-[11px] font-bold tracking-[0.12em] text-zirah-ink uppercase sm:text-xs">
                   {item.title}
                 </h3>
-                <p className="mt-1 text-xs text-fb-mute">{item.text}</p>
+                <p className="mt-1 text-xs text-zirah-graphite">{item.text}</p>
               </div>
             ))}
           </div>

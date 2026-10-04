@@ -451,16 +451,16 @@ export function ShopProvider({ children }: { children: ReactNode }) {
     <ShopContext.Provider value={value}>
       {closed ? (
         <main className="flex min-h-screen flex-col items-center justify-center px-6 text-center">
-          <h1 className="font-[family-name:var(--font-display)] text-3xl font-medium text-fb-ink">
+          <h1 className="font-primary text-3xl font-medium text-zirah-ink">
             {BRAND_NAME}
           </h1>
-          <p className="mt-3 max-w-md text-sm text-fb-mute">{settings.maintenanceMsg}</p>
+          <p className="mt-3 max-w-md text-sm text-zirah-graphite">{settings.maintenanceMsg}</p>
         </main>
       ) : (
         children
       )}
       {toast ? (
-        <div className="fixed bottom-24 left-1/2 z-[80] -translate-x-1/2 rounded-full bg-fb-ink px-4 py-2 text-xs font-semibold text-white shadow-lg lg:bottom-8">
+        <div className="fixed bottom-24 left-1/2 z-[80] -translate-x-1/2 rounded-full bg-zirah-ink px-4 py-2 text-xs font-semibold text-white shadow-lg lg:bottom-8">
           {toast}
         </div>
       ) : null}
